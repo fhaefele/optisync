@@ -1,0 +1,37 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# Sandboxed sessions can have a read-only home directory.
+if [[ -z ${XDG_CACHE_HOME:-} && ! -w $HOME/.cache ]]; then
+    root=$(dirname "$(dirname "$(realpath "$0")")")
+    export XDG_CACHE_HOME="$root/build/cache"
+fi
+
+# Use a native CLI when available, otherwise expose the AppImage's CLI and libraries.
+if ! command -v kicad-cli >/dev/null; then
+    appdir=${KICAD_APPDIR:-}
+    if [[ -z $appdir ]]; then
+        image=${KICAD_APPIMAGE:-"$HOME/apps/kicad/kicad"}
+        image=$(realpath -e "$image")
+        cache=${XDG_CACHE_HOME:-"$HOME/.cache"}/led-toggle-pcb
+        mkdir -p "$cache"
+        appdir="$cache/$(stat -c '%d-%i-%s-%Y' "$image")"
+        (
+            flock 9
+            if [[ ! -x $appdir/AppDir/bin/kicad-cli ]]; then
+                tmp=$(mktemp -d "$cache/extract.XXXXXXXX")
+                (cd "$tmp" && "$image" --appimage-extract >&2)
+                test -x "$tmp/AppDir/bin/kicad-cli"
+                mv -T "$tmp" "$appdir"
+            fi
+        ) 9>"$cache/extract.lock"
+        appdir="$appdir/AppDir"
+    fi
+    export PATH="$appdir/bin:$PATH"
+    export KICAD10_SYMBOL_DIR="$appdir/share/kicad/symbols"
+    export KICAD10_FOOTPRINT_DIR="$appdir/share/kicad/footprints"
+    export KICAD_SYMBOL_DIR="$KICAD10_SYMBOL_DIR"
+fi
+KICAD_CLI_PATH=$(command -v kicad-cli)
+export KICAD_CLI_PATH
+exec "$@"
