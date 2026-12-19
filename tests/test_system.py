@@ -1,0 +1,157 @@
+import csv
+import json
+import subprocess
+import tempfile
+import unittest
+from pathlib import Path
+
+import numpy as np
+from optisync.audio import map_samples, packets
+from optisync.optics import MOD, SLOTS, compare, decode, delta, layout
+from optisync.vision import locate, trace
+
+from simulation.model import image, integrate, project
+from simulation.qualify import faults
+
+
+class Target(unittest.TestCase):
+    def test_positions(self):
+        with Path("board/manufacturing/CPL.csv").open() as stream:
+            parts = {r["Designator"]: r for r in csv.DictReader(stream)}
+        self.assertEqual(len(parts), 190)
+        for bank in (0, 1):
+            for i, (x, y) in enumerate(layout(bank)):
+                part = parts[f"D{1 + i + bank * 38}"]
+                self.assertEqual(float(part["Mid X"][:-2]), x)
+                self.assertEqual(-float(part["Mid Y"][:-2]), y)
+
+    def test_wrapping(self):
+        for slot in SLOTS:
+            for t in np.arange(-18, 18, 0.25) * slot:
+                for duration in [slot, slot * 5, slot * 10]:
+                    f = decode(integrate(t, duration, slot, 3), slot)
+                    self.assertIsNotNone(f)
+                    self.assertAlmostEqual(delta(f.start - t, MOD * slot), 0)
+                    self.assertEqual(f.duration, duration)
+                    self.assertEqual(f.board, 3)
+
+    def test_no_evidence(self):
+        self.assertIsNone(decode(integrate(20, 50)))
+        self.assertIsNone(decode(integrate(30, 1550)))
+        self.assertIsNone(decode(np.ones(38)))
+        for i in range(38):
+            levels = integrate(0, 500)
+            levels[i] = np.nan
+            self.assertIsNone(decode(levels))
+        ref = [decode(integrate(i * 1000, 500)) for i in range(30)]
+        self.assertEqual(compare(ref, ref, 1000)["verdict"], "inconclusive")
+        self.assertNotIn("pass", faults().values())
+
+    def test_separate_targets(self):
+        rng = np.random.default_rng(411)
+        frames = []
+        for t in np.arange(24) * 1000 + 323:
+            frame = np.hstack(
+                [
+                    image(project(b, roll=178 * b), integrate(t, 500, board=b + 1), rng)
+                    for b in [0, 1]
+                ]
+            )
+            frames.append(frame)
+        for bank in (0, 1):
+            fits = locate(frames[:16], bank, (480 * bank, 0, 480, 320))
+            self.assertTrue(fits)
+            result = trace(frames, fits[0][1], 100)
+            self.assertTrue(all(x and x.board == bank + 1 for x in result))
+            self.assertLess(
+                max(abs(x.start - i * 1000 - 323) for i, x in enumerate(result)), 10
+            )
+
+    def test_firmware_packets_and_mapping(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            exe = Path(tmp) / "vectors"
+            subprocess.run(
+                [
+                    "cc",
+                    "-Wall",
+                    "-Wextra",
+                    "-Werror",
+                    "-O2",
+                    "-Ifirmware",
+                    "firmware/protocol.c",
+                    "tests/protocol_test.c",
+                    "-o",
+                    exe,
+                ],
+                check=True,
+            )
+            data = np.frombuffer(subprocess.check_output([exe]), dtype=np.uint8)
+        rate = 375000
+        din = data[np.floor(np.arange(45000) * 1e5 / rate).astype(int)]
+        for stream in (din, 1 - din):
+            markers = list(packets(stream[731:], rate))
+            self.assertEqual([m.epoch for m in markers], list(range(1, 12)))
+            self.assertEqual(markers[0].sample, 3750 - 731)
+            self.assertEqual(markers[0].run, "0123456789abcdef")
+            frames = [decode(integrate(i * 1000 + 10000, 500)) for i in range(60)]
+            pairs = map_samples(frames, markers, 1000, rate, 100)
+            self.assertAlmostEqual(pairs[-1]["sample"], 69000 * 0.375 - 731)
+        bad = din.copy()
+        bad[3750 + 200 : 3750 + 207] ^= 1
+        self.assertNotIn(1, [m.epoch for m in packets(bad, rate)])
+
+    def test_cli(self):
+        rng = np.random.default_rng(455)
+        points = project(0)
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            np.savetxt(root / "xy", points, delimiter=",")
+            np.save(root / "flat", [image(points, np.ones(38), rng, noise=0)])
+
+            def run(*args):
+                return subprocess.check_output(["python", "-m", "optisync.cli", *args])
+
+            cal = run(
+                "trace",
+                root / "flat.npy",
+                "--calibrate",
+                "500",
+                "--points",
+                root / "xy",
+            )
+            (root / "cal").write_bytes(cal)
+            for i in [0, 1]:
+                frames = []
+                for t in np.arange(26) * 1000 + 317 + 12 * i:
+                    levels = integrate(t, 500)
+                    levels[16:32] /= 5
+                    frames.append(image(points, levels, rng, noise=0.1))
+                np.save(root / "clip", frames)
+                (root / str(i)).write_bytes(
+                    run(
+                        "trace",
+                        root / "clip.npy",
+                        "--calibration",
+                        root / "cal",
+                        "--points",
+                        root / "xy",
+                    )
+                )
+            result = json.loads(
+                run(
+                    "compare",
+                    root / "0",
+                    root / "1",
+                    "--fps",
+                    "1000",
+                    "--bound",
+                    "2000",
+                    "--common-run",
+                )
+            )
+            self.assertEqual(result["verdict"], "pass", result)
+            self.assertAlmostEqual(result["start_offset_us"], 12, delta=4)
+
+
+if __name__ == "__main__":
+    unittest.main()

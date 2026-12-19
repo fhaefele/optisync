@@ -6,10 +6,43 @@ pattern. An audio recorder can capture the same clock through a digital
 input. This gives an independent check even when every camera saved the
 expected number of frames.
 
-**Rev A · hardware specification · pre-prototype.** All performance and cost
-figures are design targets. No schematic, layout or manufacturing files have
-been released. The next step is to test the optical encoding in simulation
-before fixing the LED positions and driver circuitry.
+**Rev A is an unbuilt engineering prototype.** The [KiCad 10 project](board/OptiSync.kicad_pro),
+[schematic PDF](prototype/schematic.pdf), [assembly data](board/manufacturing),
+[review Gerbers and drills](prototype/OptiSync-A-review.zip), [firmware](firmware)
+and [analysis software](python/optisync) are available. No order has been
+placed. Keep the charge link open. The board needs an assembly orientation
+review and bench qualification before field use.
+
+![Rev A component placement viewed from the camera](prototype/board.png)
+
+The KiCad preview uses the default mask color and omits bodies without 3D
+models, including the BNC jacks and some controls. Specify matte black for
+an optical prototype if available. The [placement file](board/manufacturing/CPL.csv)
+and footprints define the actual locations.
+
+## What the design checks establish
+
+- [ERC](prototype/ERC.rpt) and [refilled DRC with schematic parity](prototype/DRC.rpt)
+  passed in KiCad 10.0.5. Four copper layers provide two signal layers,
+  a ground plane and a 3.35 V nominal logic plane. All 190 fitted components
+  are on the front. Review USB full-speed impedance, clock and latch
+  ringing, regulator switching loops and battery fault behavior on hardware.
+- The [simulation](simulation/results.json) integrates light over each
+  exposure. At the default 100 µs slot the modeled 95th percentile relative
+  timing errors were 2.87 µs at 500 µs exposure and 7.82 µs at 1 ms. These
+  numbers assume linear, calibrated light measurements with 1% Gaussian
+  noise. The 250 µs slot at 2.5 ms and 500 µs slot at 0.5 ms exceeded 10 µs
+  worst mean error in this sweep. Use the standard profile first.
+- Five synthetic image cases decoded 24/24 frames each, including separate
+  horizontal and vertical 60° views at 5 m with 5,924 px focal length. The
+  saturated and dim 10 m / 75° cases decoded none. Gain is an input to
+  the model. Actual radiant intensity, diffuser loss, lens response,
+  infrared sensitivity and cable shadows remain unmeasured.
+- The paired trace tests rejected a planted offset, frame loss, duplicate
+  and slip. Missing evidence was inconclusive. The optical code cannot
+  authenticate a run, distinguish whole wraps by itself or prove that a
+  stationary obstruction is an unlit LED. Confirm the common run, lock
+  and point visibility independently.
 
 ## Intended use
 
@@ -56,20 +89,19 @@ number of unreadable frames and uncertainty alongside each result.
 
 ## PCB and optics
 
-| Item | Starting design |
+| Item | Rev A implementation |
 | --- | --- |
-| Board | 150 × 100 mm, rounded corners, two-layer 1.6 mm FR4, 1 oz copper |
-| Assembly | Components on one side where possible. Consider four copper layers if routing or return paths require them |
+| Board | 150 × 100 mm, rounded corners, four-layer 1.6 mm FR4 |
+| Assembly | Top-side placement including the two BNC and two RJ45 jacks |
 | Optical face | Low-reflection black finish, minimal markings, no tall components in the viewing cone |
 | Emitters | Independently controlled visible red and 850 nm infrared LEDs, initially wide-angle 1206 packages |
-| Array | Interleaved 12 × 6 grid at about 12 mm pitch. Each wavelength gets 16 counter LEDs, 16 timing LEDs and four reference LEDs |
-| Identification | Asymmetric references for location and orientation, plus a selectable board ID. Allow up to six references per wavelength if needed |
+| Array | Interleaved 12 × 6 grid at 11 × 10 mm pitch. Each wavelength gets 16 counter LEDs, 16 timing LEDs and four reference LEDs |
+| Identification | Two extra asymmetric board ID lights per wavelength, ID 1–3 |
 | Controller | RP2040, external flash, 10–20 ppm crystal, USB-C data and power, SWD access |
-| LED drive | Four 16-channel constant-current drivers for the 64 code LEDs. Provide separate control for the 8–12 references |
-| Mounting | Four M3 holes, provision for a removable diffuser mask and rear battery enclosure with a ¼″-20 tripod insert |
+| LED drive | Five MBI5124GP-B drivers, four for code and one for the twelve references and ID lights |
+| Mounting | Four M3 holes, provision for a removable diffuser mask and rear strap plate with ¼″-20 bolt clearance |
 
-The 72-LED grid is a starting point. If testing calls for 76 LEDs, revise
-the placement and reference circuitry before layout. Check for obstruction
+The 76 emitters include a 72-LED grid and four outboard ID lights. Check for obstruction
 by the two BNC jacks, two RJ45 jacks, plugs, cables and diffuser walls at
 both extremes of the viewing cone. Test the bare board first. Compare a
 removable mask with separate 6–10 mm diffuser windows for contrast, light
@@ -82,7 +114,7 @@ measurement. Provide separate current adjustment for the red and IR counter
 and timing groups. A 100 µs timing pulse and a counter LED lit throughout
 a 1 ms exposure differ tenfold in illuminated time.
 
-## Optical timing proposal
+## Optical timing
 
 One LED advances through 16 positions. A 16-bit Gray counter advances once
 per sweep, changing one counter bit at the boundary. The camera integrates
@@ -170,7 +202,7 @@ each setup before interpreting audiovisual offsets.
   calibration modes. Test the worst-case all-on current separately.
   A recording may begin at any time without a calibration sequence.
 
-## Verification and release plan
+## Qualification plan
 
 1. **Simulate before layout.** Integrate light over actual exposure windows.
    Sweep start phase, frame rate, profile, rollover, exposure, gain, blur,
@@ -203,7 +235,184 @@ each setup before interpreting audiovisual offsets.
 
 ## Manufacturing budget
 
-Target **€10–15 per assembled board** with a ceiling of €20, excluding
-battery, enclosure, shipping and taxes. Include fabrication, parts, setup, feeders,
-assembly and inspection in the comparison. The budget remains unverified
-until complete quotes are available.
+The €10–15 goal and €20 ceiling are missed at prototype quantities.
+The [cost model](board/manufacturing/Estimate-USD.csv) uses the dated
+[JLCPCB stock snapshot via PCBParts](board/manufacturing/catalog.json)
+and [published economic assembly rates](https://jlcpcb.com/help/article/pcb-assembly-price).
+All 41 codes covered ten boards when checked. Stock changes and no parts are reserved.
+
+| Quantity | Parts each | Estimated subtotal each before bare PCB |
+| --- | ---: | ---: |
+| 5 | $27.05 | $44.31 |
+| 10 | $25.59 | $36.31 |
+
+The estimate includes setup, stencil, 17 extended SMT feeders, assembly
+and an assumed combined three-QFN X-ray tier. A live cart must confirm
+process eligibility, feeder and inspection tiers, overage, panelization
+and the actual board price. Battery, sensor, cables, mechanics, shipping
+and tax are excluded. Hand-fitting the same two BNC and two RJ45 parts
+saves about $0.62 each before labor. Omitting four keys saves about $0.10.
+Changing the connector sourcing is the first cost reduction to investigate.
+The four jacks account for $11.25 per board in these batches.
+
+## Rev A connections and bring-up
+
+1. Review the order preview against the native layout. CPL rotations are
+   KiCad angles, with the RJ45 origin shifted to the body center. Verify
+   the assembler's zero angles, both LED cathodes, QFN pin 1, paste
+   patterns, slide switch contacts, plugs and slot dimensions. Check
+   connector fit using samples. Do not send this package straight to production.
+2. Start on a current-limited 5 V USB-C supply rated for at least 500 mA.
+   Leave the cell disconnected and JP1 open. The
+   [BQ24074](https://www.ti.com/lit/ds/symlink/bq24074.pdf) is strapped
+   for USB500. It does not negotiate a larger supply or implement legacy
+   host pre-enumeration current control. Check SYS, the
+   [TPS63070](https://www.ti.com/lit/ds/symlink/tps63070.pdf) output and
+   the RP2040 core rail before loading firmware. SW1 controls the regulator.
+   Keep external wiring disconnected until reset levels are checked.
+3. J2 accepts only a protected 1S, 4.2 V full-charge pack with pin 1
+   positive. J3 is a pair of solder holes for a pack-mounted 10 kΩ NTC.
+   Verify the pack data sheet, thermistor curve, contact, polarity, fault
+   response, thermal limits and Q1/Q2 reverse protection with a battery
+   simulator. The nominal charge setting is about 405 mA. Leave JP1 open
+   until those tests pass. Closing JP1 enables charging even with SW1 off.
+   Do not substitute a fixed resistor for the sensor.
+4. Use **one leader** on a straight-through linear chain. Close both JP2
+   and JP3 on each end board only. Leave both open on the middle board.
+   J4 and J5 are parallel. Pins 1/2 carry timing A/B, 3/6 state A/B,
+   and 4/5/7/8 ground. Each board has its own supply. Use only these
+   dedicated ports, never LAN or PoE. Check ground potential first.
+5. J6 and J7 are non-isolated, series-limited logic outputs. Use compatible
+   high-impedance digital inputs. Do not use 50 Ω termination or a microphone
+   input. To select USB VBUS levels on J6, remove R38 before bridging JP4.
+   On J7, remove R42 before bridging JP5. **Never install both sources on
+   one output.** The higher level needs USB power. Check voltage and
+   polarity before attaching a recorder.
+6. Start with the bare target. The optional [mask](prototype/mask.dxf)
+   has 6 mm windows, and the [rear plate](prototype/backplate.dxf) has
+   strap slots and a clearance hole for a captive ¼″-20 bolt. DXF units
+   are mm. Use insulating spacers clear of through-hole pins and the
+   drivers. Allow space for battery swelling and strain relief. Check
+   oblique views with actual cables fitted, especially from the lower
+   edge. The plates have not been fabricated.
+
+TP1–5 expose the five current settings. TP6–10 are SWCLK, SWDIO, RESET_N,
+ground and logic supply respectively. TP11–14 are shift data, clock,
+latch and blank. TP15–20 are VBUS, SYS, BAT, TS, CHG_N and regulator enable.
+TP21–29 cover the differential pairs and sync logic. TP30–31 are DOUT1/2.
+Use the PCB editor to locate test pads. Verify SW7 continuity before
+using a chain. Firmware expects 1–2 for standalone, 2–3 for leader and
+2–4 or 3–4 for follower. Verify the USB status after each change.
+
+## Reproduce the checks
+
+Use Python 3.11 or later in a virtual environment, a host C compiler,
+KiCad 10 with its standard libraries, and the Pico SDK with its TinyUSB
+submodule, CMake and Arm GCC. The tested SDK was 2.2.0 with GCC 13.3.
+The CLI wrapper accepts KICAD_APPDIR or KICAD_APPIMAGE when needed.
+
+```sh
+python -m pip install -e .
+tools/with-kicad tools/export
+python tools/mount.py
+python -m simulation.qualify
+export PICO_SDK_PATH=/path/to/pico-sdk
+cmake -S firmware -B build/fw -DPICO_BOARD=pico -DPICO_NO_PICOTOOL=1
+cmake --build build/fw
+python -m unittest discover -s tests -v
+(cd prototype && sha256sum -c SHA256SUMS)
+```
+
+The check scripts regenerate the review files under build/review and
+BOM/CPL under board/manufacturing. To refresh prices, run
+`python tools/parts.py build/review/netlist.xml board/manufacturing/catalog.json`
+and repeat the export. Only public C numbers go to PCBParts. Recheck
+identity, stock and price breaks before quoting.
+
+## Firmware and recording
+
+Hold BOOT during power-up and copy the [UF2](prototype/OptiSync-A.uf2)
+onto the RP2040 boot volume. Use `optisync usb /dev/ttyACM0 test` to
+read status, ADC estimate and the CRC check value 29b1. This is a
+diagnostic. Verify the board visually and with
+a scope. A role change stops the engine. RUN toggles it. While stopped,
+MODE cycles wavelengths and +/− select gain presets. The default is
+standalone operation when set by the switch, red, ID 1, standard profile
+and automatic startup. Save IR-only settings before light-sensitive use.
+
+Send one command per line over USB CDC. Use `stop` before editing, `save`
+to persist settings, then `start`. The last 4 KiB flash sector stores
+one checksummed record. Invalid records load defaults. Check settings
+after an interrupted save.
+
+| Command | Argument |
+| --- | --- |
+| profile | 0–4 in ascending slot duration |
+| board | 1, 2 or 3, unique per target |
+| bank | 1 red, 2 IR, 3 both, 4 staggered. Stagger requires ≥50 µs |
+| gain | 0–15 bit mask boosting red counter, red timing, IR counter, IR timing in that order. Default 10 |
+| mode | 0 normal, 1 dark, 2 all, 3 checker, 4 individual, 5 auto calibration. Use standalone for tests |
+| led | 0–75 in schematic order |
+| out1, out2 | 0 timecode, 1 sweep, 2 PPS, 3 periodic, 4 counter-v1, 5 idle |
+| period | 20–100000000 µs, multiple of 10 |
+| invert | Bit 0 for DOUT1 and bit 1 for DOUT2 |
+| auto | 0 wait after boot, 1 start |
+| status, test, start, stop, save | No argument |
+
+The hardware engine shifts 80 bits per update at 10 MHz. Two DMA buffers
+per stream feed PIO. A leader emits a timing edge every 10 ms and
+announces the next epoch via 1 Mbaud 8N1. A follower waits for three
+consistent announcements and then aligns to each epoch edge. It blanks
+on invalid data or timeout and waits for a new lock. Exclude start,
+relock and fault intervals from analysis. Verify timeout response,
+inter-board drift within each 10 ms, worst-case USB traffic and setup
+margin on a scope. A missing edge may leave the last state visible
+until the watchdog logic detects the fault.
+
+OptiSync DIN packets start with 80 µs high and 40 µs low. Each bit uses
+two 20 µs halves, high-low for zero and low-high for one, LSB first per
+byte. The packet contains 0x4F, 0x10 OR profile, a nonzero 64-bit run
+ID and 32-bit epoch number (both little endian), then big-endian
+CRC-16/CCITT-FALSE of the first 14 bytes. The leading edge marks the
+epoch. The wired UART uses bit 3 of the profile byte for stagger and
+recalculates the CRC. The alternative counter-v1 format uses its own
+500 ms cadence. There is no acoustic emitter. The audio path uses the
+recorder's sampled digital input and a separately measured analog delay.
+
+## Analyze recordings
+
+Use stationary Mono8 arrays, an HDF5 dataset selected by `--dataset`, or
+video readable by OpenCV. Keep a fixed camera, exposure and gain for each
+calibration. First find centers from a moving code. Use `--roi X Y W H`
+to separate multiple boards, or supply 38 x,y pairs in driver order.
+Record individual LEDs at the **same current setting** as acquisition
+and concatenate the calibration frames. Avoid saturation. All-on and
+automatic tests force low current, so use them for low-gain settings only.
+Repeat for each camera. Use `--bank ir` and optionally `--stagger` for IR.
+
+```sh
+optisync trace preview.npy --save-points a.csv > preview.json
+optisync trace singles.npy --points a.csv --calibrate 500 --board 1 > gain-a.json
+optisync trace a.npy --points a.csv --calibration gain-a.json > a.json
+optisync compare a.json b.json --fps 1000 --bound 2000 --common-run
+optisync audio din.wav --channel 0 --bit 0 --trace a.json --fps 1000
+```
+
+Optical timestamps are modulo the profile repeat interval. The bound
+is independent evidence in µs, smaller than half that interval. Specify
+`--common-run` only after confirming the same run and uninterrupted lock.
+Pass requires calibrated traces, ≥99% paired coverage, no detected
+discontinuity and all corresponding starts within tolerance. The mean,
+95th percentile, drift and midpoint are separate statistics. A pass on
+one clip does not certify the instrument. Use `--delay` during calibration
+for measured optical latency and `--ppm` for the measured leader clock
+error. DIN mapping requires a unique optical wrap inside a continuous
+run of valid packets. For audio, positive `--delay` adds measured analog
+lag in µs to the reported sample location.
+
+For three-board captures, export common-scope transition times as CSV
+with columns `leader_us,b_us,c_us,bnc_us,din_us` and run
+`python tools/bench.py capture.csv --period 10000 --boards A,B,C --firmware 0.1`.
+Use corresponding transitions with a known period. Measure both edge
+polarities, supply variation, missing cable behavior, ultrasonic
+interference and battery runtime separately.
