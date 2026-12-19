@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+set -euo pipefail
+out=build/review
+base=board/OptiSync
+mkdir -p "$out"
+cli=${KICAD_CLI_PATH:-kicad-cli}
+"$cli" sch erc --exit-code-violations -o "$out/ERC.rpt" "$base.kicad_sch"
+"$cli" pcb drc --refill-zones --schematic-parity --exit-code-violations -o "$out/DRC.rpt" "$base.kicad_pcb"
+"$cli" sch export netlist --format kicadxml -o "$out/netlist.xml" "$base.kicad_sch"
+"$cli" sch export pdf -o "$out/schematic.pdf" "$base.kicad_sch"
+"$cli" pcb export pos --format csv --units mm -o "$out/positions.csv" "$base.kicad_pcb"
+plot=$(mktemp -d "$out/plots.XXXXXXXX")
+"$cli" pcb export gerbers --check-zones --layers F.Cu,In1.Cu,In2.Cu,B.Cu,F.Paste,F.Silkscreen,B.Silkscreen,F.Mask,B.Mask,Edge.Cuts -o "$plot/" "$base.kicad_pcb"
+"$cli" pcb export drill --excellon-separate-th --excellon-units mm -o "$plot/" "$base.kicad_pcb"
+python3 tools/assembly.py "$plot"

@@ -1,0 +1,7 @@
+Boards,Variant,Catalog parts each,Hand parts each,Extended SMT types,Setup + stencil + feeders each,SMT each,Manual each,X-ray each,Subtotal each before PCB,Short C numbers
+5,complete,27.05,0,17,12.38,1.019,1.405,2.46,44.31,
+5,hand RJ45 + BNC,15.803,11.247,17,12.38,1.019,0.782,2.46,43.69,
+5,omit four keys,26.971,0,17,12.38,0.994,1.405,2.46,44.21,
+10,complete,25.594,0,17,6.19,1.019,1.047,2.46,36.31,
+10,hand RJ45 + BNC,14.347,11.247,17,6.19,1.019,0.424,2.46,35.69,
+10,omit four keys,25.516,0,17,6.19,0.994,1.047,2.46,36.21,

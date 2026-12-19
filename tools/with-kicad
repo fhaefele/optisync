@@ -30,6 +30,7 @@ if ! command -v kicad-cli >/dev/null; then
     export PATH="$appdir/bin:$PATH"
     export KICAD10_SYMBOL_DIR="$appdir/share/kicad/symbols"
     export KICAD10_FOOTPRINT_DIR="$appdir/share/kicad/footprints"
+    export KICAD10_3DMODEL_DIR="$appdir/share/kicad/3dmodels"
     export KICAD_SYMBOL_DIR="$KICAD10_SYMBOL_DIR"
 fi
 KICAD_CLI_PATH=$(command -v kicad-cli)
