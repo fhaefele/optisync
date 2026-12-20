@@ -15,7 +15,8 @@ review and bench qualification before field use.
 
 ![Rev B component placement viewed from the camera](prototype/board.png)
 
-See the [back of the board](prototype/back.png), the
+See the [mask and controls with cables fitted](prototype/masked.png),
+the [back of the board](prototype/back.png), the
 [angled view with both BNC cables fitted](prototype/plugged.png) and the
 [connector edge](prototype/plugged-edge.png). Both BNC cables exit along
 the same edge as the USB-C and RJ45 cables.
@@ -168,10 +169,11 @@ or check bits are necessary. Never infer that a missing LED is off.
 
 ## Wired synchronization and audio
 
-- **Three identical boards.** Select standalone, leader or follower. Use
-  straight-through Ethernet patch cables in a linear chain with two RJ45
-  jacks per board. These are dedicated sync ports. They carry no Ethernet,
-  PoE or board power. Mark the ports clearly.
+- **Three identical boards.** Set SW7 to S (standalone), L (leader) or
+  F (follower). Use straight-through Ethernet patch cables in a linear
+  chain. SYNC 1 (J4) and SYNC 2 (J5) share both signal pairs. Either
+  jack works at either end of a link. They carry no Ethernet, PoE or
+  board power.
 - **Two differential pairs.** Use RS-485 signaling for a hardware timing
   edge and a separate data stream. Send the next state in advance. Define
   cable pinout, ground reference, end termination, startup and fault behavior
@@ -210,8 +212,9 @@ each setup before interpreting audiovisual offsets.
 - Use the [BQ24075](https://www.ti.com/lit/ds/symlink/bq24075.pdf) for power-path charging. Check downstream voltage limits, USB current
   availability, peak LED loads and thermal dissipation. Allow charging
   with the instrument off. Use the power switch as a control input.
-- Fit power and role sliders, start/stop, mode, brightness up/down and
-  recessed BOOTSEL for the first quote. No display. Use USB serial for
+- The power slider is on the right edge, with ON toward the LED field.
+  The left column has RUN, MODE, +, − and BOOT (BOOTSEL) from top to
+  bottom. The role slider sits beside USB-C. Use USB serial for
   full configuration, including startup behavior and timing intervals.
 - By default, start with saved settings and a fresh run ID. Followers
   wait for lock. USB connection changes must leave timing uninterrupted.
@@ -263,9 +266,9 @@ boards when checked. No parts are reserved.
 
 | Quantity | Installed parts each | Extra parts each | Bare PCB per lot | Assembled each | Lot total |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| 3 | $11.80 | $1.28 | $34 | $49.78 | $149.33 |
-| 5 | $11.06 | $0.72 | $34 | $33.97 | $169.85 |
-| 10 | $10.09 | $0.35 | $40 | $24.21 | $242.10 |
+| 3 | $11.81 | $1.27 | $34 | $49.77 | $149.32 |
+| 5 | $11.07 | $0.71 | $34 | $33.97 | $169.86 |
+| 10 | $10.10 | $0.34 | $40 | $24.22 | $242.15 |
 
 These are planning figures for green 1.6 mm FR4, lead-free HASL and top-only
 assembly. The bare board allowances use a [four-layer example](https://jlcpcb.com/blog/reduce-pcb-assembly-cost-prototype)
@@ -298,8 +301,10 @@ labor and separate shipping. The USB-C shield still requires soldering.
   transceivers use their integrated bus protection. Test the assembled
   device for ESD immunity, hot plugging and pulse integrity.
 - The [HRO USB-C socket](https://jlcpcb.com/partdetail/TYPE-C-31-M-12/C165948)
-  uses a local footprint with four shield slots. J2 is a vertical through-hole
-  JST PH header. Check fit with mating cables, rear clearance and polarity.
+  uses a local footprint with four shield slots. J2 is a right-angle
+  [JST PH](https://www.jst.com/wp-content/uploads/2021/08/ePH-new.pdf)
+  S2B-PH-K-S (C173752). Pin 1 is positive on the left in the front view.
+  Check cable polarity before connecting a pack.
   J4 and J5 use [BXCONN](https://datasheet.lcsc.com/datasheet/pdf/caedb6eb666ee5a7471d144b02e2a37d.pdf?productCode=C53699807).
   J6 and J7 use [DOSIN-801-0038](https://datasheet.lcsc.com/datasheet/pdf/1d148111d892635c73320c503fd2f7b7.pdf?productCode=C709673)
   right-angle jacks. Use C709673 for both. Earlier vertical-jack Rev B
@@ -322,9 +327,9 @@ The two-layer layout lacks a dedicated ground plane.
 1. Use the three files together from `build/order` after running `tools/export`.
    Upload the Gerber ZIP for fabrication and the two CSV files for top-side
    assembly. Review the placement preview against the native layout. The CPL
-   adjusts the USB-C, JST, RJ45 and BNC origins. Both BNCs use 180° in the CPL.
+   adjusts the USB-C, JST, power slider, RJ45 and BNC origins. Both BNCs use 180° in the CPL.
    The signal pins face inboard and the 2 mm stake holes sit closer to the edge.
-   Check that all four jacks and USB-C open outward. Verify
+   Check that all four jacks, USB-C and J2 open toward the bottom edge. Verify
    J2 polarity, both LED cathodes, IC pin 1, diode orientation, paste,
    slide switch contacts and slots. Verify connector fit with samples.
    Use the Gerber ZIP, BOM and CPL from the same commit. Check for 189
@@ -364,8 +369,11 @@ The two-layer layout lacks a dedicated ground plane.
    polarity before attaching a recorder.
 6. Start with the bare target. The optional [mask](prototype/mask.dxf)
    has 6 mm windows, and the [rear plate](prototype/backplate.dxf) has
-   strap slots and a clearance hole for a captive ¼″-20 bolt. DXF units
-   are mm. Use insulating spacers clear of through-hole pins and the
+   strap slots and a clearance hole for a captive ¼″-20 bolt. The PCB
+   has a 10 mm wide, 9.35 mm deep recess below J2. The matching plate
+   cutout lets the wires turn behind the board. The render assumes a
+   4.5 mm bend radius. Check your cable and enclosure before cutting
+   the plate. DXF units are mm. Use insulating spacers clear of through-hole pins and the
    drivers. Allow space for battery swelling and strain relief. Check
    oblique views with actual cables fitted, especially from the lower
    edge. The plates have not been fabricated. A 6 mm window at 60°
@@ -378,8 +386,8 @@ ground and logic supply respectively. TP11–14 are shift data, clock,
 latch and blank. TP15–20 are VBUS, SYS, BAT, TS, CHG_N and regulator enable.
 TP21–24 are T_P, T_N, D_P and D_N. TP25–29 are EDGE_IN, DRIVE, RX, TX
 and EDGE. TP30–31 are DOUT1/2. The TP numbers are printed beside the
-pads on the component side. Verify the marked
-left, center and right positions of SW7 by continuity before using a chain.
+pads on the component side. Verify the S, L and F positions of SW7
+by continuity before using a chain.
 Firmware accepts 1–2 or 1–3 for standalone, 2–3 for leader and
 2–4 or 3–4 for follower. Verify the USB status after each change.
 

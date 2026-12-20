@@ -71,30 +71,6 @@
       "20000": 0.0473
     }
   },
-  "C131337": {
-    "model": "B2B-PH-K-S(LF)(SN)",
-    "manufacturer": "JST",
-    "package": "Plugin,P=2mm",
-    "library_type": "extended",
-    "preferred": false,
-    "pcba_type": "economic",
-    "stock": 427820,
-    "price": 0.0311,
-    "data_source": {
-      "kind": "live_lookup",
-      "provider": "JLCPCB",
-      "observed_at": "2026-12-20T13:39:02.205648+00:00"
-    },
-    "mounting_type": "through_hole",
-    "tiers": {
-      "1": 0.0311,
-      "200": 0.0238,
-      "1000": 0.0204,
-      "2000": 0.018,
-      "10000": 0.017,
-      "20000": 0.0163
-    }
-  },
   "C14663": {
     "model": "CC0603KRX7R9BB104",
     "manufacturer": "YAGEO",
@@ -261,6 +237,30 @@
       "1000": 0.1036,
       "2000": 0.0989,
       "5000": 0.0961
+    }
+  },
+  "C173752": {
+    "model": "S2B-PH-K-S(LF)(SN)",
+    "manufacturer": "JST",
+    "package": "Push-Pull,P=2mm",
+    "library_type": "extended",
+    "preferred": false,
+    "pcba_type": "economic",
+    "stock": 112189,
+    "price": 0.0396,
+    "data_source": {
+      "kind": "live_lookup",
+      "provider": "JLCPCB",
+      "observed_at": "2026-12-20T14:18:19.580411+00:00"
+    },
+    "mounting_type": "through_hole",
+    "tiers": {
+      "1": 0.0396,
+      "200": 0.0316,
+      "1000": 0.0272,
+      "2000": 0.0246,
+      "10000": 0.0224,
+      "20000": 0.0211
     }
   },
   "C19666": {

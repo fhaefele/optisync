@@ -42,7 +42,7 @@ ANGLE = {
     "C7843": 180,  # level shifters
     "C15127": 180,  # AO3401A
     "C8545": 180,  # 2N7002
-    "C131337": 180,  # JST PH
+    "C173752": 180,  # JST PH side entry, pin 1 on the left
     "C53699807": 180,  # BXCONN pin 1 at lower right
     "C709673": 180,  # DOSIN supplier footprint opens toward the top
 }
@@ -184,9 +184,15 @@ def parts():
                 assert rot == 0 and code == "C165948"
                 y += 0.29
             elif ref == "J2":
-                assert rot == 0 and code == "C131337"
+                assert rot == 0 and code == "C173752"
+                assert fp == "JST_PH_S2B-PH-K_1x02_P2.00mm_Horizontal"
+                # The supplier origin is midway between the two pins.
                 x += 1
-                y -= 0.55
+            elif ref == "SW1":
+                assert rot == 90 and code == "C431541"
+                # In the supplier footprint the locating pegs are 0.55 mm
+                # below its origin. Rotating 90 degrees puts them to its right.
+                x -= 0.55
             elif ref in ("J4", "J5"):
                 assert rot == 180 and code == "C53699807"
                 x -= 3.57
@@ -362,8 +368,8 @@ def estimate(groups):
     )
 
 
-def check_bnc_drills(text, placements):
-    """Compare the rotated DOSIN supplier pattern with the plated drill file."""
+def check_connector_drills(text, placements):
+    """Compare supplier origins and rotations with the plated drill file."""
     tools = dict(re.findall(r"^(T\d+)C([\d.]+)$", text, re.MULTILINE))
     holes = {}
     diameter = None
@@ -372,6 +378,13 @@ def check_bnc_drills(text, placements):
             diameter = float(tools[line])
         elif match := re.fullmatch(r"X([\d.]+)Y(-?[\d.]+)", line):
             holes[tuple(map(float, match.groups()))] = diameter
+
+    battery = placements["J2"]
+    assert battery["Rotation"] == "180" and battery["Layer"] == "Top"
+    x, y = (float(battery[k].removesuffix("mm")) for k in ("Mid X", "Mid Y"))
+    assert (x, y) == (97.25, -83.7)
+    for offset in (-1, 1):
+        assert holes.get((x + offset, y)) == 0.75
 
     for ref, expected_x in (("J6", 112), ("J7", 134)):
         row = placements[ref]
@@ -412,7 +425,7 @@ def archive(plot):
                     assert f"X{x}Y-{y}" in text
         else:
             assert "C0.250" in text and text.count("G85") == 4
-            check_bnc_drills(text, placements)
+            check_connector_drills(text, placements)
     with ZipFile(REVIEW / "OptiSync-B-review.zip", "w", ZIP_DEFLATED) as z:
         for p in files:
             if p.suffix[1:] in required:
