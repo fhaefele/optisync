@@ -15,6 +15,18 @@ from simulation.qualify import engineering, faults, stressed_images
 
 
 class Target(unittest.TestCase):
+    def test_published_order_files(self):
+        order = Path("order/Rev-B")
+        reviewed = {
+            "OptiSync-B-Gerbers.zip": Path("prototype/OptiSync-B-review.zip"),
+            "BOM.csv": Path("board/manufacturing/BOM.csv"),
+            "CPL.csv": Path("board/manufacturing/CPL.csv"),
+        }
+        self.assertCountEqual([p.name for p in order.iterdir()], reviewed.keys())
+        for name, source in reviewed.items():
+            with self.subTest(file=name):
+                self.assertTrue((order / name).read_bytes() == source.read_bytes())
+
     def test_assembly_options(self):
         source = Path("board/manufacturing")
 

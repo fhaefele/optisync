@@ -13,6 +13,15 @@ and [analysis software](python/optisync) are available. No order has been
 placed. Keep the charge link open. The board needs an assembly orientation
 review and bench qualification before field use.
 
+**[Rev B order files for JLCPCB](order/Rev-B/)** include the
+[Gerbers and drills](order/Rev-B/OptiSync-B-Gerbers.zip),
+[BOM](order/Rev-B/BOM.csv) and [placement file](order/Rev-B/CPL.csv)
+for all 189 top-side parts. Use all three files from the same commit.
+
+Rev A was the first design packaged for review. Its charger, flash and
+USB-C footprint differ from Rev B. The Rev A Gerbers and firmware in
+`prototype/` are archived for use with that earlier design.
+
 ![Rev B component placement viewed from the camera](prototype/board.png)
 
 See the [mask and controls with cables fitted](prototype/masked.png),
@@ -324,7 +333,8 @@ The two-layer layout lacks a dedicated ground plane.
 
 ## Rev B connections and bring-up
 
-1. Use the three files together from `build/order` after running `tools/export`.
+1. Use [the Rev B order files](order/Rev-B/) or regenerate the complete
+   set in `build/order` with `tools/export`.
    Upload the Gerber ZIP for fabrication and the two CSV files for top-side
    assembly. Review the placement preview against the native layout. The CPL
    adjusts the USB-C, JST, power slider, RJ45 and BNC origins. Both BNCs use 180° in the CPL.
@@ -413,8 +423,11 @@ python -m unittest discover -s tests -v
 (cd prototype && sha256sum -c SHA256SUMS)
 ```
 
-The check scripts regenerate the review files under build/review and
-BOM/CPL under board/manufacturing. To refresh prices, run
+The check scripts regenerate the review files under `build/review` and
+the BOM and CPL under `board/manufacturing`. After reviewing a new export,
+copy all three files from `build/order` into `order/Rev-B` together and
+refresh the matching review archive and checksums in `prototype/`.
+To refresh prices, run
 `python tools/parts.py build/review/netlist.xml board/manufacturing/catalog.json`
 and repeat the export. Refresh the minimum and extra quantities from JLCPCB
 for any changed codes in `JLCPCB-allowances.csv`. Only public C numbers go to PCBParts. Recheck
