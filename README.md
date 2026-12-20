@@ -370,10 +370,11 @@ The two-layer layout lacks a dedicated ground plane.
 6. Start with the bare target. The optional [mask](prototype/mask.dxf)
    has 6 mm windows, and the [rear plate](prototype/backplate.dxf) has
    strap slots and a clearance hole for a captive ¼″-20 bolt. The PCB
-   has a 10 mm wide, 9.35 mm deep recess below J2. The matching plate
-   cutout lets the wires turn behind the board. The render assumes a
-   4.5 mm bend radius. Check your cable and enclosure before cutting
-   the plate. DXF units are mm. Use insulating spacers clear of through-hole pins and the
+   has a 6 × 6 mm wire recess below J2 with a flared entry. The matching
+   plate cutout lets the wires turn behind the board. The render assumes
+   1.2 mm diameter wires with a 4.5 mm bend radius. Check your cable and
+   enclosure before cutting the plate. DXF units are mm. Use insulating
+   spacers clear of through-hole pins and the
    drivers. Allow space for battery swelling and strain relief. Check
    oblique views with actual cables fitted, especially from the lower
    edge. The plates have not been fabricated. A 6 mm window at 60°

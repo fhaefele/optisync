@@ -45,10 +45,10 @@ def draw(filename, front):
             assert all(math.dist(p, q) >= 8 for q in centers[:i])
             hole(*p, 3.0)
     else:
-        # Keep the rear plate clear of the JST plug and the wire turn.
+        # Allow 0.75 mm either side of the 6 mm wire recess below J2.
         points += [
-            (150, 100), (105, 100), (103, 98), (103, 90),
-            (102, 89), (92.5, 89), (91.5, 90), (91.5, 98), (89.5, 100),
+            (150, 100), (102, 100), (101, 99), (101, 94),
+            (100, 93), (94.5, 93), (93.5, 94), (93.5, 99), (92.5, 100),
             (0, 100),
         ]
         # Two pairs of strap slots. Use insulating standoffs clear of THT tails.
