@@ -3,6 +3,7 @@
 import csv
 import json
 import re
+import shutil
 import sys
 import xml.etree.ElementTree as ET
 from collections import defaultdict
@@ -43,7 +44,7 @@ ANGLE = {
     "C8545": 180,  # 2N7002
     "C131337": 180,  # JST PH
     "C53699807": 180,  # BXCONN pin 1 at lower right
-    "C55318123": 45,  # BAT posts lie on the diagonals on this PCB
+    "C709673": 180,  # DOSIN supplier footprint opens toward the top
 }
 
 
@@ -177,7 +178,7 @@ def parts():
                 driver = 2 * b + i // 16 + 1 if i < 32 else 5
                 index = i % 16 if i < 32 else b * 6 + i - 32
                 assert pins[f"U{driver}", str(index + 5)] == pins[ref, "1"]
-            # Use body centers. The USB-C shell center is 2.30 mm from its
+            # Use supplier origins. The USB-C shell center is 2.30 mm from its
             # locating pegs, which are 2.59 mm above the footprint origin.
             if ref == "J1":
                 assert rot == 0 and code == "C165948"
@@ -190,6 +191,12 @@ def parts():
                 assert rot == 180 and code == "C53699807"
                 x -= 3.57
                 y -= 0.04
+            elif ref in ("J6", "J7"):
+                assert rot == 0 and code == "C709673"
+                assert fp == "BNC_DOSIN_801_0038"
+                # KiCad origin is pin 1. The supplier uses the midpoint
+                # between the signal row and the stakes 5.05 mm outboard.
+                y -= 5.05 / 2
             rot = (rot + ANGLE.get(code, 0)) % 360
             locations.append([ref, f"{x:.4f}mm", f"{y:.4f}mm", "Top", int(rot)])
     assert sorted(p[0] for p in locations) == sorted(components)
@@ -248,7 +255,7 @@ def estimate(groups):
         }
     assert allowances.keys() == groups.keys()
     rows, detail = [], []
-    for boards, bare in [(5, 34), (10, 40)]:
+    for boards, bare in [(3, 34), (5, 34), (10, 40)]:
         for variant, omit in {"complete": set(), **HAND}.items():
             parts_usd = hand = feeders = extra = 0
             short = []
@@ -290,10 +297,12 @@ def estimate(groups):
             setup = (8.18 + 1.53 + feeders * 3.07) / boards
             # 626 numbered SMT pads include four pairs on shared USB lands.
             smt = (622 - (15 if SLIDERS <= omit else 0)) * 0.0016
-            # USB shell, battery header, two RJ45s and two BNCs.
-            pins = 4 + (0 if "J2" in omit else 2) + (0 if JACKS <= omit else 38)
+            # USB shield, battery header, two 14-pin RJ45s and two 4-pin BNCs.
+            pins = 4 + (0 if "J2" in omit else 2)
+            if not JACKS <= omit:
+                pins += 2 * 14 + 2 * 4
             manual = pins * 0.0164 + 3.58 / boards
-            inspection = 3 * 0.82  # conservative combined QFN allowance
+            inspection = 3 * (1.64 if 3 * boards <= 10 else 0.82)  # QFN tier
             subtotal = parts_usd + extra + hand + setup + smt + manual + inspection
             rows.append(
                 [
@@ -353,12 +362,40 @@ def estimate(groups):
     )
 
 
+def check_bnc_drills(text, placements):
+    """Compare the rotated DOSIN supplier pattern with the plated drill file."""
+    tools = dict(re.findall(r"^(T\d+)C([\d.]+)$", text, re.MULTILINE))
+    holes = {}
+    diameter = None
+    for line in text.splitlines():
+        if line in tools:
+            diameter = float(tools[line])
+        elif match := re.fullmatch(r"X([\d.]+)Y(-?[\d.]+)", line):
+            holes[tuple(map(float, match.groups()))] = diameter
+
+    for ref, expected_x in (("J6", 112), ("J7", 134)):
+        row = placements[ref]
+        assert row["Rotation"] == "180" and row["Layer"] == "Top"
+        x, y = (float(row[k].removesuffix("mm")) for k in ("Mid X", "Mid Y"))
+        assert (x, y) == (expected_x, -90.775), ref
+        # Pin 1 and ground are inboard. The two stakes are toward the edge.
+        for dx, dy, size in (
+            (0, 2.525, 0.95),
+            (2.5, 2.525, 0.95),
+            (-5.05, -2.525, 2.0),
+            (5.05, -2.525, 2.0),
+        ):
+            point = (round(x + dx, 4), round(y + dy, 4))
+            assert holes.get(point) == size, (ref, point, size)
+
+
 def archive(plot):
     files = sorted(plot.iterdir())
     required = {"gtl", "g1", "g2", "gbl", "gtp", "gto", "gbo", "gts", "gbs", "gm1"}
     assert {p.suffix[1:] for p in files} >= required, files
     with (SOURCE / "CPL.csv").open() as stream:
-        fitted = {row["Designator"] for row in csv.DictReader(stream)}
+        placements = {row["Designator"]: row for row in csv.DictReader(stream)}
+    fitted = set(placements)
     paste = next(p for p in files if p.suffix == ".gtp").read_text()
     # J1 has surface mount contacts as well as four plated shield slots.
     printed = set(re.findall(r"^%TO\.C,([^*]+)\*%", paste, re.MULTILINE))
@@ -375,11 +412,17 @@ def archive(plot):
                     assert f"X{x}Y-{y}" in text
         else:
             assert "C0.250" in text and text.count("G85") == 4
+            check_bnc_drills(text, placements)
     with ZipFile(REVIEW / "OptiSync-B-review.zip", "w", ZIP_DEFLATED) as z:
         for p in files:
             if p.suffix[1:] in required:
                 assert "M02*" in p.read_text()
             z.write(p, p.name)
+    order = REVIEW.parent / "order"
+    order.mkdir(exist_ok=True)
+    shutil.copyfile(REVIEW / "OptiSync-B-review.zip", order / "OptiSync-B-Gerbers.zip")
+    for filename in ("BOM.csv", "CPL.csv"):
+        shutil.copyfile(SOURCE / filename, order / filename)
 
 
 if __name__ == "__main__":

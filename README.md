@@ -15,10 +15,10 @@ review and bench qualification before field use.
 
 ![Rev B component placement viewed from the camera](prototype/board.png)
 
-See the [back of the board](prototype/back.png) and the
-[angled view with both BNC cables fitted](prototype/plugged.png).
-From the [connector edge](prototype/plugged-edge.png), the cables can hide
-the main OUT labels. The numbers repeat along the edge below the jacks.
+See the [back of the board](prototype/back.png), the
+[angled view with both BNC cables fitted](prototype/plugged.png) and the
+[connector edge](prototype/plugged-edge.png). Both BNC cables exit along
+the same edge as the USB-C and RJ45 cables.
 The KiCad views show all 189 fitted parts using library models and
 [simplified bodies](board/OptiSync.3dshapes) for visibility checks.
 The plugs are illustrative. Check fit with the actual cables and use the
@@ -263,15 +263,18 @@ boards when checked. No parts are reserved.
 
 | Quantity | Installed parts each | Extra parts each | Bare PCB per lot | Assembled each | Lot total |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| 5 | $11.51 | $0.72 | $34 | $34.46 | $172.28 |
-| 10 | $10.55 | $0.35 | $40 | $24.70 | $246.95 |
+| 3 | $11.80 | $1.28 | $34 | $49.78 | $149.33 |
+| 5 | $11.06 | $0.72 | $34 | $33.97 | $169.85 |
+| 10 | $10.09 | $0.35 | $40 | $24.21 | $242.10 |
 
 These are planning figures for green 1.6 mm FR4, lead-free HASL and top-only
 assembly. The bare board allowances use a [four-layer example](https://jlcpcb.com/blog/reduce-pcb-assembly-cost-prototype)
 and [area pricing](https://jlcpcb.com/news/discount-on-quality-4-layer-pcbs).
 Check finish, process eligibility, part minimums and inspection tiers in the
 cart. Budget 14 extended SMT feeders ($42.98 per lot), manual soldering for
-44 through-hole joints and an allowance of $2.46 per board for three QFNs.
+42 through-hole joints and a combined X-ray allowance for three QFNs.
+The three-board scenario assumes five bare boards, three assembled and
+$4.92 per assembled board for inspection. The larger lots use $2.46 each.
 Shipping, tax, battery, sensor, cables and mechanics are excluded.
 
 The default BOM and CPL include all parts. Optional pairs under
@@ -297,9 +300,10 @@ labor and separate shipping. The USB-C shield still requires soldering.
 - The [HRO USB-C socket](https://jlcpcb.com/partdetail/TYPE-C-31-M-12/C165948)
   uses a local footprint with four shield slots. J2 is a vertical through-hole
   JST PH header. Check fit with mating cables, rear clearance and polarity.
-  J4–J7 retain the [BXCONN](https://datasheet.lcsc.com/datasheet/pdf/caedb6eb666ee5a7471d144b02e2a37d.pdf?productCode=C53699807)
-  and [BAT](https://datasheet.lcsc.com/datasheet/pdf/0e116e7e0c66f060615f35109f763e29.pdf?productCode=C55318123#page=6)
-  footprints of the E4 study.
+  J4 and J5 use [BXCONN](https://datasheet.lcsc.com/datasheet/pdf/caedb6eb666ee5a7471d144b02e2a37d.pdf?productCode=C53699807).
+  J6 and J7 use [DOSIN-801-0038](https://datasheet.lcsc.com/datasheet/pdf/1d148111d892635c73320c503fd2f7b7.pdf?productCode=C709673)
+  right-angle jacks. Use C709673 for both. Earlier vertical-jack Rev B
+  files have a different drill pattern and different component positions.
 - The [KT-0603R](https://jlcpcb.com/partdetail/Hubei_KENTOElec-KT0603R/C2286)
   keeps the red LED centers and nominal 120° beam. Retest brightness,
   angular response and diffuser spacing at the actual drive currents.
@@ -315,18 +319,21 @@ The two-layer layout lacks a dedicated ground plane.
 
 ## Rev B connections and bring-up
 
-1. Review the order preview against the native layout. The CPL adjusts
-   the USB-C, JST and RJ45 origins and includes supplier rotation offsets from
-   `tools/assembly.py`. Check the 45° BNC posts, RJ45 and USB openings,
+1. Use the three files together from `build/order` after running `tools/export`.
+   Upload the Gerber ZIP for fabrication and the two CSV files for top-side
+   assembly. Review the placement preview against the native layout. The CPL
+   adjusts the USB-C, JST, RJ45 and BNC origins. Both BNCs use 180° in the CPL.
+   The signal pins face inboard and the 2 mm stake holes sit closer to the edge.
+   Check that all four jacks and USB-C open outward. Verify
    J2 polarity, both LED cathodes, IC pin 1, diode orientation, paste,
    slide switch contacts and slots. Verify connector fit with samples.
    Use the Gerber ZIP, BOM and CPL from the same commit. Check for 189
    top parts including five through-hole parts. Both LED banks have the
    cathode toward the controls. The red part uses a different supplier
    pad numbering convention from the IR part. Check K against the PCB.
-   BNC centers are 15 mm apart. Two [14.5 mm collars](https://landing.rayfast.com/wp-content/uploads/2024/01/BNC.pdf#page=2)
-   leave only 0.5 mm nominal clearance. Check the full plug bodies, boots
-   and access to the bayonet locks.
+   BNC centers are 22 mm apart. Two [14.5 mm collars](https://landing.rayfast.com/wp-content/uploads/2024/01/BNC.pdf#page=2)
+   leave 7.5 mm nominal clearance. Two 19 mm bodies leave 3 mm. Check the
+   full boots and access to the bayonet locks on a sample.
 2. Start on a current-limited 5 V USB-C supply rated for at least 500 mA.
    Leave the cell disconnected and JP1 open. The
    [BQ24075](https://www.ti.com/lit/ds/symlink/bq24075.pdf) has SYSOFF grounded

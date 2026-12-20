@@ -6,12 +6,12 @@
     "library_type": "extended",
     "preferred": false,
     "pcba_type": "economic",
-    "stock": 10788,
+    "stock": 10745,
     "price": 1.1983,
     "data_source": {
       "kind": "live_lookup",
       "provider": "JLCPCB",
-      "observed_at": "2026-12-20T07:46:56.859260+00:00"
+      "observed_at": "2026-12-20T13:39:02.213197+00:00"
     },
     "mounting_type": "smd",
     "tiers": {
@@ -30,12 +30,12 @@
     "library_type": "extended",
     "preferred": false,
     "pcba_type": "economic",
-    "stock": 308,
+    "stock": 204,
     "price": 0.1085,
     "data_source": {
       "kind": "live_lookup",
       "provider": "JLCPCB",
-      "observed_at": "2026-12-20T07:46:56.099075+00:00"
+      "observed_at": "2026-12-20T13:39:02.213794+00:00"
     },
     "mounting_type": "smd",
     "tiers": {
@@ -54,12 +54,12 @@
     "library_type": "basic",
     "preferred": false,
     "pcba_type": "economic",
-    "stock": 2332296,
+    "stock": 2330514,
     "price": 0.08,
     "data_source": {
       "kind": "live_lookup",
       "provider": "JLCPCB",
-      "observed_at": "2026-12-20T07:46:56.862391+00:00"
+      "observed_at": "2026-12-20T13:39:02.328546+00:00"
     },
     "mounting_type": "smd",
     "tiers": {
@@ -78,12 +78,12 @@
     "library_type": "extended",
     "preferred": false,
     "pcba_type": "economic",
-    "stock": 427990,
+    "stock": 427820,
     "price": 0.0311,
     "data_source": {
       "kind": "live_lookup",
       "provider": "JLCPCB",
-      "observed_at": "2026-12-20T07:46:56.947953+00:00"
+      "observed_at": "2026-12-20T13:39:02.205648+00:00"
     },
     "mounting_type": "through_hole",
     "tiers": {
@@ -102,12 +102,12 @@
     "library_type": "basic",
     "preferred": false,
     "pcba_type": "economic",
-    "stock": 29169320,
+    "stock": 28965772,
     "price": 0.0045,
     "data_source": {
       "kind": "live_lookup",
       "provider": "JLCPCB",
-      "observed_at": "2026-12-20T07:46:57.462782+00:00"
+      "observed_at": "2026-12-20T13:39:03.791468+00:00"
     },
     "mounting_type": "smd",
     "tiers": {
@@ -126,12 +126,12 @@
     "library_type": "basic",
     "preferred": false,
     "pcba_type": "economic",
-    "stock": 1729685,
+    "stock": 1730590,
     "price": 0.0788,
     "data_source": {
       "kind": "live_lookup",
       "provider": "JLCPCB",
-      "observed_at": "2026-12-20T07:46:58.228320+00:00"
+      "observed_at": "2026-12-20T13:39:04.142061+00:00"
     },
     "mounting_type": "smd",
     "tiers": {
@@ -155,7 +155,7 @@
     "data_source": {
       "kind": "live_lookup",
       "provider": "JLCPCB",
-      "observed_at": "2026-12-20T07:46:59.052149+00:00"
+      "observed_at": "2026-12-20T13:39:03.712880+00:00"
     },
     "mounting_type": "smd",
     "tiers": {
@@ -174,12 +174,12 @@
     "library_type": "basic",
     "preferred": false,
     "pcba_type": "economic",
-    "stock": 12817991,
+    "stock": 12822563,
     "price": 0.0087,
     "data_source": {
       "kind": "live_lookup",
       "provider": "JLCPCB",
-      "observed_at": "2026-12-20T07:46:59.177136+00:00"
+      "observed_at": "2026-12-20T13:39:03.881930+00:00"
     },
     "mounting_type": "smd",
     "tiers": {
@@ -198,12 +198,12 @@
     "library_type": "basic",
     "preferred": false,
     "pcba_type": "economic",
-    "stock": 8765574,
+    "stock": 8734742,
     "price": 0.022,
     "data_source": {
       "kind": "live_lookup",
       "provider": "JLCPCB",
-      "observed_at": "2026-12-20T07:46:59.245780+00:00"
+      "observed_at": "2026-12-20T13:39:05.202754+00:00"
     },
     "mounting_type": "smd",
     "tiers": {
@@ -222,12 +222,12 @@
     "library_type": "basic",
     "preferred": false,
     "pcba_type": "economic",
-    "stock": 985682,
+    "stock": 984844,
     "price": 0.011,
     "data_source": {
       "kind": "live_lookup",
       "provider": "JLCPCB",
-      "observed_at": "2026-12-20T07:47:00.184560+00:00"
+      "observed_at": "2026-12-20T13:39:05.303081+00:00"
     },
     "mounting_type": "smd",
     "tiers": {
@@ -246,12 +246,12 @@
     "library_type": "extended",
     "preferred": false,
     "pcba_type": "economic",
-    "stock": 235888,
+    "stock": 232624,
     "price": 0.186,
     "data_source": {
       "kind": "live_lookup",
       "provider": "JLCPCB",
-      "observed_at": "2026-12-20T07:47:00.349548+00:00"
+      "observed_at": "2026-12-20T13:39:05.237359+00:00"
     },
     "mounting_type": "smd",
     "tiers": {
@@ -270,12 +270,12 @@
     "library_type": "basic",
     "preferred": false,
     "pcba_type": "economic",
-    "stock": 3264846,
+    "stock": 3259309,
     "price": 0.0136,
     "data_source": {
       "kind": "live_lookup",
       "provider": "JLCPCB",
-      "observed_at": "2026-12-20T07:47:01.053213+00:00"
+      "observed_at": "2026-12-20T13:39:05.440669+00:00"
     },
     "mounting_type": "smd",
     "tiers": {
@@ -294,12 +294,12 @@
     "library_type": "extended",
     "preferred": false,
     "pcba_type": "economic",
-    "stock": 65291,
+    "stock": 65082,
     "price": 1.0811,
     "data_source": {
       "kind": "live_lookup",
       "provider": "JLCPCB",
-      "observed_at": "2026-12-20T07:47:01.194330+00:00"
+      "observed_at": "2026-12-20T13:39:06.751513+00:00"
     },
     "mounting_type": "smd",
     "tiers": {
@@ -318,12 +318,12 @@
     "library_type": "basic",
     "preferred": false,
     "pcba_type": "economic",
-    "stock": 19841256,
+    "stock": 19786796,
     "price": 0.002,
     "data_source": {
       "kind": "live_lookup",
       "provider": "JLCPCB",
-      "observed_at": "2026-12-20T07:47:01.459107+00:00"
+      "observed_at": "2026-12-20T13:39:06.772602+00:00"
     },
     "mounting_type": "smd",
     "tiers": {
@@ -342,12 +342,12 @@
     "library_type": "basic",
     "preferred": false,
     "pcba_type": "economic",
-    "stock": 33768926,
+    "stock": 33646578,
     "price": 0.0015,
     "data_source": {
       "kind": "live_lookup",
       "provider": "JLCPCB",
-      "observed_at": "2026-12-20T07:47:02.193795+00:00"
+      "observed_at": "2026-12-20T13:39:06.932962+00:00"
     },
     "mounting_type": "smd",
     "tiers": {
@@ -366,12 +366,12 @@
     "library_type": "basic",
     "preferred": false,
     "pcba_type": "economic",
-    "stock": 3464734,
+    "stock": 3473554,
     "price": 0.0016,
     "data_source": {
       "kind": "live_lookup",
       "provider": "JLCPCB",
-      "observed_at": "2026-12-20T07:47:02.573337+00:00"
+      "observed_at": "2026-12-20T13:39:06.843731+00:00"
     },
     "mounting_type": "smd",
     "tiers": {
@@ -390,12 +390,12 @@
     "library_type": "basic",
     "preferred": false,
     "pcba_type": "economic",
-    "stock": 1040195,
+    "stock": 1039376,
     "price": 0.0015,
     "data_source": {
       "kind": "live_lookup",
       "provider": "JLCPCB",
-      "observed_at": "2026-12-20T07:47:03.168868+00:00"
+      "observed_at": "2026-12-20T13:39:07.935894+00:00"
     },
     "mounting_type": "smd",
     "tiers": {
@@ -414,12 +414,12 @@
     "library_type": "basic",
     "preferred": false,
     "pcba_type": "economic",
-    "stock": 3040920,
+    "stock": 3037020,
     "price": 0.0024,
     "data_source": {
       "kind": "live_lookup",
       "provider": "JLCPCB",
-      "observed_at": "2026-12-20T07:47:02.867986+00:00"
+      "observed_at": "2026-12-20T13:39:08.098322+00:00"
     },
     "mounting_type": "smd",
     "tiers": {
@@ -438,12 +438,12 @@
     "library_type": "basic",
     "preferred": false,
     "pcba_type": "economic",
-    "stock": 9493668,
+    "stock": 9477024,
     "price": 0.0076,
     "data_source": {
       "kind": "live_lookup",
       "provider": "JLCPCB",
-      "observed_at": "2026-12-20T07:47:03.677348+00:00"
+      "observed_at": "2026-12-20T13:39:08.429342+00:00"
     },
     "mounting_type": "smd",
     "tiers": {
@@ -462,12 +462,12 @@
     "library_type": "basic",
     "preferred": false,
     "pcba_type": "economic",
-    "stock": 2849269,
+    "stock": 2846249,
     "price": 0.0016,
     "data_source": {
       "kind": "live_lookup",
       "provider": "JLCPCB",
-      "observed_at": "2026-12-20T07:47:04.535736+00:00"
+      "observed_at": "2026-12-20T13:39:08.161603+00:00"
     },
     "mounting_type": "smd",
     "tiers": {
@@ -486,12 +486,12 @@
     "library_type": "basic",
     "preferred": false,
     "pcba_type": "economic",
-    "stock": 637026,
+    "stock": 636352,
     "price": 0.0016,
     "data_source": {
       "kind": "live_lookup",
       "provider": "JLCPCB",
-      "observed_at": "2026-12-20T07:47:04.908039+00:00"
+      "observed_at": "2026-12-20T13:39:09.271959+00:00"
     },
     "mounting_type": "smd",
     "tiers": {
@@ -510,12 +510,12 @@
     "library_type": "basic",
     "preferred": false,
     "pcba_type": "economic",
-    "stock": 3582112,
+    "stock": 3574538,
     "price": 0.0019,
     "data_source": {
       "kind": "live_lookup",
       "provider": "JLCPCB",
-      "observed_at": "2026-12-20T07:47:04.253621+00:00"
+      "observed_at": "2026-12-20T13:39:09.531885+00:00"
     },
     "mounting_type": "smd",
     "tiers": {
@@ -534,12 +534,12 @@
     "library_type": "basic",
     "preferred": false,
     "pcba_type": "economic",
-    "stock": 699675,
+    "stock": 698613,
     "price": 0.0015,
     "data_source": {
       "kind": "live_lookup",
       "provider": "JLCPCB",
-      "observed_at": "2026-12-20T07:47:04.948776+00:00"
+      "observed_at": "2026-12-20T13:39:09.894117+00:00"
     },
     "mounting_type": "smd",
     "tiers": {
@@ -558,12 +558,12 @@
     "library_type": "basic",
     "preferred": false,
     "pcba_type": "economic",
-    "stock": 13012522,
+    "stock": 12992021,
     "price": 0.0015,
     "data_source": {
       "kind": "live_lookup",
       "provider": "JLCPCB",
-      "observed_at": "2026-12-20T07:47:06.526748+00:00"
+      "observed_at": "2026-12-20T13:39:09.624443+00:00"
     },
     "mounting_type": "smd",
     "tiers": {
@@ -587,7 +587,7 @@
     "data_source": {
       "kind": "live_lookup",
       "provider": "JLCPCB",
-      "observed_at": "2026-12-20T07:47:06.862155+00:00"
+      "observed_at": "2026-12-20T13:39:10.654135+00:00"
     },
     "mounting_type": "smd",
     "tiers": {
@@ -606,12 +606,12 @@
     "library_type": "basic",
     "preferred": false,
     "pcba_type": "economic",
-    "stock": 17603151,
+    "stock": 17578358,
     "price": 0.002,
     "data_source": {
       "kind": "live_lookup",
       "provider": "JLCPCB",
-      "observed_at": "2026-12-20T07:47:07.215100+00:00"
+      "observed_at": "2026-12-20T13:39:11.106721+00:00"
     },
     "mounting_type": "smd",
     "tiers": {
@@ -630,12 +630,12 @@
     "library_type": "basic",
     "preferred": false,
     "pcba_type": "economic",
-    "stock": 47616273,
+    "stock": 47488107,
     "price": 0.0017,
     "data_source": {
       "kind": "live_lookup",
       "provider": "JLCPCB",
-      "observed_at": "2026-12-20T07:47:06.847002+00:00"
+      "observed_at": "2026-12-20T13:39:10.929699+00:00"
     },
     "mounting_type": "smd",
     "tiers": {
@@ -654,12 +654,12 @@
     "library_type": "basic",
     "preferred": false,
     "pcba_type": "economic",
-    "stock": 4969711,
+    "stock": 4961388,
     "price": 0.0033,
     "data_source": {
       "kind": "live_lookup",
       "provider": "JLCPCB",
-      "observed_at": "2026-12-20T07:47:08.797691+00:00"
+      "observed_at": "2026-12-20T13:39:11.092946+00:00"
     },
     "mounting_type": "smd",
     "tiers": {
@@ -678,12 +678,12 @@
     "library_type": "extended",
     "preferred": false,
     "pcba_type": "economic",
-    "stock": 26616,
+    "stock": 26316,
     "price": 0.1165,
     "data_source": {
       "kind": "live_lookup",
       "provider": "JLCPCB",
-      "observed_at": "2026-12-20T07:47:08.531755+00:00"
+      "observed_at": "2026-12-20T13:39:12.228922+00:00"
     },
     "mounting_type": "smd",
     "tiers": {
@@ -707,7 +707,7 @@
     "data_source": {
       "kind": "live_lookup",
       "provider": "JLCPCB",
-      "observed_at": "2026-12-20T07:47:08.131658+00:00"
+      "observed_at": "2026-12-20T13:39:12.176048+00:00"
     },
     "mounting_type": "smd",
     "tiers": {
@@ -731,7 +731,7 @@
     "data_source": {
       "kind": "live_lookup",
       "provider": "JLCPCB",
-      "observed_at": "2026-12-20T07:47:09.085076+00:00"
+      "observed_at": "2026-12-20T13:39:12.520187+00:00"
     },
     "mounting_type": "smd",
     "tiers": {
@@ -750,12 +750,12 @@
     "library_type": "extended",
     "preferred": false,
     "pcba_type": "economic",
-    "stock": 3253,
+    "stock": 3203,
     "price": 0.7929,
     "data_source": {
       "kind": "live_lookup",
       "provider": "JLCPCB",
-      "observed_at": "2026-12-20T07:47:10.255179+00:00"
+      "observed_at": "2026-12-20T13:39:12.358197+00:00"
     },
     "mounting_type": "smd",
     "tiers": {
@@ -774,12 +774,12 @@
     "library_type": "basic",
     "preferred": false,
     "pcba_type": "economic",
-    "stock": 674923,
+    "stock": 673422,
     "price": 0.0196,
     "data_source": {
       "kind": "live_lookup",
       "provider": "JLCPCB",
-      "observed_at": "2026-12-20T07:47:10.843669+00:00"
+      "observed_at": "2026-12-20T13:39:13.597377+00:00"
     },
     "mounting_type": "smd",
     "tiers": {
@@ -798,12 +798,12 @@
     "library_type": "basic",
     "preferred": false,
     "pcba_type": "economic",
-    "stock": 5098713,
+    "stock": 5093934,
     "price": 0.0015,
     "data_source": {
       "kind": "live_lookup",
       "provider": "JLCPCB",
-      "observed_at": "2026-12-20T07:47:10.173719+00:00"
+      "observed_at": "2026-12-20T13:39:13.899862+00:00"
     },
     "mounting_type": "smd",
     "tiers": {
@@ -822,12 +822,12 @@
     "library_type": "extended",
     "preferred": false,
     "pcba_type": "economic",
-    "stock": 72135,
+    "stock": 72065,
     "price": 0.0611,
     "data_source": {
       "kind": "live_lookup",
       "provider": "JLCPCB",
-      "observed_at": "2026-12-20T07:47:10.671633+00:00"
+      "observed_at": "2026-12-20T13:39:13.710368+00:00"
     },
     "mounting_type": "smd",
     "tiers": {
@@ -851,7 +851,7 @@
     "data_source": {
       "kind": "live_lookup",
       "provider": "JLCPCB",
-      "observed_at": "2026-12-20T07:47:12.087438+00:00"
+      "observed_at": "2026-12-20T13:39:14.072056+00:00"
     },
     "mounting_type": "smd",
     "tiers": {
@@ -875,7 +875,7 @@
     "data_source": {
       "kind": "live_lookup",
       "provider": "JLCPCB",
-      "observed_at": "2026-12-20T07:47:11.733340+00:00"
+      "observed_at": "2026-12-20T13:39:14.906651+00:00"
     },
     "mounting_type": "through_hole",
     "tiers": {
@@ -887,28 +887,28 @@
       "1000": 0.1938
     }
   },
-  "C55318123": {
-    "model": "BWBNC-KE-Z4*10.8",
-    "manufacturer": "BAT WIRELESS",
+  "C709673": {
+    "model": "DOSIN-801-0038",
+    "manufacturer": "dosinconn",
     "package": "Plugin",
     "library_type": "extended",
     "preferred": false,
     "pcba_type": "economic",
-    "stock": 936,
-    "price": 0.9264,
+    "stock": 2010,
+    "price": 0.6545,
     "data_source": {
       "kind": "live_lookup",
       "provider": "JLCPCB",
-      "observed_at": "2026-12-20T07:47:11.865361+00:00"
+      "observed_at": "2026-12-20T13:39:15.198052+00:00"
     },
     "mounting_type": "through_hole",
     "tiers": {
-      "1": 0.9264,
-      "10": 0.7506,
-      "30": 0.6627,
-      "100": 0.5764,
-      "500": 0.5243,
-      "1000": 0.4966
+      "1": 0.6545,
+      "10": 0.5243,
+      "50": 0.4592,
+      "100": 0.3957,
+      "500": 0.3566,
+      "1000": 0.3371
     }
   },
   "C7843": {
@@ -918,12 +918,12 @@
     "library_type": "extended",
     "preferred": false,
     "pcba_type": "economic",
-    "stock": 218279,
+    "stock": 217494,
     "price": 0.0819,
     "data_source": {
       "kind": "live_lookup",
       "provider": "JLCPCB",
-      "observed_at": "2026-12-20T07:47:12.159382+00:00"
+      "observed_at": "2026-12-20T13:39:15.191832+00:00"
     },
     "mounting_type": "smd",
     "tiers": {
@@ -942,12 +942,12 @@
     "library_type": "basic",
     "preferred": false,
     "pcba_type": "economic",
-    "stock": 4686000,
+    "stock": 4679606,
     "price": 0.015,
     "data_source": {
       "kind": "live_lookup",
       "provider": "JLCPCB",
-      "observed_at": "2026-12-20T07:47:13.316359+00:00"
+      "observed_at": "2026-12-20T13:39:15.286127+00:00"
     },
     "mounting_type": "smd",
     "tiers": {
@@ -971,7 +971,7 @@
     "data_source": {
       "kind": "live_lookup",
       "provider": "JLCPCB",
-      "observed_at": "2026-12-20T07:47:13.915355+00:00"
+      "observed_at": "2026-12-20T13:39:16.353763+00:00"
     },
     "mounting_type": "smd",
     "tiers": {
