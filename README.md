@@ -15,7 +15,7 @@ review and bench qualification before field use.
 
 ![Rev B component placement viewed from the camera](prototype/board.png)
 
-See the [rear hardware legend](prototype/back.png) and the
+See the [back of the board](prototype/back.png) and the
 [angled view with both BNC cables fitted](prototype/plugged.png).
 From the [connector edge](prototype/plugged-edge.png), the cables can hide
 the main OUT labels. The numbers repeat along the edge below the jacks.
@@ -369,8 +369,9 @@ The two-layer layout lacks a dedicated ground plane.
 TP1–5 expose the five current settings. TP6–10 are SWCLK, SWDIO, RESET_N,
 ground and logic supply respectively. TP11–14 are shift data, clock,
 latch and blank. TP15–20 are VBUS, SYS, BAT, TS, CHG_N and regulator enable.
-TP21–29 cover the differential pairs and sync logic. TP30–31 are DOUT1/2.
-Match the front TP numbers to the net names on the back. Verify the marked
+TP21–24 are T_P, T_N, D_P and D_N. TP25–29 are EDGE_IN, DRIVE, RX, TX
+and EDGE. TP30–31 are DOUT1/2. The TP numbers are printed beside the
+pads on the component side. Verify the marked
 left, center and right positions of SW7 by continuity before using a chain.
 Firmware accepts 1–2 or 1–3 for standalone, 2–3 for leader and
 2–4 or 3–4 for follower. Verify the USB status after each change.
