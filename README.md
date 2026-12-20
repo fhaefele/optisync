@@ -15,10 +15,16 @@ review and bench qualification before field use.
 
 ![Rev B component placement viewed from the camera](prototype/board.png)
 
-The KiCad preview uses the default mask color and omits bodies without 3D
-models, including the BNC, USB-C and RJ45 jacks and some controls. Use the
-removable mask to evaluate a dark background with green solder mask. The [placement file](board/manufacturing/CPL.csv)
-and footprints define the actual locations.
+See the [rear hardware legend](prototype/back.png) and the
+[angled view with both BNC cables fitted](prototype/plugged.png).
+From the [connector edge](prototype/plugged-edge.png), the cables can hide
+the main OUT labels. The numbers repeat along the edge below the jacks.
+The KiCad views show all 189 fitted parts using library models and
+[simplified bodies](board/OptiSync.3dshapes) for visibility checks.
+The plugs are illustrative. Check fit with the actual cables and use the
+[placement file](board/manufacturing/CPL.csv) and footprints for assembly.
+LED references and cathode bars identify physical parts. Firmware assigns
+their functions.
 
 ## What the design checks establish
 
@@ -318,7 +324,9 @@ The two-layer layout lacks a dedicated ground plane.
    top parts including five through-hole parts. Both LED banks have the
    cathode toward the controls. The red part uses a different supplier
    pad numbering convention from the IR part. Check K against the PCB.
-   BNC centers are 15 mm apart. Check the mating collars and finger clearance.
+   BNC centers are 15 mm apart. Two [14.5 mm collars](https://landing.rayfast.com/wp-content/uploads/2024/01/BNC.pdf#page=2)
+   leave only 0.5 mm nominal clearance. Check the full plug bodies, boots
+   and access to the bayonet locks.
 2. Start on a current-limited 5 V USB-C supply rated for at least 500 mA.
    Leave the cell disconnected and JP1 open. The
    [BQ24075](https://www.ti.com/lit/ds/symlink/bq24075.pdf) has SYSOFF grounded
@@ -362,8 +370,9 @@ TP1–5 expose the five current settings. TP6–10 are SWCLK, SWDIO, RESET_N,
 ground and logic supply respectively. TP11–14 are shift data, clock,
 latch and blank. TP15–20 are VBUS, SYS, BAT, TS, CHG_N and regulator enable.
 TP21–29 cover the differential pairs and sync logic. TP30–31 are DOUT1/2.
-Use the PCB editor to locate test pads. Verify SW7 continuity before
-using a chain. Firmware accepts 1–2 or 1–3 for standalone, 2–3 for leader and
+Match the front TP numbers to the net names on the back. Verify the marked
+left, center and right positions of SW7 by continuity before using a chain.
+Firmware accepts 1–2 or 1–3 for standalone, 2–3 for leader and
 2–4 or 3–4 for follower. Verify the USB status after each change.
 
 ## Reproduce the checks

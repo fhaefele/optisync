@@ -481,14 +481,13 @@
 		(descr "LED SMD 1206 (3216 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: http://www.tortai-tech.com/upload/download/2011102023233369053.pdf)")
 		(tags "LED")
 		(property "Reference" "D60"
-			(at 0 -1.83 0)
+			(at 4 0 0)
 			(layer "F.SilkS")
-			(hide yes)
 			(uuid "32cac326-23c7-4e10-8d4e-a4a5be7ffc49")
 			(effects
 				(font
-					(size 1 1)
-					(thickness 0.15)
+					(size 0.82 0.82)
+					(thickness 0.139)
 				)
 			)
 		)
@@ -693,14 +692,13 @@
 		(descr "LED SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: http://www.tortai-tech.com/upload/download/2011102023233369053.pdf)")
 		(tags "LED")
 		(property "Reference" "D38"
-			(at 0 -1.83 0)
+			(at 4 0 0)
 			(layer "F.SilkS")
-			(hide yes)
 			(uuid "4250ec8f-62f9-40bb-9bf2-dafd6b91508c")
 			(effects
 				(font
-					(size 1 1)
-					(thickness 0.15)
+					(size 0.82 0.82)
+					(thickness 0.139)
 				)
 			)
 		)
@@ -1231,14 +1229,13 @@
 		(descr "LED SMD 1206 (3216 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: http://www.tortai-tech.com/upload/download/2011102023233369053.pdf)")
 		(tags "LED")
 		(property "Reference" "D73"
-			(at 0 -1.83 0)
+			(at 4 0 0)
 			(layer "F.SilkS")
-			(hide yes)
 			(uuid "a1e562fc-8ec0-4fde-a809-71a2d2786dbc")
 			(effects
 				(font
-					(size 1 1)
-					(thickness 0.15)
+					(size 0.82 0.82)
+					(thickness 0.139)
 				)
 			)
 		)
@@ -1932,14 +1929,13 @@
 		(descr "LED SMD 1206 (3216 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: http://www.tortai-tech.com/upload/download/2011102023233369053.pdf)")
 		(tags "LED")
 		(property "Reference" "D42"
-			(at 0 -1.83 0)
+			(at 4 0 0)
 			(layer "F.SilkS")
-			(hide yes)
 			(uuid "0f66acd2-9a10-436a-b5d9-2a674acb306c")
 			(effects
 				(font
-					(size 1 1)
-					(thickness 0.15)
+					(size 0.82 0.82)
+					(thickness 0.139)
 				)
 			)
 		)
@@ -2144,14 +2140,13 @@
 		(descr "SMD pad as test Point, diameter 1.0mm")
 		(tags "test point SMD pad")
 		(property "Reference" "TP31"
-			(at 0 -1.448 0)
+			(at 2.2 -1.7 0)
 			(layer "F.SilkS")
-			(hide yes)
 			(uuid "669a1bad-42a2-4e8f-bf62-61b2c597aea4")
 			(effects
 				(font
-					(size 1 1)
-					(thickness 0.15)
+					(size 0.8 0.8)
+					(thickness 0.136)
 				)
 			)
 		)
@@ -2247,14 +2242,13 @@
 		(descr "LED SMD 1206 (3216 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: http://www.tortai-tech.com/upload/download/2011102023233369053.pdf)")
 		(tags "LED")
 		(property "Reference" "D71"
-			(at 0 -1.83 0)
+			(at 4 0 0)
 			(layer "F.SilkS")
-			(hide yes)
 			(uuid "03d90b27-02d7-43f1-b750-cac2ea6f6d89")
 			(effects
 				(font
-					(size 1 1)
-					(thickness 0.15)
+					(size 0.82 0.82)
+					(thickness 0.139)
 				)
 			)
 		)
@@ -2932,7 +2926,7 @@
 			(uuid "b392f7b7-9abc-45c7-ae39-2cde3e7b99a9")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Button_Switch_SMD.3dshapes/SW_Push_1P1T_XKB_TS-1187A.step"
+		(model "${KIPRJMOD}/OptiSync.3dshapes/TS-1187A.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -2951,14 +2945,13 @@
 		(descr "LED SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: http://www.tortai-tech.com/upload/download/2011102023233369053.pdf)")
 		(tags "LED")
 		(property "Reference" "D4"
-			(at 0 -1.83 0)
+			(at 4 0 0)
 			(layer "F.SilkS")
-			(hide yes)
 			(uuid "541a7803-f0c1-4b27-9d60-0bd1fc817e81")
 			(effects
 				(font
-					(size 1 1)
-					(thickness 0.15)
+					(size 0.82 0.82)
+					(thickness 0.139)
 				)
 			)
 		)
@@ -3554,6 +3547,17 @@
 			(uuid "4dbc1374-a75b-4e0e-8bae-76be01a52a42")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/OptiSync.3dshapes/RJ45-8P8C-D-11.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "LED_SMD:LED_0603_1608Metric"
 		(layer "F.Cu")
@@ -3562,14 +3566,13 @@
 		(descr "LED SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: http://www.tortai-tech.com/upload/download/2011102023233369053.pdf)")
 		(tags "LED")
 		(property "Reference" "D13"
-			(at 0 -1.83 0)
+			(at 4 0 0)
 			(layer "F.SilkS")
-			(hide yes)
 			(uuid "73a3c56c-9b03-488d-a143-762049686d65")
 			(effects
 				(font
-					(size 1 1)
-					(thickness 0.15)
+					(size 0.82 0.82)
+					(thickness 0.139)
 				)
 			)
 		)
@@ -3937,14 +3940,13 @@
 		(descr "LED SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: http://www.tortai-tech.com/upload/download/2011102023233369053.pdf)")
 		(tags "LED")
 		(property "Reference" "D3"
-			(at 0 -1.83 0)
+			(at 4 0 0)
 			(layer "F.SilkS")
-			(hide yes)
 			(uuid "b67110ca-7da2-4b12-b125-3a542d0e0dce")
 			(effects
 				(font
-					(size 1 1)
-					(thickness 0.15)
+					(size 0.82 0.82)
+					(thickness 0.139)
 				)
 			)
 		)
@@ -4149,14 +4151,13 @@
 		(descr "SMD pad as test Point, diameter 1.0mm")
 		(tags "test point SMD pad")
 		(property "Reference" "TP3"
-			(at 0 -1.448 0)
+			(at 2.9 0 0)
 			(layer "F.SilkS")
-			(hide yes)
 			(uuid "b5394ecc-1ad4-4e09-8e8b-973c60ce21ae")
 			(effects
 				(font
-					(size 1 1)
-					(thickness 0.15)
+					(size 0.8 0.8)
+					(thickness 0.136)
 				)
 			)
 		)
@@ -4252,14 +4253,13 @@
 		(descr "LED SMD 1206 (3216 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: http://www.tortai-tech.com/upload/download/2011102023233369053.pdf)")
 		(tags "LED")
 		(property "Reference" "D67"
-			(at 0 -1.83 0)
+			(at 4 0 0)
 			(layer "F.SilkS")
-			(hide yes)
 			(uuid "2e99ff86-04b9-4966-8628-3fbe348148a3")
 			(effects
 				(font
-					(size 1 1)
-					(thickness 0.15)
+					(size 0.82 0.82)
+					(thickness 0.139)
 				)
 			)
 		)
@@ -4621,7 +4621,7 @@
 			(uuid "3392765e-d4be-466e-8077-a68f87deb342")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Package_SON.3dshapes/Texas_DPY0002A_0.6x1mm_P0.65mm.step"
+		(model "${KIPRJMOD}/OptiSync.3dshapes/DPY0002A.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -4640,14 +4640,13 @@
 		(descr "SMD pad as test Point, diameter 1.0mm")
 		(tags "test point SMD pad")
 		(property "Reference" "TP10"
-			(at 0 -1.448 0)
+			(at 0 -2.3 90)
 			(layer "F.SilkS")
-			(hide yes)
 			(uuid "96f412ff-77ba-4ab8-a40f-9fcd26755a87")
 			(effects
 				(font
-					(size 1 1)
-					(thickness 0.15)
+					(size 0.8 0.8)
+					(thickness 0.136)
 				)
 			)
 		)
@@ -4743,14 +4742,13 @@
 		(descr "SMD pad as test Point, diameter 1.0mm")
 		(tags "test point SMD pad")
 		(property "Reference" "TP24"
-			(at 0 -1.448 0)
+			(at -2.3 -1.3 0)
 			(layer "F.SilkS")
-			(hide yes)
 			(uuid "37173a89-3361-4477-85dd-1d94ec95ca86")
 			(effects
 				(font
-					(size 1 1)
-					(thickness 0.15)
+					(size 0.8 0.8)
+					(thickness 0.136)
 				)
 			)
 		)
@@ -4846,14 +4844,13 @@
 		(descr "SMD pad as test Point, diameter 1.0mm")
 		(tags "test point SMD pad")
 		(property "Reference" "TP30"
-			(at 0 -1.448 0)
+			(at 2.2 -1.7 0)
 			(layer "F.SilkS")
-			(hide yes)
 			(uuid "04580424-d5df-412b-ad14-d1361e575aae")
 			(effects
 				(font
-					(size 1 1)
-					(thickness 0.15)
+					(size 0.8 0.8)
+					(thickness 0.136)
 				)
 			)
 		)
@@ -5275,14 +5272,13 @@
 		(descr "LED SMD 1206 (3216 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: http://www.tortai-tech.com/upload/download/2011102023233369053.pdf)")
 		(tags "LED")
 		(property "Reference" "D39"
-			(at 0 -1.83 0)
+			(at 4 0 0)
 			(layer "F.SilkS")
-			(hide yes)
 			(uuid "2c0361ec-0bba-4f5e-a9aa-d312f9af14dc")
 			(effects
 				(font
-					(size 1 1)
-					(thickness 0.15)
+					(size 0.82 0.82)
+					(thickness 0.139)
 				)
 			)
 		)
@@ -5487,14 +5483,13 @@
 		(descr "LED SMD 1206 (3216 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: http://www.tortai-tech.com/upload/download/2011102023233369053.pdf)")
 		(tags "LED")
 		(property "Reference" "D40"
-			(at 0 -1.83 0)
+			(at 4 0 0)
 			(layer "F.SilkS")
-			(hide yes)
 			(uuid "cc5fe2fb-2486-48b3-9237-520d7cacd079")
 			(effects
 				(font
-					(size 1 1)
-					(thickness 0.15)
+					(size 0.82 0.82)
+					(thickness 0.139)
 				)
 			)
 		)
@@ -5699,14 +5694,13 @@
 		(descr "LED SMD 1206 (3216 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: http://www.tortai-tech.com/upload/download/2011102023233369053.pdf)")
 		(tags "LED")
 		(property "Reference" "D52"
-			(at 0 -1.83 0)
+			(at 4 0 0)
 			(layer "F.SilkS")
-			(hide yes)
 			(uuid "027cf2c4-13a5-4151-8d51-da261e5b85cf")
 			(effects
 				(font
-					(size 1 1)
-					(thickness 0.15)
+					(size 0.82 0.82)
+					(thickness 0.139)
 				)
 			)
 		)
@@ -6384,7 +6378,7 @@
 			(uuid "b0e88995-e734-42a3-b2cb-41bc54fd0de6")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Button_Switch_SMD.3dshapes/SW_Push_1P1T_XKB_TS-1187A.step"
+		(model "${KIPRJMOD}/OptiSync.3dshapes/TS-1187A.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -6403,14 +6397,13 @@
 		(descr "LED SMD 1206 (3216 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: http://www.tortai-tech.com/upload/download/2011102023233369053.pdf)")
 		(tags "LED")
 		(property "Reference" "D50"
-			(at 0 -1.83 0)
+			(at 3.18 0 0)
 			(layer "F.SilkS")
-			(hide yes)
 			(uuid "3e6b248d-cc32-412e-9020-c885371cbce1")
 			(effects
 				(font
-					(size 1 1)
-					(thickness 0.15)
+					(size 0.82 0.82)
+					(thickness 0.139)
 				)
 			)
 		)
@@ -6615,14 +6608,13 @@
 		(descr "LED SMD 1206 (3216 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: http://www.tortai-tech.com/upload/download/2011102023233369053.pdf)")
 		(tags "LED")
 		(property "Reference" "D51"
-			(at 0 -1.83 0)
+			(at 4 0 0)
 			(layer "F.SilkS")
-			(hide yes)
 			(uuid "25066043-d372-4ddb-a061-b4c01d3606b0")
 			(effects
 				(font
-					(size 1 1)
-					(thickness 0.15)
+					(size 0.82 0.82)
+					(thickness 0.139)
 				)
 			)
 		)
@@ -6827,14 +6819,13 @@
 		(descr "LED SMD 1206 (3216 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: http://www.tortai-tech.com/upload/download/2011102023233369053.pdf)")
 		(tags "LED")
 		(property "Reference" "D56"
-			(at 0 -1.83 0)
+			(at 4 0 0)
 			(layer "F.SilkS")
-			(hide yes)
 			(uuid "80a80d1d-134f-4b7b-b506-e095e1b2b344")
 			(effects
 				(font
-					(size 1 1)
-					(thickness 0.15)
+					(size 0.82 0.82)
+					(thickness 0.139)
 				)
 			)
 		)
@@ -7039,14 +7030,13 @@
 		(descr "QFN, 56 Pin (https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf#page=607)")
 		(tags "QFN NoLead")
 		(property "Reference" "U6"
-			(at 0 -4.83 0)
+			(at 6 -1.4 0)
 			(layer "F.SilkS")
-			(hide yes)
 			(uuid "8324d0fb-7481-4caa-a8bb-d159abfe5a7c")
 			(effects
 				(font
-					(size 1 1)
-					(thickness 0.15)
+					(size 0.9 0.9)
+					(thickness 0.153)
 				)
 			)
 		)
@@ -8282,7 +8272,7 @@
 			(uuid "f675e34a-6077-4e8c-8d52-50d14ef6805e")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Button_Switch_SMD.3dshapes/SW_SPDT_Shouhan_MSK12C02.step"
+		(model "${KIPRJMOD}/OptiSync.3dshapes/MSK12C02.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -8301,14 +8291,13 @@
 		(descr "LED SMD 1206 (3216 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: http://www.tortai-tech.com/upload/download/2011102023233369053.pdf)")
 		(tags "LED")
 		(property "Reference" "D46"
-			(at 0 -1.83 0)
+			(at 4 0 0)
 			(layer "F.SilkS")
-			(hide yes)
 			(uuid "f4181554-7333-4ad6-b8b8-e15e7a91b977")
 			(effects
 				(font
-					(size 1 1)
-					(thickness 0.15)
+					(size 0.82 0.82)
+					(thickness 0.139)
 				)
 			)
 		)
@@ -9002,14 +8991,13 @@
 		(descr "LED SMD 1206 (3216 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: http://www.tortai-tech.com/upload/download/2011102023233369053.pdf)")
 		(tags "LED")
 		(property "Reference" "D55"
-			(at 0 -1.83 0)
+			(at 4 0 0)
 			(layer "F.SilkS")
-			(hide yes)
 			(uuid "8914a820-d3f8-4cf6-a174-6805d76461a8")
 			(effects
 				(font
-					(size 1 1)
-					(thickness 0.15)
+					(size 0.82 0.82)
+					(thickness 0.139)
 				)
 			)
 		)
@@ -9214,14 +9202,13 @@
 		(descr "LED SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: http://www.tortai-tech.com/upload/download/2011102023233369053.pdf)")
 		(tags "LED")
 		(property "Reference" "D35"
-			(at 0 -1.83 0)
+			(at 4 0 0)
 			(layer "F.SilkS")
-			(hide yes)
 			(uuid "916cfd7f-f0fd-4bee-95eb-88068d32255c")
 			(effects
 				(font
-					(size 1 1)
-					(thickness 0.15)
+					(size 0.82 0.82)
+					(thickness 0.139)
 				)
 			)
 		)
@@ -9426,14 +9413,13 @@
 		(descr "LED SMD 1206 (3216 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: http://www.tortai-tech.com/upload/download/2011102023233369053.pdf)")
 		(tags "LED")
 		(property "Reference" "D57"
-			(at 0 -1.83 0)
+			(at 4 0 0)
 			(layer "F.SilkS")
-			(hide yes)
 			(uuid "2d7ff8e1-5eb7-4ae0-bcd6-2c350f9eea10")
 			(effects
 				(font
-					(size 1 1)
-					(thickness 0.15)
+					(size 0.82 0.82)
+					(thickness 0.139)
 				)
 			)
 		)
@@ -9638,14 +9624,13 @@
 		(descr "LED SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: http://www.tortai-tech.com/upload/download/2011102023233369053.pdf)")
 		(tags "LED")
 		(property "Reference" "D19"
-			(at 0 -1.83 0)
+			(at 4 0 0)
 			(layer "F.SilkS")
-			(hide yes)
 			(uuid "21bad4bb-6261-49d6-b67b-b2cfaf818c8b")
 			(effects
 				(font
-					(size 1 1)
-					(thickness 0.15)
+					(size 0.82 0.82)
+					(thickness 0.139)
 				)
 			)
 		)
@@ -10176,14 +10161,13 @@
 		(descr "SMD pad as test Point, diameter 1.0mm")
 		(tags "test point SMD pad")
 		(property "Reference" "TP29"
-			(at 0 -1.448 0)
+			(at 0 3.2 90)
 			(layer "F.SilkS")
-			(hide yes)
 			(uuid "f5f01d1b-1dbf-4b68-b45b-1d462381b9a7")
 			(effects
 				(font
-					(size 1 1)
-					(thickness 0.15)
+					(size 0.8 0.8)
+					(thickness 0.136)
 				)
 			)
 		)
@@ -10605,14 +10589,13 @@
 		(descr "SMD pad as test Point, diameter 1.0mm")
 		(tags "test point SMD pad")
 		(property "Reference" "TP18"
-			(at 0 -1.448 0)
+			(at -1 -1.9 0)
 			(layer "F.SilkS")
-			(hide yes)
 			(uuid "058086a3-258a-4cb2-a5c2-7361e449a4e9")
 			(effects
 				(font
-					(size 1 1)
-					(thickness 0.15)
+					(size 0.8 0.8)
+					(thickness 0.136)
 				)
 			)
 		)
@@ -11334,17 +11317,6 @@
 			(uuid "2e18fec2-dc84-4763-a7e4-e68cfdcf27cb")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Connector_Wire.3dshapes/SolderWire-0.127sqmm_1x02_P3.7mm_D0.48mm_OD1mm.step"
-			(offset
-				(xyz 0 0 0)
-			)
-			(scale
-				(xyz 1 1 1)
-			)
-			(rotate
-				(xyz 0 0 0)
-			)
-		)
 	)
 	(footprint "Capacitor_SMD:C_0805_2012Metric"
 		(layer "F.Cu")
@@ -11679,14 +11651,13 @@
 		(descr "SSOP24: plastic shrink small outline package; 24 leads; body width 3.9 mm; lead pitch 0.635; (see NXP SSOP-TSSOP-VSO-REFLOW.pdf and sot556-1_po.pdf)")
 		(tags "SSOP 0.635")
 		(property "Reference" "U4"
-			(at 0 -5.4 0)
+			(at -1 -6 0)
 			(layer "F.SilkS")
-			(hide yes)
 			(uuid "90872574-e900-46ed-ad83-282e58369f29")
 			(effects
 				(font
-					(size 1 1)
-					(thickness 0.15)
+					(size 0.9 0.9)
+					(thickness 0.153)
 				)
 			)
 		)
@@ -12106,14 +12077,13 @@
 		(descr "LED SMD 1206 (3216 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: http://www.tortai-tech.com/upload/download/2011102023233369053.pdf)")
 		(tags "LED")
 		(property "Reference" "D63"
-			(at 0 -1.83 0)
+			(at 4 0 0)
 			(layer "F.SilkS")
-			(hide yes)
 			(uuid "bd1518cf-3a2f-4d47-8bdc-c7a0c02dad7f")
 			(effects
 				(font
-					(size 1 1)
-					(thickness 0.15)
+					(size 0.82 0.82)
+					(thickness 0.139)
 				)
 			)
 		)
@@ -12318,14 +12288,13 @@
 		(descr "SOT, 6 Pin (JEDEC MO-178 Var AB https://www.jedec.org/document_search?search_api_views_fulltext=MO-178)")
 		(tags "SOT TO_SOT_SMD")
 		(property "Reference" "U13"
-			(at 0 -2.4 0)
+			(at 0 -4.85 0)
 			(layer "F.SilkS")
-			(hide yes)
 			(uuid "d4a81a82-0cef-42ca-95b8-7ca3c8c9cbf3")
 			(effects
 				(font
-					(size 1 1)
-					(thickness 0.15)
+					(size 0.9 0.9)
+					(thickness 0.153)
 				)
 			)
 		)
@@ -12838,14 +12807,13 @@
 		(descr "SMD pad as test Point, diameter 1.0mm")
 		(tags "test point SMD pad")
 		(property "Reference" "TP11"
-			(at 0 -1.448 0)
+			(at 3.6 0 0)
 			(layer "F.SilkS")
-			(hide yes)
 			(uuid "187f1618-2d91-4da8-a4e2-56d5ad0d7ac9")
 			(effects
 				(font
-					(size 1 1)
-					(thickness 0.15)
+					(size 0.8 0.8)
+					(thickness 0.136)
 				)
 			)
 		)
@@ -13104,14 +13072,13 @@
 		(descr "SMD pad as test Point, diameter 1.0mm")
 		(tags "test point SMD pad")
 		(property "Reference" "TP14"
-			(at 0 -1.448 0)
+			(at 3.5 0 0)
 			(layer "F.SilkS")
-			(hide yes)
 			(uuid "ea5ec68e-fd8b-4a33-91b0-eff7fe4856c0")
 			(effects
 				(font
-					(size 1 1)
-					(thickness 0.15)
+					(size 0.8 0.8)
+					(thickness 0.136)
 				)
 			)
 		)
@@ -13836,6 +13803,17 @@
 			(uuid "d89adce8-ea08-493a-9e83-de408eff323d")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/OptiSync.3dshapes/BAT-BNC-vertical.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "LED_SMD:LED_0603_1608Metric"
 		(layer "F.Cu")
@@ -13844,14 +13822,13 @@
 		(descr "LED SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: http://www.tortai-tech.com/upload/download/2011102023233369053.pdf)")
 		(tags "LED")
 		(property "Reference" "D12"
-			(at 0 -1.83 0)
+			(at 4 0 0)
 			(layer "F.SilkS")
-			(hide yes)
 			(uuid "44188888-ab0c-4563-99ad-75956aca8f42")
 			(effects
 				(font
-					(size 1 1)
-					(thickness 0.15)
+					(size 0.82 0.82)
+					(thickness 0.139)
 				)
 			)
 		)
@@ -14056,14 +14033,13 @@
 		(descr "SMD pad as test Point, diameter 1.0mm")
 		(tags "test point SMD pad")
 		(property "Reference" "TP20"
-			(at 0 -1.448 0)
+			(at 1.5 3.7 0)
 			(layer "F.SilkS")
-			(hide yes)
 			(uuid "296e0634-a0fb-4dc7-88a5-e307917d95e6")
 			(effects
 				(font
-					(size 1 1)
-					(thickness 0.15)
+					(size 0.8 0.8)
+					(thickness 0.136)
 				)
 			)
 		)
@@ -14159,14 +14135,13 @@
 		(descr "LED SMD 1206 (3216 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: http://www.tortai-tech.com/upload/download/2011102023233369053.pdf)")
 		(tags "LED")
 		(property "Reference" "D65"
-			(at 0 -1.83 0)
+			(at -3.95 0 0)
 			(layer "F.SilkS")
-			(hide yes)
 			(uuid "050e3435-67d4-4469-b472-3b338347c570")
 			(effects
 				(font
-					(size 1 1)
-					(thickness 0.15)
+					(size 0.82 0.82)
+					(thickness 0.139)
 				)
 			)
 		)
@@ -14371,14 +14346,13 @@
 		(descr "LED SMD 1206 (3216 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: http://www.tortai-tech.com/upload/download/2011102023233369053.pdf)")
 		(tags "LED")
 		(property "Reference" "D45"
-			(at 0 -1.83 0)
+			(at 4 0 0)
 			(layer "F.SilkS")
-			(hide yes)
 			(uuid "4ad57636-d49c-4f3e-8156-54c971b4d860")
 			(effects
 				(font
-					(size 1 1)
-					(thickness 0.15)
+					(size 0.82 0.82)
+					(thickness 0.139)
 				)
 			)
 		)
@@ -14746,14 +14720,13 @@
 		(descr "LED SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: http://www.tortai-tech.com/upload/download/2011102023233369053.pdf)")
 		(tags "LED")
 		(property "Reference" "D21"
-			(at 0 -1.83 0)
+			(at 4 0 0)
 			(layer "F.SilkS")
-			(hide yes)
 			(uuid "385a6a1d-2010-450d-9555-f077f7cad205")
 			(effects
 				(font
-					(size 1 1)
-					(thickness 0.15)
+					(size 0.82 0.82)
+					(thickness 0.139)
 				)
 			)
 		)
@@ -14958,14 +14931,13 @@
 		(descr "SSOP24: plastic shrink small outline package; 24 leads; body width 3.9 mm; lead pitch 0.635; (see NXP SSOP-TSSOP-VSO-REFLOW.pdf and sot556-1_po.pdf)")
 		(tags "SSOP 0.635")
 		(property "Reference" "U2"
-			(at 0 -5.4 0)
+			(at -1 -6 0)
 			(layer "F.SilkS")
-			(hide yes)
 			(uuid "cf7b4e3c-53ea-43f0-8726-5432927ea56b")
 			(effects
 				(font
-					(size 1 1)
-					(thickness 0.15)
+					(size 0.9 0.9)
+					(thickness 0.153)
 				)
 			)
 		)
@@ -15385,14 +15357,13 @@
 		(descr "SMD pad as test Point, diameter 1.0mm")
 		(tags "test point SMD pad")
 		(property "Reference" "TP13"
-			(at 0 -1.448 0)
+			(at 3.45 0 0)
 			(layer "F.SilkS")
-			(hide yes)
 			(uuid "2da9c3d1-17e3-40d0-bbc4-f49c282e5b63")
 			(effects
 				(font
-					(size 1 1)
-					(thickness 0.15)
+					(size 0.8 0.8)
+					(thickness 0.136)
 				)
 			)
 		)
@@ -15651,14 +15622,13 @@
 		(descr "LED SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: http://www.tortai-tech.com/upload/download/2011102023233369053.pdf)")
 		(tags "LED")
 		(property "Reference" "D34"
-			(at 0 -1.83 0)
+			(at 4 0 0)
 			(layer "F.SilkS")
-			(hide yes)
 			(uuid "631d7ec4-2c00-4170-af62-d1f0c383cd18")
 			(effects
 				(font
-					(size 1 1)
-					(thickness 0.15)
+					(size 0.82 0.82)
+					(thickness 0.139)
 				)
 			)
 		)
@@ -15863,14 +15833,13 @@
 		(descr "LED SMD 1206 (3216 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: http://www.tortai-tech.com/upload/download/2011102023233369053.pdf)")
 		(tags "LED")
 		(property "Reference" "D66"
-			(at 0 -1.83 0)
+			(at 4 0 0)
 			(layer "F.SilkS")
-			(hide yes)
 			(uuid "5aeebd2b-a0d4-4333-9967-3c70920b8e4b")
 			(effects
 				(font
-					(size 1 1)
-					(thickness 0.15)
+					(size 0.82 0.82)
+					(thickness 0.139)
 				)
 			)
 		)
@@ -16458,14 +16427,13 @@
 		(descr "SOT, 6 Pin (JEDEC MO-178 Var AB https://www.jedec.org/document_search?search_api_views_fulltext=MO-178)")
 		(tags "SOT TO_SOT_SMD")
 		(property "Reference" "U12"
-			(at 0 -2.4 0)
+			(at 0 -4.85 0)
 			(layer "F.SilkS")
-			(hide yes)
 			(uuid "485407ca-7425-4950-b3d8-0128f7837088")
 			(effects
 				(font
-					(size 1 1)
-					(thickness 0.15)
+					(size 0.9 0.9)
+					(thickness 0.153)
 				)
 			)
 		)
@@ -16815,14 +16783,13 @@
 		(descr "LED SMD 1206 (3216 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: http://www.tortai-tech.com/upload/download/2011102023233369053.pdf)")
 		(tags "LED")
 		(property "Reference" "D54"
-			(at 0 -1.83 0)
+			(at 4 0 0)
 			(layer "F.SilkS")
-			(hide yes)
 			(uuid "41161807-66d9-4182-a4ae-e194b3bcd767")
 			(effects
 				(font
-					(size 1 1)
-					(thickness 0.15)
+					(size 0.82 0.82)
+					(thickness 0.139)
 				)
 			)
 		)
@@ -17190,14 +17157,13 @@
 		(descr "LED SMD 1206 (3216 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: http://www.tortai-tech.com/upload/download/2011102023233369053.pdf)")
 		(tags "LED")
 		(property "Reference" "D59"
-			(at 0 -1.83 0)
+			(at 4 0 0)
 			(layer "F.SilkS")
-			(hide yes)
 			(uuid "e1f736b8-8dab-429d-8d3f-c6c770f6312d")
 			(effects
 				(font
-					(size 1 1)
-					(thickness 0.15)
+					(size 0.82 0.82)
+					(thickness 0.139)
 				)
 			)
 		)
@@ -17565,14 +17531,13 @@
 		(descr "LED SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: http://www.tortai-tech.com/upload/download/2011102023233369053.pdf)")
 		(tags "LED")
 		(property "Reference" "D6"
-			(at 0 -1.83 0)
+			(at 4 0 0)
 			(layer "F.SilkS")
-			(hide yes)
 			(uuid "18f31938-0d0c-486b-8955-01234e1208c8")
 			(effects
 				(font
-					(size 1 1)
-					(thickness 0.15)
+					(size 0.82 0.82)
+					(thickness 0.139)
 				)
 			)
 		)
@@ -17940,14 +17905,13 @@
 		(descr "LED SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: http://www.tortai-tech.com/upload/download/2011102023233369053.pdf)")
 		(tags "LED")
 		(property "Reference" "D24"
-			(at 0 -1.83 0)
+			(at 4 0 0)
 			(layer "F.SilkS")
-			(hide yes)
 			(uuid "ae8891b6-a99d-4b54-acef-cba106d416b1")
 			(effects
 				(font
-					(size 1 1)
-					(thickness 0.15)
+					(size 0.82 0.82)
+					(thickness 0.139)
 				)
 			)
 		)
@@ -18625,7 +18589,7 @@
 			(uuid "c4f8cc1e-abb8-4e2f-b012-5a2e0d73a35f")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Button_Switch_SMD.3dshapes/SW_Push_1P1T_XKB_TS-1187A.step"
+		(model "${KIPRJMOD}/OptiSync.3dshapes/TS-1187A.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -19117,7 +19081,7 @@
 			(uuid "23c3dcdc-406a-43d8-9937-08c310c50289")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Button_Switch_SMD.3dshapes/SW_Push_1P1T_XKB_TS-1187A.step"
+		(model "${KIPRJMOD}/OptiSync.3dshapes/TS-1187A.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -19865,14 +19829,13 @@
 		(descr "LED SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: http://www.tortai-tech.com/upload/download/2011102023233369053.pdf)")
 		(tags "LED")
 		(property "Reference" "D29"
-			(at 0 -1.83 0)
+			(at 4 0 0)
 			(layer "F.SilkS")
-			(hide yes)
 			(uuid "6145c127-4779-4f29-a3ce-cc8f9422f9df")
 			(effects
 				(font
-					(size 1 1)
-					(thickness 0.15)
+					(size 0.82 0.82)
+					(thickness 0.139)
 				)
 			)
 		)
@@ -20077,14 +20040,13 @@
 		(descr "LED SMD 1206 (3216 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: http://www.tortai-tech.com/upload/download/2011102023233369053.pdf)")
 		(tags "LED")
 		(property "Reference" "D43"
-			(at 0 -1.83 0)
+			(at 4 0 0)
 			(layer "F.SilkS")
-			(hide yes)
 			(uuid "0ae06a5a-5597-4027-9874-05da3d7061e4")
 			(effects
 				(font
-					(size 1 1)
-					(thickness 0.15)
+					(size 0.82 0.82)
+					(thickness 0.139)
 				)
 			)
 		)
@@ -20289,14 +20251,13 @@
 		(descr "LED SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: http://www.tortai-tech.com/upload/download/2011102023233369053.pdf)")
 		(tags "LED")
 		(property "Reference" "D36"
-			(at 0 -1.83 0)
+			(at 4 0 0)
 			(layer "F.SilkS")
-			(hide yes)
 			(uuid "545649d7-5151-44f0-9136-bb90f6a02151")
 			(effects
 				(font
-					(size 1 1)
-					(thickness 0.15)
+					(size 0.82 0.82)
+					(thickness 0.139)
 				)
 			)
 		)
@@ -20804,6 +20765,17 @@
 			(uuid "5581ef90-db86-4884-bc0f-aa0d64d586cd")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/OptiSync.3dshapes/BAT-BNC-vertical.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "LED_SMD:LED_1206_3216Metric"
 		(layer "F.Cu")
@@ -20812,14 +20784,13 @@
 		(descr "LED SMD 1206 (3216 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: http://www.tortai-tech.com/upload/download/2011102023233369053.pdf)")
 		(tags "LED")
 		(property "Reference" "D58"
-			(at 0 -1.83 0)
+			(at -3.95 0 0)
 			(layer "F.SilkS")
-			(hide yes)
 			(uuid "ac20d1f0-8b29-4bfe-acf0-e24dae0c9d94")
 			(effects
 				(font
-					(size 1 1)
-					(thickness 0.15)
+					(size 0.82 0.82)
+					(thickness 0.139)
 				)
 			)
 		)
@@ -21024,14 +20995,13 @@
 		(descr "LED SMD 1206 (3216 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: http://www.tortai-tech.com/upload/download/2011102023233369053.pdf)")
 		(tags "LED")
 		(property "Reference" "D76"
-			(at 0 -1.83 0)
+			(at 4 0 0)
 			(layer "F.SilkS")
-			(hide yes)
 			(uuid "3f8ab0fd-ca3d-42bd-a75a-2b6ff7894111")
 			(effects
 				(font
-					(size 1 1)
-					(thickness 0.15)
+					(size 0.82 0.82)
+					(thickness 0.139)
 				)
 			)
 		)
@@ -21236,14 +21206,13 @@
 		(descr "LED SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: http://www.tortai-tech.com/upload/download/2011102023233369053.pdf)")
 		(tags "LED")
 		(property "Reference" "D1"
-			(at 0 -1.83 0)
+			(at 4 0 0)
 			(layer "F.SilkS")
-			(hide yes)
 			(uuid "4d5f4eb1-158b-46a7-aa69-e426cf6c3924")
 			(effects
 				(font
-					(size 1 1)
-					(thickness 0.15)
+					(size 0.82 0.82)
+					(thickness 0.139)
 				)
 			)
 		)
@@ -21611,14 +21580,13 @@
 		(descr "SMD pad as test Point, diameter 1.0mm")
 		(tags "test point SMD pad")
 		(property "Reference" "TP2"
-			(at 0 -1.448 0)
+			(at 2.9 0 0)
 			(layer "F.SilkS")
-			(hide yes)
 			(uuid "790ee2b5-7106-413c-84b1-a685915a9a9e")
 			(effects
 				(font
-					(size 1 1)
-					(thickness 0.15)
+					(size 0.8 0.8)
+					(thickness 0.136)
 				)
 			)
 		)
@@ -21714,14 +21682,13 @@
 		(descr "SMD pad as test Point, diameter 1.0mm")
 		(tags "test point SMD pad")
 		(property "Reference" "TP22"
-			(at 0 -1.448 0)
+			(at -2.2 -1.3 0)
 			(layer "F.SilkS")
-			(hide yes)
 			(uuid "ad0760d6-640f-4f4c-af2d-0308db2ce273")
 			(effects
 				(font
-					(size 1 1)
-					(thickness 0.15)
+					(size 0.8 0.8)
+					(thickness 0.136)
 				)
 			)
 		)
@@ -21817,14 +21784,13 @@
 		(descr "SMD pad as test Point, diameter 1.0mm")
 		(tags "test point SMD pad")
 		(property "Reference" "TP9"
-			(at 0 -1.448 0)
+			(at 0 -2.6 90)
 			(layer "F.SilkS")
-			(hide yes)
 			(uuid "4c121ba0-b2e8-4b7a-83a1-d37c9210657e")
 			(effects
 				(font
-					(size 1 1)
-					(thickness 0.15)
+					(size 0.8 0.8)
+					(thickness 0.136)
 				)
 			)
 		)
@@ -21920,14 +21886,13 @@
 		(descr "LED SMD 1206 (3216 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: http://www.tortai-tech.com/upload/download/2011102023233369053.pdf)")
 		(tags "LED")
 		(property "Reference" "D61"
-			(at 0 -1.83 0)
+			(at 4 0 0)
 			(layer "F.SilkS")
-			(hide yes)
 			(uuid "4eabacf2-ec5f-4b60-9e1f-091efb818599")
 			(effects
 				(font
-					(size 1 1)
-					(thickness 0.15)
+					(size 0.82 0.82)
+					(thickness 0.139)
 				)
 			)
 		)
@@ -22132,14 +22097,13 @@
 		(descr "LED SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: http://www.tortai-tech.com/upload/download/2011102023233369053.pdf)")
 		(tags "LED")
 		(property "Reference" "D8"
-			(at 0 -1.83 0)
+			(at 4 0 0)
 			(layer "F.SilkS")
-			(hide yes)
 			(uuid "b883b483-2076-4546-a1ab-0b9e71864d0b")
 			(effects
 				(font
-					(size 1 1)
-					(thickness 0.15)
+					(size 0.82 0.82)
+					(thickness 0.139)
 				)
 			)
 		)
@@ -22344,14 +22308,13 @@
 		(descr "LED SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: http://www.tortai-tech.com/upload/download/2011102023233369053.pdf)")
 		(tags "LED")
 		(property "Reference" "D7"
-			(at 0 -1.83 0)
+			(at 4 0 0)
 			(layer "F.SilkS")
-			(hide yes)
 			(uuid "b9caee03-cca4-4829-92d0-0f4e553ac5f1")
 			(effects
 				(font
-					(size 1 1)
-					(thickness 0.15)
+					(size 0.82 0.82)
+					(thickness 0.139)
 				)
 			)
 		)
@@ -22556,14 +22519,13 @@
 		(descr "SSOP24: plastic shrink small outline package; 24 leads; body width 3.9 mm; lead pitch 0.635; (see NXP SSOP-TSSOP-VSO-REFLOW.pdf and sot556-1_po.pdf)")
 		(tags "SSOP 0.635")
 		(property "Reference" "U5"
-			(at 0 -5.4 0)
+			(at -1 -6 0)
 			(layer "F.SilkS")
-			(hide yes)
 			(uuid "83b5a137-148e-4bb2-a163-95c9eb91b582")
 			(effects
 				(font
-					(size 1 1)
-					(thickness 0.15)
+					(size 0.9 0.9)
+					(thickness 0.153)
 				)
 			)
 		)
@@ -23146,14 +23108,13 @@
 		(descr "SMD pad as test Point, diameter 1.0mm")
 		(tags "test point SMD pad")
 		(property "Reference" "TP16"
-			(at 0 -1.448 0)
+			(at 0 2.1 0)
 			(layer "F.SilkS")
-			(hide yes)
 			(uuid "a05a232e-3465-4750-80ea-0b562aea3247")
 			(effects
 				(font
-					(size 1 1)
-					(thickness 0.15)
+					(size 0.8 0.8)
+					(thickness 0.136)
 				)
 			)
 		)
@@ -23412,14 +23373,13 @@
 		(descr "LED SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: http://www.tortai-tech.com/upload/download/2011102023233369053.pdf)")
 		(tags "LED")
 		(property "Reference" "D22"
-			(at 0 -1.83 0)
+			(at 4 0 0)
 			(layer "F.SilkS")
-			(hide yes)
 			(uuid "70f3a638-0158-4c44-906d-b36b4a5f1f1d")
 			(effects
 				(font
-					(size 1 1)
-					(thickness 0.15)
+					(size 0.82 0.82)
+					(thickness 0.139)
 				)
 			)
 		)
@@ -23624,14 +23584,13 @@
 		(descr "LED SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: http://www.tortai-tech.com/upload/download/2011102023233369053.pdf)")
 		(tags "LED")
 		(property "Reference" "D31"
-			(at 0 -1.83 0)
+			(at 4 0 0)
 			(layer "F.SilkS")
-			(hide yes)
 			(uuid "f7c1fbdb-479a-46ba-86c9-0b7c34044503")
 			(effects
 				(font
-					(size 1 1)
-					(thickness 0.15)
+					(size 0.82 0.82)
+					(thickness 0.139)
 				)
 			)
 		)
@@ -23836,14 +23795,13 @@
 		(descr "LED SMD 1206 (3216 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: http://www.tortai-tech.com/upload/download/2011102023233369053.pdf)")
 		(tags "LED")
 		(property "Reference" "D47"
-			(at 0 -1.83 0)
+			(at 4 0 0)
 			(layer "F.SilkS")
-			(hide yes)
 			(uuid "94bd5dd5-5429-4abc-9879-d7d6fab88070")
 			(effects
 				(font
-					(size 1 1)
-					(thickness 0.15)
+					(size 0.82 0.82)
+					(thickness 0.139)
 				)
 			)
 		)
@@ -24048,14 +24006,13 @@
 		(descr "VSSOP, 8 Pin (https://www.jedec.org/standards-documents/docs/mo-187-f)")
 		(tags "VSSOP SO JEDEC-MO-187-AA Texas_DGK0008A")
 		(property "Reference" "U11"
-			(at 0 -3.4 0)
+			(at 0 -3.7 0)
 			(layer "F.SilkS")
-			(hide yes)
 			(uuid "0edd07bd-64b3-4af0-936b-8e8b88b01a5c")
 			(effects
 				(font
-					(size 1 1)
-					(thickness 0.15)
+					(size 0.9 0.9)
+					(thickness 0.153)
 				)
 			)
 		)
@@ -24421,14 +24378,13 @@
 		(descr "SMD pad as test Point, diameter 1.0mm")
 		(tags "test point SMD pad")
 		(property "Reference" "TP28"
-			(at 0 -1.448 0)
+			(at 0 1.44 0)
 			(layer "F.SilkS")
-			(hide yes)
 			(uuid "aa53d328-3a9e-49b4-8a3c-b9fac5c59459")
 			(effects
 				(font
-					(size 1 1)
-					(thickness 0.15)
+					(size 0.8 0.8)
+					(thickness 0.136)
 				)
 			)
 		)
@@ -24524,14 +24480,13 @@
 		(descr "SMD pad as test Point, diameter 1.0mm")
 		(tags "test point SMD pad")
 		(property "Reference" "TP27"
-			(at 0 -1.448 0)
+			(at 0 3.2 90)
 			(layer "F.SilkS")
-			(hide yes)
 			(uuid "759f7f39-8f0b-4fad-aee7-cf0bc882aeec")
 			(effects
 				(font
-					(size 1 1)
-					(thickness 0.15)
+					(size 0.8 0.8)
+					(thickness 0.136)
 				)
 			)
 		)
@@ -24627,14 +24582,13 @@
 		(descr "SMD Solder Jumper, 1x1.5mm Pads, 0.3mm gap, open")
 		(tags "solder jumper open")
 		(property "Reference" "JP4"
-			(at 0 -1.8 0)
+			(at 0 2 0)
 			(layer "F.SilkS")
-			(hide yes)
 			(uuid "352e9796-7ade-4169-9c39-f5418e5ad0d9")
 			(effects
 				(font
-					(size 1 1)
-					(thickness 0.15)
+					(size 0.82 0.82)
+					(thickness 0.139)
 				)
 			)
 		)
@@ -24796,14 +24750,13 @@
 		(descr "SMD pad as test Point, diameter 1.0mm")
 		(tags "test point SMD pad")
 		(property "Reference" "TP21"
-			(at 0 -1.448 0)
+			(at 2.9 0 0)
 			(layer "F.SilkS")
-			(hide yes)
 			(uuid "2b881b1d-59e7-4a33-8d79-9424a1bfd9d4")
 			(effects
 				(font
-					(size 1 1)
-					(thickness 0.15)
+					(size 0.8 0.8)
+					(thickness 0.136)
 				)
 			)
 		)
@@ -25062,14 +25015,13 @@
 		(descr "SMD pad as test Point, diameter 1.0mm")
 		(tags "test point SMD pad")
 		(property "Reference" "TP1"
-			(at 0 -1.448 0)
+			(at 2.9 0 0)
 			(layer "F.SilkS")
-			(hide yes)
 			(uuid "ead79b9e-f0e1-4cf3-b928-80603ad9a495")
 			(effects
 				(font
-					(size 1 1)
-					(thickness 0.15)
+					(size 0.8 0.8)
+					(thickness 0.136)
 				)
 			)
 		)
@@ -25328,14 +25280,13 @@
 		(descr "VQFN, 16 Pin (http://www.ti.com/lit/ds/symlink/tlv62095.pdf)")
 		(tags "VQFN NoLead")
 		(property "Reference" "U8"
-			(at 0 -2.83 0)
+			(at 0 -2.7 0)
 			(layer "F.SilkS")
-			(hide yes)
 			(uuid "6db88aa5-d0b4-465f-bc6c-628c1e0f50e7")
 			(effects
 				(font
-					(size 1 1)
-					(thickness 0.15)
+					(size 0.9 0.9)
+					(thickness 0.153)
 				)
 			)
 		)
@@ -25883,7 +25834,7 @@
 			(uuid "d5bdbf6e-4a0f-4793-93e4-be875f8fc4e1")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Package_DFN_QFN.3dshapes/VQFN-16-1EP_3x3mm_P0.5mm_EP1.68x1.68mm.step"
+		(model "${KICAD10_3DMODEL_DIR}/Package_DFN_QFN.3dshapes/WQFN-16-1EP_3x3mm_P0.5mm_EP1.68x1.68mm.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -26065,14 +26016,13 @@
 		(descr "SMD pad as test Point, diameter 1.0mm")
 		(tags "test point SMD pad")
 		(property "Reference" "TP17"
-			(at 0 -1.448 0)
+			(at 0.58 3.42 90)
 			(layer "F.SilkS")
-			(hide yes)
 			(uuid "f05b5bd3-11e4-4e0f-80b8-56e717dcce83")
 			(effects
 				(font
-					(size 1 1)
-					(thickness 0.15)
+					(size 0.8 0.8)
+					(thickness 0.136)
 				)
 			)
 		)
@@ -26331,14 +26281,13 @@
 		(descr "SMD pad as test Point, diameter 1.0mm")
 		(tags "test point SMD pad")
 		(property "Reference" "TP5"
-			(at 0 -1.448 0)
+			(at 3 0 0)
 			(layer "F.SilkS")
-			(hide yes)
 			(uuid "c9a35b6b-1873-43f3-8c28-a50b92516d1e")
 			(effects
 				(font
-					(size 1 1)
-					(thickness 0.15)
+					(size 0.8 0.8)
+					(thickness 0.136)
 				)
 			)
 		)
@@ -26434,14 +26383,13 @@
 		(descr "SMD pad as test Point, diameter 1.0mm")
 		(tags "test point SMD pad")
 		(property "Reference" "TP12"
-			(at 0 -1.448 0)
+			(at 3.6 0 0)
 			(layer "F.SilkS")
-			(hide yes)
 			(uuid "687f84a3-2a84-4a2a-bb4c-dc5bc560a658")
 			(effects
 				(font
-					(size 1 1)
-					(thickness 0.15)
+					(size 0.8 0.8)
+					(thickness 0.136)
 				)
 			)
 		)
@@ -26700,14 +26648,13 @@
 		(descr "LED SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: http://www.tortai-tech.com/upload/download/2011102023233369053.pdf)")
 		(tags "LED")
 		(property "Reference" "D14"
-			(at 0 -1.83 0)
+			(at 4 0 0)
 			(layer "F.SilkS")
-			(hide yes)
 			(uuid "5ce14de4-4fc2-497e-9933-c35da7672d10")
 			(effects
 				(font
-					(size 1 1)
-					(thickness 0.15)
+					(size 0.82 0.82)
+					(thickness 0.139)
 				)
 			)
 		)
@@ -26912,14 +26859,13 @@
 		(descr "LED SMD 1206 (3216 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: http://www.tortai-tech.com/upload/download/2011102023233369053.pdf)")
 		(tags "LED")
 		(property "Reference" "D74"
-			(at 0 -1.83 0)
+			(at 4 0 0)
 			(layer "F.SilkS")
-			(hide yes)
 			(uuid "3fc71d37-344c-4809-8888-88e3521bbf21")
 			(effects
 				(font
-					(size 1 1)
-					(thickness 0.15)
+					(size 0.82 0.82)
+					(thickness 0.139)
 				)
 			)
 		)
@@ -27450,14 +27396,13 @@
 		(descr "LED SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: http://www.tortai-tech.com/upload/download/2011102023233369053.pdf)")
 		(tags "LED")
 		(property "Reference" "D5"
-			(at 0 -1.83 0)
+			(at 4 0 0)
 			(layer "F.SilkS")
-			(hide yes)
 			(uuid "269e4d47-b4aa-4c63-8d51-ef1a21eb6e6f")
 			(effects
 				(font
-					(size 1 1)
-					(thickness 0.15)
+					(size 0.82 0.82)
+					(thickness 0.139)
 				)
 			)
 		)
@@ -27662,14 +27607,13 @@
 		(descr "LED SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: http://www.tortai-tech.com/upload/download/2011102023233369053.pdf)")
 		(tags "LED")
 		(property "Reference" "D28"
-			(at 0 -1.83 0)
+			(at 4 0 0)
 			(layer "F.SilkS")
-			(hide yes)
 			(uuid "b1acc3ad-22e8-4be1-9041-b3210ce1ee9a")
 			(effects
 				(font
-					(size 1 1)
-					(thickness 0.15)
+					(size 0.82 0.82)
+					(thickness 0.139)
 				)
 			)
 		)
@@ -28037,14 +27981,13 @@
 		(descr "LED SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: http://www.tortai-tech.com/upload/download/2011102023233369053.pdf)")
 		(tags "LED")
 		(property "Reference" "D33"
-			(at 0 -1.83 0)
+			(at 4 0 0)
 			(layer "F.SilkS")
-			(hide yes)
 			(uuid "92b2d97e-084a-425a-a08d-7d8bbbd66e57")
 			(effects
 				(font
-					(size 1 1)
-					(thickness 0.15)
+					(size 0.82 0.82)
+					(thickness 0.139)
 				)
 			)
 		)
@@ -28249,14 +28192,13 @@
 		(descr "SMD pad as test Point, diameter 1.0mm")
 		(tags "test point SMD pad")
 		(property "Reference" "TP25"
-			(at 0 -1.448 0)
+			(at -3.15 1.65 0)
 			(layer "F.SilkS")
-			(hide yes)
 			(uuid "540bf149-1faa-403c-bf44-120ce8702432")
 			(effects
 				(font
-					(size 1 1)
-					(thickness 0.15)
+					(size 0.8 0.8)
+					(thickness 0.136)
 				)
 			)
 		)
@@ -28998,7 +28940,7 @@
 			(uuid "d3c9fb4a-129c-48bc-ab9c-f203f1d50094")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Package_SON.3dshapes/Texas_DPY0002A_0.6x1mm_P0.65mm.step"
+		(model "${KIPRJMOD}/OptiSync.3dshapes/DPY0002A.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -29174,7 +29116,7 @@
 			(uuid "e78420e6-9e90-43a4-a18d-9fac0d00be7b")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Package_SON.3dshapes/Texas_DPY0002A_0.6x1mm_P0.65mm.step"
+		(model "${KIPRJMOD}/OptiSync.3dshapes/DPY0002A.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -29193,14 +29135,13 @@
 		(descr "LED SMD 1206 (3216 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: http://www.tortai-tech.com/upload/download/2011102023233369053.pdf)")
 		(tags "LED")
 		(property "Reference" "D49"
-			(at 0 -1.83 0)
+			(at 4 0 0)
 			(layer "F.SilkS")
-			(hide yes)
 			(uuid "07c7073e-8c3e-4f98-9a7c-7f32e5285c0c")
 			(effects
 				(font
-					(size 1 1)
-					(thickness 0.15)
+					(size 0.82 0.82)
+					(thickness 0.139)
 				)
 			)
 		)
@@ -29405,14 +29346,13 @@
 		(descr "LED SMD 1206 (3216 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: http://www.tortai-tech.com/upload/download/2011102023233369053.pdf)")
 		(tags "LED")
 		(property "Reference" "D48"
-			(at 0 -1.83 0)
+			(at 4 0 0)
 			(layer "F.SilkS")
-			(hide yes)
 			(uuid "2296d8ca-427f-4b5c-b636-b2c9824aec32")
 			(effects
 				(font
-					(size 1 1)
-					(thickness 0.15)
+					(size 0.82 0.82)
+					(thickness 0.139)
 				)
 			)
 		)
@@ -29617,14 +29557,13 @@
 		(descr "LED SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: http://www.tortai-tech.com/upload/download/2011102023233369053.pdf)")
 		(tags "LED")
 		(property "Reference" "D15"
-			(at 0 -1.83 0)
+			(at 4 0 0)
 			(layer "F.SilkS")
-			(hide yes)
 			(uuid "36f0e209-dba7-449a-9ae1-60a1a2e3ef6d")
 			(effects
 				(font
-					(size 1 1)
-					(thickness 0.15)
+					(size 0.82 0.82)
+					(thickness 0.139)
 				)
 			)
 		)
@@ -29992,14 +29931,13 @@
 		(descr "SMD Solder Jumper, 1x1.5mm Pads, 0.3mm gap, open")
 		(tags "solder jumper open")
 		(property "Reference" "JP3"
-			(at 0 -1.8 0)
+			(at 0 1.7 0)
 			(layer "F.SilkS")
-			(hide yes)
 			(uuid "8f7848fe-6414-44ba-a086-5c8bee37be93")
 			(effects
 				(font
-					(size 1 1)
-					(thickness 0.15)
+					(size 0.82 0.82)
+					(thickness 0.139)
 				)
 			)
 		)
@@ -30161,14 +30099,13 @@
 		(descr "LED SMD 1206 (3216 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: http://www.tortai-tech.com/upload/download/2011102023233369053.pdf)")
 		(tags "LED")
 		(property "Reference" "D53"
-			(at 0 -1.83 0)
+			(at 3.18 0 0)
 			(layer "F.SilkS")
-			(hide yes)
 			(uuid "5d5aab61-cf02-4e27-9cfc-c5328a060373")
 			(effects
 				(font
-					(size 1 1)
-					(thickness 0.15)
+					(size 0.82 0.82)
+					(thickness 0.139)
 				)
 			)
 		)
@@ -30373,14 +30310,13 @@
 		(descr "LED SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: http://www.tortai-tech.com/upload/download/2011102023233369053.pdf)")
 		(tags "LED")
 		(property "Reference" "D30"
-			(at 0 -1.83 0)
+			(at 4 0 0)
 			(layer "F.SilkS")
-			(hide yes)
 			(uuid "9cf96edf-a12c-4f11-9b3d-8e221d5a69cc")
 			(effects
 				(font
-					(size 1 1)
-					(thickness 0.15)
+					(size 0.82 0.82)
+					(thickness 0.139)
 				)
 			)
 		)
@@ -31022,14 +30958,13 @@
 		(descr "LED SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: http://www.tortai-tech.com/upload/download/2011102023233369053.pdf)")
 		(tags "LED")
 		(property "Reference" "D37"
-			(at 0 -1.83 0)
+			(at 4 0 0)
 			(layer "F.SilkS")
-			(hide yes)
 			(uuid "57161f17-b49d-4491-b806-1d6ce2285d89")
 			(effects
 				(font
-					(size 1 1)
-					(thickness 0.15)
+					(size 0.82 0.82)
+					(thickness 0.139)
 				)
 			)
 		)
@@ -31234,14 +31169,13 @@
 		(descr "SMD pad as test Point, diameter 1.0mm")
 		(tags "test point SMD pad")
 		(property "Reference" "TP8"
-			(at 0 -1.448 0)
+			(at 0 -2.6 90)
 			(layer "F.SilkS")
-			(hide yes)
 			(uuid "0648f4b1-46ba-413e-a9ae-f8ff9dee56b6")
 			(effects
 				(font
-					(size 1 1)
-					(thickness 0.15)
+					(size 0.8 0.8)
+					(thickness 0.136)
 				)
 			)
 		)
@@ -31337,14 +31271,13 @@
 		(descr "LED SMD 1206 (3216 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: http://www.tortai-tech.com/upload/download/2011102023233369053.pdf)")
 		(tags "LED")
 		(property "Reference" "D75"
-			(at 0 -1.83 0)
+			(at 4 0 0)
 			(layer "F.SilkS")
-			(hide yes)
 			(uuid "1a05dbac-3a5a-4d54-9388-bec6bc3267be")
 			(effects
 				(font
-					(size 1 1)
-					(thickness 0.15)
+					(size 0.82 0.82)
+					(thickness 0.139)
 				)
 			)
 		)
@@ -31865,6 +31798,17 @@
 			(uuid "d8f7d04c-154c-45d3-a95a-940ae12698f4")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/OptiSync.3dshapes/MSK13C02.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "Resistor_SMD:R_0603_1608Metric"
 		(layer "F.Cu")
@@ -32147,14 +32091,13 @@
 		(descr "SMD pad as test Point, diameter 1.0mm")
 		(tags "test point SMD pad")
 		(property "Reference" "TP23"
-			(at 0 -1.448 0)
+			(at 3 0 0)
 			(layer "F.SilkS")
-			(hide yes)
 			(uuid "bda9fc00-db40-4d44-8fed-2318cf6f7528")
 			(effects
 				(font
-					(size 1 1)
-					(thickness 0.15)
+					(size 0.8 0.8)
+					(thickness 0.136)
 				)
 			)
 		)
@@ -32413,14 +32356,13 @@
 		(descr "SMD pad as test Point, diameter 1.0mm")
 		(tags "test point SMD pad")
 		(property "Reference" "TP4"
-			(at 0 -1.448 0)
+			(at 2.9 0 0)
 			(layer "F.SilkS")
-			(hide yes)
 			(uuid "833f590b-fe49-4cfa-8719-62ddf5383572")
 			(effects
 				(font
-					(size 1 1)
-					(thickness 0.15)
+					(size 0.8 0.8)
+					(thickness 0.136)
 				)
 			)
 		)
@@ -32516,14 +32458,13 @@
 		(descr "LED SMD 1206 (3216 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: http://www.tortai-tech.com/upload/download/2011102023233369053.pdf)")
 		(tags "LED")
 		(property "Reference" "D72"
-			(at 0 -1.83 0)
+			(at 4 0 0)
 			(layer "F.SilkS")
-			(hide yes)
 			(uuid "7f768835-d6d1-4cbf-956a-b2b3ef80d7a9")
 			(effects
 				(font
-					(size 1 1)
-					(thickness 0.15)
+					(size 0.82 0.82)
+					(thickness 0.139)
 				)
 			)
 		)
@@ -32728,14 +32669,13 @@
 		(descr "LED SMD 1206 (3216 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: http://www.tortai-tech.com/upload/download/2011102023233369053.pdf)")
 		(tags "LED")
 		(property "Reference" "D70"
-			(at 0 -1.83 0)
+			(at 4 0 0)
 			(layer "F.SilkS")
-			(hide yes)
 			(uuid "d8ee01de-5eb8-43ef-94a8-49f92ce8f7e3")
 			(effects
 				(font
-					(size 1 1)
-					(thickness 0.15)
+					(size 0.82 0.82)
+					(thickness 0.139)
 				)
 			)
 		)
@@ -32940,14 +32880,13 @@
 		(descr "LED SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: http://www.tortai-tech.com/upload/download/2011102023233369053.pdf)")
 		(tags "LED")
 		(property "Reference" "D17"
-			(at 0 -1.83 0)
+			(at 4 0 0)
 			(layer "F.SilkS")
-			(hide yes)
 			(uuid "f301139b-f30d-4f04-bce4-41359c335796")
 			(effects
 				(font
-					(size 1 1)
-					(thickness 0.15)
+					(size 0.82 0.82)
+					(thickness 0.139)
 				)
 			)
 		)
@@ -33152,14 +33091,13 @@
 		(descr "LED SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: http://www.tortai-tech.com/upload/download/2011102023233369053.pdf)")
 		(tags "LED")
 		(property "Reference" "D32"
-			(at 0 -1.83 0)
+			(at 4 0 0)
 			(layer "F.SilkS")
-			(hide yes)
 			(uuid "0aa6332f-2401-42e0-801b-6cc23e8b2b5e")
 			(effects
 				(font
-					(size 1 1)
-					(thickness 0.15)
+					(size 0.82 0.82)
+					(thickness 0.139)
 				)
 			)
 		)
@@ -33364,14 +33302,13 @@
 		(descr "LED SMD 1206 (3216 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: http://www.tortai-tech.com/upload/download/2011102023233369053.pdf)")
 		(tags "LED")
 		(property "Reference" "D64"
-			(at 0 -1.83 0)
+			(at 4 0 0)
 			(layer "F.SilkS")
-			(hide yes)
 			(uuid "914e62a3-e5f8-4c30-a89a-4fadffaee105")
 			(effects
 				(font
-					(size 1 1)
-					(thickness 0.15)
+					(size 0.82 0.82)
+					(thickness 0.139)
 				)
 			)
 		)
@@ -34287,14 +34224,13 @@
 		(descr "LED SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: http://www.tortai-tech.com/upload/download/2011102023233369053.pdf)")
 		(tags "LED")
 		(property "Reference" "D18"
-			(at 0 -1.83 0)
+			(at 4 0 0)
 			(layer "F.SilkS")
-			(hide yes)
 			(uuid "4b1fdd2a-117b-422c-9a76-81a8fe7aca52")
 			(effects
 				(font
-					(size 1 1)
-					(thickness 0.15)
+					(size 0.82 0.82)
+					(thickness 0.139)
 				)
 			)
 		)
@@ -34662,14 +34598,13 @@
 		(descr "SMD Solder Jumper, 1x1.5mm Pads, 0.3mm gap, open")
 		(tags "solder jumper open")
 		(property "Reference" "JP2"
-			(at 0 -1.8 0)
+			(at 0 1.7 0)
 			(layer "F.SilkS")
-			(hide yes)
 			(uuid "69959aee-9135-4110-a2f7-f16d0b45189f")
 			(effects
 				(font
-					(size 1 1)
-					(thickness 0.15)
+					(size 0.82 0.82)
+					(thickness 0.139)
 				)
 			)
 		)
@@ -34994,14 +34929,13 @@
 		(descr "SSOP24: plastic shrink small outline package; 24 leads; body width 3.9 mm; lead pitch 0.635; (see NXP SSOP-TSSOP-VSO-REFLOW.pdf and sot556-1_po.pdf)")
 		(tags "SSOP 0.635")
 		(property "Reference" "U1"
-			(at 0 -5.4 0)
+			(at -1 -6 0)
 			(layer "F.SilkS")
-			(hide yes)
 			(uuid "ca0e71bd-5b10-434f-8a3e-ef44974cd045")
 			(effects
 				(font
-					(size 1 1)
-					(thickness 0.15)
+					(size 0.9 0.9)
+					(thickness 0.153)
 				)
 			)
 		)
@@ -35582,14 +35516,13 @@
 		(uuid "c4bcb006-125e-4a6f-9709-b816d7fc1923")
 		(at 104 76)
 		(property "Reference" "U9"
-			(at 0 -2.95 0)
+			(at 2.35 -3.95 0)
 			(layer "F.SilkS")
-			(hide yes)
 			(uuid "0e8007f7-99d7-4141-bd29-b4c5a59cfed8")
 			(effects
 				(font
-					(size 0.8 0.8)
-					(thickness 0.12)
+					(size 0.9 0.9)
+					(thickness 0.153)
 				)
 			)
 		)
@@ -35783,6 +35716,17 @@
 			(uuid "1582bf9c-37b9-4cd2-818f-9fb6a2942e73")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/OptiSync.3dshapes/TPS63070-RNM.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "Resistor_SMD:R_0603_1608Metric"
 		(layer "F.Cu")
@@ -35954,14 +35898,13 @@
 		(descr "Resistor SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "resistor")
 		(property "Reference" "R42"
-			(at 0 -1.43 0)
+			(at 0 -1.7 0)
 			(layer "F.SilkS")
-			(hide yes)
 			(uuid "f57b6d66-d61a-40bf-8f6f-30e320502165")
 			(effects
 				(font
-					(size 1 1)
-					(thickness 0.15)
+					(size 0.82 0.82)
+					(thickness 0.139)
 				)
 			)
 		)
@@ -36606,14 +36549,13 @@
 		(descr "LED SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: http://www.tortai-tech.com/upload/download/2011102023233369053.pdf)")
 		(tags "LED")
 		(property "Reference" "D9"
-			(at 0 -1.83 0)
+			(at 4 0 0)
 			(layer "F.SilkS")
-			(hide yes)
 			(uuid "df9ecd0a-52ea-4e33-8630-d291bd1f7466")
 			(effects
 				(font
-					(size 1 1)
-					(thickness 0.15)
+					(size 0.82 0.82)
+					(thickness 0.139)
 				)
 			)
 		)
@@ -36818,14 +36760,13 @@
 		(descr "LED SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: http://www.tortai-tech.com/upload/download/2011102023233369053.pdf)")
 		(tags "LED")
 		(property "Reference" "D10"
-			(at 0 -1.83 0)
+			(at 4 0 0)
 			(layer "F.SilkS")
-			(hide yes)
 			(uuid "ef7610a4-da18-4333-8de9-75134afe1a74")
 			(effects
 				(font
-					(size 1 1)
-					(thickness 0.15)
+					(size 0.82 0.82)
+					(thickness 0.139)
 				)
 			)
 		)
@@ -37030,14 +36971,13 @@
 		(descr "SOIC, 8 Pin (JEITA/EIAJ ED-7311-19 variation 08-001-BBA and Atmel/Microchip, 208 mils width, https://www.jeita.or.jp/japanese/standard/book/ED-7311-19/#target/page_no=21, https://ww1.microchip.com/downloads/en/DeviceDoc/20005045C.pdf#page=23, https://ww1.microchip.com/downloads/en/DeviceDoc/doc2535.pdf#page=162)")
 		(tags "SOIC SO P-SOP SOP SOP-8 SO SO-8 8S2 S2AE/F K04-056 CASE-751BE SO8W 8-Pin-SOIC PSA W8-2 W8-4 W8MS-1 FPT-8P-M08")
 		(property "Reference" "U7"
-			(at 0 -3.6 0)
+			(at 0 -4.4 0)
 			(layer "F.SilkS")
-			(hide yes)
 			(uuid "94e835f9-b2dd-4c13-a2db-d706da840cec")
 			(effects
 				(font
-					(size 1 1)
-					(thickness 0.15)
+					(size 0.9 0.9)
+					(thickness 0.153)
 				)
 			)
 		)
@@ -37566,14 +37506,13 @@
 		(descr "LED SMD 1206 (3216 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: http://www.tortai-tech.com/upload/download/2011102023233369053.pdf)")
 		(tags "LED")
 		(property "Reference" "D44"
-			(at 0 -1.83 0)
+			(at 4 0 0)
 			(layer "F.SilkS")
-			(hide yes)
 			(uuid "51052c30-aca0-4643-a6fb-affe7e865af4")
 			(effects
 				(font
-					(size 1 1)
-					(thickness 0.15)
+					(size 0.82 0.82)
+					(thickness 0.139)
 				)
 			)
 		)
@@ -38104,14 +38043,13 @@
 		(descr "LED SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: http://www.tortai-tech.com/upload/download/2011102023233369053.pdf)")
 		(tags "LED")
 		(property "Reference" "D20"
-			(at 0 -1.83 0)
+			(at 4 0 0)
 			(layer "F.SilkS")
-			(hide yes)
 			(uuid "ae072d34-cc58-4830-96c8-a9ade5e3a55c")
 			(effects
 				(font
-					(size 1 1)
-					(thickness 0.15)
+					(size 0.82 0.82)
+					(thickness 0.139)
 				)
 			)
 		)
@@ -38544,6 +38482,17 @@
 			(uuid "ceee4684-c3dc-4311-a8b8-9b60726f082c")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/OptiSync.3dshapes/RJ45-8P8C-D-11.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "Jumper:SolderJumper-2_P1.3mm_Open_Pad1.0x1.5mm"
 		(layer "F.Cu")
@@ -38552,14 +38501,13 @@
 		(descr "SMD Solder Jumper, 1x1.5mm Pads, 0.3mm gap, open")
 		(tags "solder jumper open")
 		(property "Reference" "JP5"
-			(at 0 -1.8 0)
+			(at 0 2 0)
 			(layer "F.SilkS")
-			(hide yes)
 			(uuid "094bd8a0-e1b9-4320-8b80-ad9155cd1d17")
 			(effects
 				(font
-					(size 1 1)
-					(thickness 0.15)
+					(size 0.82 0.82)
+					(thickness 0.139)
 				)
 			)
 		)
@@ -38884,14 +38832,13 @@
 		(descr "LED SMD 1206 (3216 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: http://www.tortai-tech.com/upload/download/2011102023233369053.pdf)")
 		(tags "LED")
 		(property "Reference" "D69"
-			(at 0 -1.83 0)
+			(at 4 0 0)
 			(layer "F.SilkS")
-			(hide yes)
 			(uuid "6667acb5-b17c-4618-8237-02cac07d2ae2")
 			(effects
 				(font
-					(size 1 1)
-					(thickness 0.15)
+					(size 0.82 0.82)
+					(thickness 0.139)
 				)
 			)
 		)
@@ -39096,14 +39043,13 @@
 		(descr "LED SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: http://www.tortai-tech.com/upload/download/2011102023233369053.pdf)")
 		(tags "LED")
 		(property "Reference" "D26"
-			(at 0 -1.83 0)
+			(at 4 0 0)
 			(layer "F.SilkS")
-			(hide yes)
 			(uuid "e631649a-2f05-4704-aa8f-8d3c5e4778b3")
 			(effects
 				(font
-					(size 1 1)
-					(thickness 0.15)
+					(size 0.82 0.82)
+					(thickness 0.139)
 				)
 			)
 		)
@@ -39308,14 +39254,13 @@
 		(descr "SSOP24: plastic shrink small outline package; 24 leads; body width 3.9 mm; lead pitch 0.635; (see NXP SSOP-TSSOP-VSO-REFLOW.pdf and sot556-1_po.pdf)")
 		(tags "SSOP 0.635")
 		(property "Reference" "U3"
-			(at 0 -5.4 0)
+			(at -1 -6 0)
 			(layer "F.SilkS")
-			(hide yes)
 			(uuid "b31a6bd1-2144-443d-8654-0cfbbb9b82a2")
 			(effects
 				(font
-					(size 1 1)
-					(thickness 0.15)
+					(size 0.9 0.9)
+					(thickness 0.153)
 				)
 			)
 		)
@@ -40208,7 +40153,7 @@
 			(uuid "74d6d307-a360-4569-a84f-b414b47b7681")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Button_Switch_SMD.3dshapes/SW_Push_1P1T_XKB_TS-1187A.step"
+		(model "${KIPRJMOD}/OptiSync.3dshapes/TS-1187A.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -40227,14 +40172,13 @@
 		(descr "LED SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: http://www.tortai-tech.com/upload/download/2011102023233369053.pdf)")
 		(tags "LED")
 		(property "Reference" "D11"
-			(at 0 -1.83 0)
+			(at 4 0 0)
 			(layer "F.SilkS")
-			(hide yes)
 			(uuid "6ccddf17-addf-4626-b9cf-71de496a4634")
 			(effects
 				(font
-					(size 1 1)
-					(thickness 0.15)
+					(size 0.82 0.82)
+					(thickness 0.139)
 				)
 			)
 		)
@@ -40439,14 +40383,13 @@
 		(descr "LED SMD 1206 (3216 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: http://www.tortai-tech.com/upload/download/2011102023233369053.pdf)")
 		(tags "LED")
 		(property "Reference" "D62"
-			(at 0 -1.83 0)
+			(at -3.95 0 0)
 			(layer "F.SilkS")
-			(hide yes)
 			(uuid "d297b2c8-f66a-447c-8f6d-7e9fc5fd3239")
 			(effects
 				(font
-					(size 1 1)
-					(thickness 0.15)
+					(size 0.82 0.82)
+					(thickness 0.139)
 				)
 			)
 		)
@@ -40814,14 +40757,13 @@
 		(descr "LED SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: http://www.tortai-tech.com/upload/download/2011102023233369053.pdf)")
 		(tags "LED")
 		(property "Reference" "D2"
-			(at 0 -1.83 0)
+			(at 4 0 0)
 			(layer "F.SilkS")
-			(hide yes)
 			(uuid "3f1ff94e-b091-465c-b63b-e76318481fcc")
 			(effects
 				(font
-					(size 1 1)
-					(thickness 0.15)
+					(size 0.82 0.82)
+					(thickness 0.139)
 				)
 			)
 		)
@@ -41026,14 +40968,13 @@
 		(descr "LED SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: http://www.tortai-tech.com/upload/download/2011102023233369053.pdf)")
 		(tags "LED")
 		(property "Reference" "D27"
-			(at 0 -1.83 0)
+			(at 4 0 0)
 			(layer "F.SilkS")
-			(hide yes)
 			(uuid "4ba1224e-2d6f-4d58-b359-28f6a463eb09")
 			(effects
 				(font
-					(size 1 1)
-					(thickness 0.15)
+					(size 0.82 0.82)
+					(thickness 0.139)
 				)
 			)
 		)
@@ -41238,14 +41179,13 @@
 		(descr "LED SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: http://www.tortai-tech.com/upload/download/2011102023233369053.pdf)")
 		(tags "LED")
 		(property "Reference" "D25"
-			(at 0 -1.83 0)
+			(at 4 0 0)
 			(layer "F.SilkS")
-			(hide yes)
 			(uuid "2743b13b-1ae2-4cdf-b50a-d8aa1b804d18")
 			(effects
 				(font
-					(size 1 1)
-					(thickness 0.15)
+					(size 0.82 0.82)
+					(thickness 0.139)
 				)
 			)
 		)
@@ -41613,14 +41553,13 @@
 		(descr "VSSOP, 8 Pin (https://www.jedec.org/standards-documents/docs/mo-187-f)")
 		(tags "VSSOP SO JEDEC-MO-187-AA Texas_DGK0008A")
 		(property "Reference" "U10"
-			(at 0 -3.4 0)
+			(at -1 -3.05 0)
 			(layer "F.SilkS")
-			(hide yes)
 			(uuid "08fc3812-cb8c-4b5a-b8f9-a173b7b22977")
 			(effects
 				(font
-					(size 1 1)
-					(thickness 0.15)
+					(size 0.9 0.9)
+					(thickness 0.153)
 				)
 			)
 		)
@@ -42274,7 +42213,7 @@
 			(uuid "238ebc8c-1046-42ba-8dcd-52bd6632748e")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Connector_USB.3dshapes/USB_C_Receptacle_HRO_TYPE-C-31-M-12.step"
+		(model "${KIPRJMOD}/OptiSync.3dshapes/TYPE-C-31-M-12.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -42293,14 +42232,13 @@
 		(descr "SMD pad as test Point, diameter 1.0mm")
 		(tags "test point SMD pad")
 		(property "Reference" "TP26"
-			(at 0 -1.448 0)
+			(at 0 -1.7 0)
 			(layer "F.SilkS")
-			(hide yes)
 			(uuid "029a490a-e68b-4a28-94b5-fa4fc06761bb")
 			(effects
 				(font
-					(size 1 1)
-					(thickness 0.15)
+					(size 0.8 0.8)
+					(thickness 0.136)
 				)
 			)
 		)
@@ -42396,14 +42334,13 @@
 		(descr "SMD Solder Jumper, 1x1.5mm Pads, 0.3mm gap, open")
 		(tags "solder jumper open")
 		(property "Reference" "JP1"
-			(at 0 -1.8 0)
+			(at 0 1.6 0)
 			(layer "F.SilkS")
-			(hide yes)
 			(uuid "dde81349-fc00-48b6-88b2-0c504a00adb0")
 			(effects
 				(font
-					(size 1 1)
-					(thickness 0.15)
+					(size 0.82 0.82)
+					(thickness 0.139)
 				)
 			)
 		)
@@ -42826,6 +42763,17 @@
 			(uuid "f09f953b-b608-468e-ba3e-4b5b76638b21")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/OptiSync.3dshapes/Inductor-6x6.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "LED_SMD:LED_0603_1608Metric"
 		(layer "F.Cu")
@@ -42834,14 +42782,13 @@
 		(descr "LED SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: http://www.tortai-tech.com/upload/download/2011102023233369053.pdf)")
 		(tags "LED")
 		(property "Reference" "D23"
-			(at 0 -1.83 0)
+			(at 4 0 0)
 			(layer "F.SilkS")
-			(hide yes)
 			(uuid "5048ce1e-8c89-4dda-add5-534fb43ea8c2")
 			(effects
 				(font
-					(size 1 1)
-					(thickness 0.15)
+					(size 0.82 0.82)
+					(thickness 0.139)
 				)
 			)
 		)
@@ -43046,14 +42993,13 @@
 		(descr "SMD pad as test Point, diameter 1.0mm")
 		(tags "test point SMD pad")
 		(property "Reference" "TP15"
-			(at 0 -1.448 0)
+			(at -0.55 -3.1 90)
 			(layer "F.SilkS")
-			(hide yes)
 			(uuid "a21cf54f-e802-49e3-b128-35bc70efc499")
 			(effects
 				(font
-					(size 1 1)
-					(thickness 0.15)
+					(size 0.8 0.8)
+					(thickness 0.136)
 				)
 			)
 		)
@@ -43149,14 +43095,13 @@
 		(descr "SMD pad as test Point, diameter 1.0mm")
 		(tags "test point SMD pad")
 		(property "Reference" "TP7"
-			(at 0 -1.448 0)
+			(at -1.05 -2.7 90)
 			(layer "F.SilkS")
-			(hide yes)
 			(uuid "baf4b303-e2d1-4761-aba2-caa6bfd3680b")
 			(effects
 				(font
-					(size 1 1)
-					(thickness 0.15)
+					(size 0.8 0.8)
+					(thickness 0.136)
 				)
 			)
 		)
@@ -43252,14 +43197,13 @@
 		(descr "Resistor SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "resistor")
 		(property "Reference" "R38"
-			(at 0 -1.43 0)
+			(at 0 -1.7 0)
 			(layer "F.SilkS")
-			(hide yes)
 			(uuid "d692f738-2647-487d-a2e2-766a14c1b1fc")
 			(effects
 				(font
-					(size 1 1)
-					(thickness 0.15)
+					(size 0.82 0.82)
+					(thickness 0.139)
 				)
 			)
 		)
@@ -43572,7 +43516,7 @@
 			(uuid "f1e3a0d8-85d0-4b24-956e-710c8b82c7de")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Package_SON.3dshapes/Texas_DPY0002A_0.6x1mm_P0.65mm.step"
+		(model "${KIPRJMOD}/OptiSync.3dshapes/DPY0002A.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -43754,14 +43698,13 @@
 		(descr "LED SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: http://www.tortai-tech.com/upload/download/2011102023233369053.pdf)")
 		(tags "LED")
 		(property "Reference" "D16"
-			(at 0 -1.83 0)
+			(at 4 0 0)
 			(layer "F.SilkS")
-			(hide yes)
 			(uuid "e175bc38-4825-4c53-b020-952e754d74d7")
 			(effects
 				(font
-					(size 1 1)
-					(thickness 0.15)
+					(size 0.82 0.82)
+					(thickness 0.139)
 				)
 			)
 		)
@@ -44129,14 +44072,13 @@
 		(descr "LED SMD 1206 (3216 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: http://www.tortai-tech.com/upload/download/2011102023233369053.pdf)")
 		(tags "LED")
 		(property "Reference" "D41"
-			(at 0 -1.83 0)
+			(at 4 0 0)
 			(layer "F.SilkS")
-			(hide yes)
 			(uuid "5218eab6-b701-41d2-b26f-25c4c0cfc57e")
 			(effects
 				(font
-					(size 1 1)
-					(thickness 0.15)
+					(size 0.82 0.82)
+					(thickness 0.139)
 				)
 			)
 		)
@@ -44667,14 +44609,13 @@
 		(descr "LED SMD 1206 (3216 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: http://www.tortai-tech.com/upload/download/2011102023233369053.pdf)")
 		(tags "LED")
 		(property "Reference" "D68"
-			(at 0 -1.83 0)
+			(at 4 0 0)
 			(layer "F.SilkS")
-			(hide yes)
 			(uuid "a0a38e2f-f1b9-40b7-bc69-01344ee39616")
 			(effects
 				(font
-					(size 1 1)
-					(thickness 0.15)
+					(size 0.82 0.82)
+					(thickness 0.139)
 				)
 			)
 		)
@@ -45042,14 +44983,13 @@
 		(descr "SMD pad as test Point, diameter 1.0mm")
 		(tags "test point SMD pad")
 		(property "Reference" "TP6"
-			(at 0 -1.448 0)
+			(at 0 -2.6 90)
 			(layer "F.SilkS")
-			(hide yes)
 			(uuid "84a5f419-2c17-408a-bd6b-9da2f14717d4")
 			(effects
 				(font
-					(size 1 1)
-					(thickness 0.15)
+					(size 0.8 0.8)
+					(thickness 0.136)
 				)
 			)
 		)
@@ -45145,14 +45085,13 @@
 		(descr "SMD pad as test Point, diameter 1.0mm")
 		(tags "test point SMD pad")
 		(property "Reference" "TP19"
-			(at 0 -1.448 0)
+			(at 0.6 -1.9 0)
 			(layer "F.SilkS")
-			(hide yes)
 			(uuid "04bed514-8236-4436-92f2-4a24c02e7b81")
 			(effects
 				(font
-					(size 1 1)
-					(thickness 0.15)
+					(size 0.8 0.8)
+					(thickness 0.136)
 				)
 			)
 		)
@@ -45567,6 +45506,866 @@
 			)
 		)
 	)
+	(gr_line
+		(start 3.89 24.84)
+		(end 5.11 24.84)
+		(stroke
+			(width 0.18)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "847aabb2-c61a-46db-9b36-d4d366fe91e6")
+	)
+	(gr_line
+		(start 3.89 34.64)
+		(end 5.11 34.64)
+		(stroke
+			(width 0.18)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "c3a402dc-88dd-414b-9cff-f4a3e571583c")
+	)
+	(gr_line
+		(start 13.89 11.84)
+		(end 15.11 11.84)
+		(stroke
+			(width 0.18)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "1476092c-c2f7-405d-a23d-a9cceed1b5f8")
+	)
+	(gr_line
+		(start 13.89 22.64)
+		(end 15.11 22.64)
+		(stroke
+			(width 0.18)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "61ddad51-81db-4739-b413-41ccfd586ab3")
+	)
+	(gr_line
+		(start 13.89 31.84)
+		(end 15.11 31.84)
+		(stroke
+			(width 0.18)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "cbe6d0e7-4cc2-4e34-80ed-17b8ad13077a")
+	)
+	(gr_line
+		(start 13.89 42.64)
+		(end 15.11 42.64)
+		(stroke
+			(width 0.18)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "91c16670-5aad-4381-9850-04924124c285")
+	)
+	(gr_line
+		(start 13.89 51.84)
+		(end 15.11 51.84)
+		(stroke
+			(width 0.18)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "4fe220ee-c04d-47be-acef-da65a6ffec07")
+	)
+	(gr_line
+		(start 13.89 62.64)
+		(end 15.11 62.64)
+		(stroke
+			(width 0.18)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "b2fb3ea6-37d8-4e6b-a166-12247bd1e765")
+	)
+	(gr_line
+		(start 24.89 12.64)
+		(end 26.11 12.64)
+		(stroke
+			(width 0.18)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "348a16a2-3db5-4a86-9462-47459518fc46")
+	)
+	(gr_line
+		(start 24.89 21.84)
+		(end 26.11 21.84)
+		(stroke
+			(width 0.18)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "5e9d6f4f-78ef-400a-a39a-8d16e0b64b93")
+	)
+	(gr_line
+		(start 24.89 32.64)
+		(end 26.11 32.64)
+		(stroke
+			(width 0.18)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "6ad0e819-420c-4f28-b7f5-43dac125626e")
+	)
+	(gr_line
+		(start 24.89 41.84)
+		(end 26.11 41.84)
+		(stroke
+			(width 0.18)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "79e98a77-f7d8-4662-bfff-4c70d0d90b91")
+	)
+	(gr_line
+		(start 24.89 52.64)
+		(end 26.11 52.64)
+		(stroke
+			(width 0.18)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "038d878e-a876-4dfe-9791-89f9785ffe47")
+	)
+	(gr_line
+		(start 24.89 61.84)
+		(end 26.11 61.84)
+		(stroke
+			(width 0.18)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "7ac7d5a5-ef76-4422-bbb7-0090e889a719")
+	)
+	(gr_line
+		(start 24.98 71.88)
+		(end 25.49 71.47)
+		(stroke
+			(width 0.14)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "c6c27f0b-64ee-4939-9c8b-5a0e46bbab14")
+	)
+	(gr_line
+		(start 35.89 11.84)
+		(end 37.11 11.84)
+		(stroke
+			(width 0.18)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "09955983-42a8-42f4-9b2e-a43894d33fcf")
+	)
+	(gr_line
+		(start 35.89 22.64)
+		(end 37.11 22.64)
+		(stroke
+			(width 0.18)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "155043d7-8679-43dd-83d7-024afd787c1e")
+	)
+	(gr_line
+		(start 35.89 31.84)
+		(end 37.11 31.84)
+		(stroke
+			(width 0.18)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "24ece251-f628-42cb-9525-17e0697cc19e")
+	)
+	(gr_line
+		(start 35.89 42.64)
+		(end 37.11 42.64)
+		(stroke
+			(width 0.18)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "26dc5c2b-29da-45cc-b23e-58b8ec588d9e")
+	)
+	(gr_line
+		(start 35.89 51.84)
+		(end 37.11 51.84)
+		(stroke
+			(width 0.18)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "0c972d6e-e443-4dd3-b6b9-d1f89e473526")
+	)
+	(gr_line
+		(start 35.89 62.64)
+		(end 37.11 62.64)
+		(stroke
+			(width 0.18)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "b6f97527-e2dd-473d-9a0c-48f5b3c35ace")
+	)
+	(gr_line
+		(start 46.89 12.64)
+		(end 48.11 12.64)
+		(stroke
+			(width 0.18)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "5c7e7599-c3ae-45cb-9b7a-f97d9a590588")
+	)
+	(gr_line
+		(start 46.89 21.84)
+		(end 48.11 21.84)
+		(stroke
+			(width 0.18)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "2f613cb1-f9a7-43d4-8feb-a54ec038925c")
+	)
+	(gr_line
+		(start 46.89 32.64)
+		(end 48.11 32.64)
+		(stroke
+			(width 0.18)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "275e610a-5ef3-4ad1-a32a-4dc16502a287")
+	)
+	(gr_line
+		(start 46.89 41.84)
+		(end 48.11 41.84)
+		(stroke
+			(width 0.18)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "6c54305c-5757-454e-b9b6-4f4ef8999763")
+	)
+	(gr_line
+		(start 46.89 52.64)
+		(end 48.11 52.64)
+		(stroke
+			(width 0.18)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "2d37fafc-3e58-438c-8f42-ee3a08d893fe")
+	)
+	(gr_line
+		(start 46.89 61.84)
+		(end 48.11 61.84)
+		(stroke
+			(width 0.18)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "b87b458e-1c95-4552-8c13-e7fb031c0357")
+	)
+	(gr_line
+		(start 52.4 73.65)
+		(end 63.15 73.65)
+		(stroke
+			(width 0.17)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "cb895c0a-15bc-4a28-af02-7552c79a07fa")
+	)
+	(gr_line
+		(start 54.65 74.55)
+		(end 54.65 80.35)
+		(stroke
+			(width 0.17)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "017b4e75-78a4-48c0-affb-f1abd58a560d")
+	)
+	(gr_line
+		(start 57.89 11.84)
+		(end 59.11 11.84)
+		(stroke
+			(width 0.18)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "0693268e-2a90-43cd-82f6-8c8441dca3f0")
+	)
+	(gr_line
+		(start 57.89 22.64)
+		(end 59.11 22.64)
+		(stroke
+			(width 0.18)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "a9ac15d2-db19-425a-8fd8-72e6533297a2")
+	)
+	(gr_line
+		(start 57.89 31.84)
+		(end 59.11 31.84)
+		(stroke
+			(width 0.18)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "8b08ea22-1a15-4247-8a74-dacf969c7f60")
+	)
+	(gr_line
+		(start 57.89 42.64)
+		(end 59.11 42.64)
+		(stroke
+			(width 0.18)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "7ef209c1-1432-4d47-a2e0-1b6f214eb4d4")
+	)
+	(gr_line
+		(start 57.89 51.84)
+		(end 59.11 51.84)
+		(stroke
+			(width 0.18)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "a6a8708b-5ead-4278-9692-425409b70dd1")
+	)
+	(gr_line
+		(start 57.89 62.64)
+		(end 59.11 62.64)
+		(stroke
+			(width 0.18)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "b0f56f96-7066-4c42-be33-718c6047380c")
+	)
+	(gr_line
+		(start 68.89 12.64)
+		(end 70.11 12.64)
+		(stroke
+			(width 0.18)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "30ae0dff-6b49-4afd-a6e0-0a4d1d70a73c")
+	)
+	(gr_line
+		(start 68.89 21.84)
+		(end 70.11 21.84)
+		(stroke
+			(width 0.18)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "335de314-2375-4de3-90ef-bbc00159dcc4")
+	)
+	(gr_line
+		(start 68.89 32.64)
+		(end 70.11 32.64)
+		(stroke
+			(width 0.18)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "c90f789b-c766-423a-a3c5-15e4d88df9db")
+	)
+	(gr_line
+		(start 68.89 41.84)
+		(end 70.11 41.84)
+		(stroke
+			(width 0.18)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "7aefda55-bb64-441e-a7e0-90e0813c8ecc")
+	)
+	(gr_line
+		(start 68.89 52.64)
+		(end 70.11 52.64)
+		(stroke
+			(width 0.18)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "b99a2a2f-6a72-4492-a4a5-c498eea0cb75")
+	)
+	(gr_line
+		(start 68.89 61.84)
+		(end 70.11 61.84)
+		(stroke
+			(width 0.18)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "920e29f1-74bb-4d8b-8c90-b7096e64cd26")
+	)
+	(gr_line
+		(start 79.89 11.84)
+		(end 81.11 11.84)
+		(stroke
+			(width 0.18)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "0ee49626-969c-4b1c-a4d8-29ec41de3b0e")
+	)
+	(gr_line
+		(start 79.89 22.64)
+		(end 81.11 22.64)
+		(stroke
+			(width 0.18)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "f4cc597e-8ccb-4610-95c6-f8b00982b887")
+	)
+	(gr_line
+		(start 79.89 31.84)
+		(end 81.11 31.84)
+		(stroke
+			(width 0.18)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "2c3daa5c-ecc8-460f-8e0d-8887f0a48f4a")
+	)
+	(gr_line
+		(start 79.89 42.64)
+		(end 81.11 42.64)
+		(stroke
+			(width 0.18)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "628bc6ac-7185-4e4a-9694-795fc40047d9")
+	)
+	(gr_line
+		(start 79.89 51.84)
+		(end 81.11 51.84)
+		(stroke
+			(width 0.18)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "ac31a261-32bb-41fb-9958-f502b0d3cb12")
+	)
+	(gr_line
+		(start 79.89 62.64)
+		(end 81.11 62.64)
+		(stroke
+			(width 0.18)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "1a68edc9-11a6-4687-80a9-2c5ce1d547ae")
+	)
+	(gr_line
+		(start 90.89 12.64)
+		(end 92.11 12.64)
+		(stroke
+			(width 0.18)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "849d7d44-cddb-4471-bcbb-a34893dce1c8")
+	)
+	(gr_line
+		(start 90.89 21.84)
+		(end 92.11 21.84)
+		(stroke
+			(width 0.18)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "72619dda-8266-48ed-a1bb-de28870cb077")
+	)
+	(gr_line
+		(start 90.89 32.64)
+		(end 92.11 32.64)
+		(stroke
+			(width 0.18)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "3fc0ea34-5c03-4813-9b13-a5cc21a2959a")
+	)
+	(gr_line
+		(start 90.89 41.84)
+		(end 92.11 41.84)
+		(stroke
+			(width 0.18)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "6fb53fa5-e0df-4811-b22c-a4cc8dc3bed5")
+	)
+	(gr_line
+		(start 90.89 52.64)
+		(end 92.11 52.64)
+		(stroke
+			(width 0.18)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "9fc06bd5-aa8c-462e-b67e-17f38d6e777c")
+	)
+	(gr_line
+		(start 90.89 61.84)
+		(end 92.11 61.84)
+		(stroke
+			(width 0.18)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "6cb12afd-1424-49e6-9bb3-b94cb82efd61")
+	)
+	(gr_line
+		(start 101.89 11.84)
+		(end 103.11 11.84)
+		(stroke
+			(width 0.18)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "1647c2c9-3788-4bb1-bbff-9b1273d35f6a")
+	)
+	(gr_line
+		(start 101.89 22.64)
+		(end 103.11 22.64)
+		(stroke
+			(width 0.18)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "69441f2e-3e15-49d3-9778-f6729a6b3afc")
+	)
+	(gr_line
+		(start 101.89 31.84)
+		(end 103.11 31.84)
+		(stroke
+			(width 0.18)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "15e98cea-88ca-4c90-b073-31f625668c7e")
+	)
+	(gr_line
+		(start 101.89 42.64)
+		(end 103.11 42.64)
+		(stroke
+			(width 0.18)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "88619bdd-5e2d-4cf1-bbd5-fb9a193f8298")
+	)
+	(gr_line
+		(start 101.89 51.84)
+		(end 103.11 51.84)
+		(stroke
+			(width 0.18)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "5d3ea4ac-fcc8-4735-b845-9c521ba78c73")
+	)
+	(gr_line
+		(start 101.89 62.64)
+		(end 103.11 62.64)
+		(stroke
+			(width 0.18)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "333d8533-003f-401f-a0a4-c1cfc9b591dd")
+	)
+	(gr_line
+		(start 112.89 12.64)
+		(end 114.11 12.64)
+		(stroke
+			(width 0.18)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "bfafd6a9-4e61-4b2d-9e42-a9da4da7573b")
+	)
+	(gr_line
+		(start 112.89 21.84)
+		(end 114.11 21.84)
+		(stroke
+			(width 0.18)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "212bef4d-9444-4c96-801b-7350b5d777ad")
+	)
+	(gr_line
+		(start 112.89 32.64)
+		(end 114.11 32.64)
+		(stroke
+			(width 0.18)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "598d956a-490a-44b6-9166-5a72db3feed6")
+	)
+	(gr_line
+		(start 112.89 41.84)
+		(end 114.11 41.84)
+		(stroke
+			(width 0.18)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "21f70158-204d-4a51-9c91-c9137612818c")
+	)
+	(gr_line
+		(start 112.89 52.64)
+		(end 114.11 52.64)
+		(stroke
+			(width 0.18)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "bccb9b3c-0f96-4e23-b681-b4c24b603950")
+	)
+	(gr_line
+		(start 112.89 61.84)
+		(end 114.11 61.84)
+		(stroke
+			(width 0.18)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "caaf2075-bf9b-4829-9cee-03d67729c0f0")
+	)
+	(gr_line
+		(start 123.89 11.84)
+		(end 125.11 11.84)
+		(stroke
+			(width 0.18)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "609cb29f-1c8a-42ef-b844-dddd2e9aed7f")
+	)
+	(gr_line
+		(start 123.89 22.64)
+		(end 125.11 22.64)
+		(stroke
+			(width 0.18)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "151ae10d-d6d3-475b-9d8f-b80392788dc8")
+	)
+	(gr_line
+		(start 123.89 31.84)
+		(end 125.11 31.84)
+		(stroke
+			(width 0.18)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "8ced92a2-ae89-4c70-9955-3e781eff78e5")
+	)
+	(gr_line
+		(start 123.89 42.64)
+		(end 125.11 42.64)
+		(stroke
+			(width 0.18)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "28066782-b6a6-40c7-8b12-d678b7af6a62")
+	)
+	(gr_line
+		(start 123.89 51.84)
+		(end 125.11 51.84)
+		(stroke
+			(width 0.18)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "8a19ec49-86d8-4405-9743-43a0922a15d6")
+	)
+	(gr_line
+		(start 123.89 62.64)
+		(end 125.11 62.64)
+		(stroke
+			(width 0.18)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "cc420a1a-475c-4617-8b51-42c42d30f70f")
+	)
+	(gr_line
+		(start 134.89 12.64)
+		(end 136.11 12.64)
+		(stroke
+			(width 0.18)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "de4b2472-8377-4228-8c11-a7a343e0abf5")
+	)
+	(gr_line
+		(start 134.89 21.84)
+		(end 136.11 21.84)
+		(stroke
+			(width 0.18)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "08cea254-2526-44a4-8498-dace4f7a3683")
+	)
+	(gr_line
+		(start 134.89 32.64)
+		(end 136.11 32.64)
+		(stroke
+			(width 0.18)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "d267f752-c1ae-4c9d-820b-868985eba9a5")
+	)
+	(gr_line
+		(start 134.89 41.84)
+		(end 136.11 41.84)
+		(stroke
+			(width 0.18)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "dc1cbccf-a6d9-4ac9-9729-9872c176b53d")
+	)
+	(gr_line
+		(start 134.89 52.64)
+		(end 136.11 52.64)
+		(stroke
+			(width 0.18)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "af58408b-a15d-411d-a920-2e6141d58d52")
+	)
+	(gr_line
+		(start 134.89 61.84)
+		(end 136.11 61.84)
+		(stroke
+			(width 0.18)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "269ae15b-1861-416e-915d-11aa6e4aa158")
+	)
+	(gr_line
+		(start 144.89 41.84)
+		(end 146.11 41.84)
+		(stroke
+			(width 0.18)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "b5f4c3db-ed7e-49cb-b70f-a61ad21b43aa")
+	)
+	(gr_line
+		(start 144.89 52.64)
+		(end 146.11 52.64)
+		(stroke
+			(width 0.18)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "8eb0ecc9-f0f7-4e22-8105-de2275d5a5e0")
+	)
+	(gr_line
+		(start 54.5 14)
+		(end 54.5 50)
+		(stroke
+			(width 0.17)
+			(type solid)
+		)
+		(layer "B.SilkS")
+		(uuid "4759e65d-8223-4a60-9cd8-f163a6d8fcd6")
+	)
+	(gr_line
+		(start 54.5 56)
+		(end 54.5 76.8)
+		(stroke
+			(width 0.17)
+			(type solid)
+		)
+		(layer "B.SilkS")
+		(uuid "70a2c195-1367-4186-8928-d1ea66a13b92")
+	)
+	(gr_line
+		(start 100.5 14)
+		(end 100.5 50)
+		(stroke
+			(width 0.17)
+			(type solid)
+		)
+		(layer "B.SilkS")
+		(uuid "ec5e82b3-de7a-49c0-b123-514ca6345154")
+	)
+	(gr_line
+		(start 100.5 56)
+		(end 100.5 76.8)
+		(stroke
+			(width 0.17)
+			(type solid)
+		)
+		(layer "B.SilkS")
+		(uuid "1b1ded79-cc50-4401-8e84-f51a0794b73f")
+	)
+	(gr_line
+		(start 141 11)
+		(end 9 11)
+		(stroke
+			(width 0.34)
+			(type solid)
+		)
+		(layer "B.SilkS")
+		(uuid "a1ffcbb1-89f7-44ed-b353-5c6b79e671b7")
+	)
+	(gr_line
+		(start 141 53)
+		(end 9 53)
+		(stroke
+			(width 0.34)
+			(type solid)
+		)
+		(layer "B.SilkS")
+		(uuid "9d6546e5-ded3-4989-9612-275128e3ade3")
+	)
+	(gr_line
+		(start 141 78.4)
+		(end 9 78.4)
+		(stroke
+			(width 0.21)
+			(type solid)
+		)
+		(layer "B.SilkS")
+		(uuid "16fbfde8-d53a-47d0-9bed-d867b30df816")
+	)
 	(gr_arc
 		(start 0 3)
 		(mid 0.87868 0.87868)
@@ -45673,17 +46472,6 @@
 			)
 		)
 	)
-	(gr_text "ROLE"
-		(at 55 91 0)
-		(layer "F.SilkS")
-		(uuid "e7dc3f67-559d-410d-9403-aba9be5993a0")
-		(effects
-			(font
-				(size 0.8 0.8)
-				(thickness 0.128)
-			)
-		)
-	)
 	(gr_text "BOOT"
 		(at 61 85.6 0)
 		(layer "F.SilkS")
@@ -45718,7 +46506,7 @@
 		)
 	)
 	(gr_text "ON"
-		(at 112.5 93.6 0)
+		(at 111.5 93.6 0)
 		(layer "F.SilkS")
 		(uuid "ad21f26a-63f2-4e7a-97c6-b4ec316db170")
 		(effects
@@ -45732,17 +46520,6 @@
 		(at 12 70.8 0)
 		(layer "F.SilkS")
 		(uuid "6e0c2e72-7eb9-4065-872f-3b88737c7c29")
-		(effects
-			(font
-				(size 0.85 0.85)
-				(thickness 0.136)
-			)
-		)
-	)
-	(gr_text "MODE"
-		(at 24 70.8 0)
-		(layer "F.SilkS")
-		(uuid "c979ff44-10e7-48af-b271-c886d2455d4b")
 		(effects
 			(font
 				(size 0.85 0.85)
@@ -45772,25 +46549,102 @@
 			)
 		)
 	)
-	(gr_text "D1"
-		(at 120 98.1 0)
+	(gr_text "SOLO"
+		(at 59.15 75.2 0)
 		(layer "F.SilkS")
-		(uuid "02f9c15b-e126-4dd7-9bef-f475d207af8c")
+		(uuid "a53e9bf1-8b4e-4aac-83bf-02fd21d0df5a")
 		(effects
 			(font
-				(size 0.9 0.9)
-				(thickness 0.144)
+				(size 0.93 0.93)
+				(thickness 0.158)
 			)
 		)
 	)
-	(gr_text "D2"
-		(at 135 98.1 0)
+	(gr_text "LEADER"
+		(at 59.15 77.45 0)
 		(layer "F.SilkS")
-		(uuid "da60c8a9-c263-4565-a203-1422818e6e1c")
+		(uuid "6dc28b06-3446-4682-a8fa-a4c8d0d32e17")
 		(effects
 			(font
-				(size 0.9 0.9)
-				(thickness 0.144)
+				(size 0.93 0.93)
+				(thickness 0.158)
+			)
+		)
+	)
+	(gr_text "FOLLOWER"
+		(at 59.15 79.7 0)
+		(layer "F.SilkS")
+		(uuid "42961cd5-21af-4867-b690-8e97e830a3e4")
+		(effects
+			(font
+				(size 0.93 0.93)
+				(thickness 0.158)
+			)
+		)
+	)
+	(gr_text "L"
+		(at 57 94.05 0)
+		(layer "F.SilkS")
+		(uuid "04d67f83-0589-4bd4-b718-572f79902efd")
+		(effects
+			(font
+				(size 0.94 0.94)
+				(thickness 0.16)
+			)
+		)
+	)
+	(gr_text "C"
+		(at 60 94.05 0)
+		(layer "F.SilkS")
+		(uuid "67508292-043b-48c0-b07f-933e176b8bfd")
+		(effects
+			(font
+				(size 0.94 0.94)
+				(thickness 0.16)
+			)
+		)
+	)
+	(gr_text "R"
+		(at 63 94.05 0)
+		(layer "F.SilkS")
+		(uuid "21104405-5d37-4f58-9397-ebbae644b435")
+		(effects
+			(font
+				(size 0.94 0.94)
+				(thickness 0.16)
+			)
+		)
+	)
+	(gr_text "L"
+		(at 53.3 75.2 0)
+		(layer "F.SilkS")
+		(uuid "9882986e-beb9-4a1d-80f5-1eeaa8c34cce")
+		(effects
+			(font
+				(size 0.95 0.95)
+				(thickness 0.18)
+			)
+		)
+	)
+	(gr_text "C"
+		(at 53.3 77.45 0)
+		(layer "F.SilkS")
+		(uuid "11f8c163-7219-4f1a-908f-8d416d91c931")
+		(effects
+			(font
+				(size 0.95 0.95)
+				(thickness 0.18)
+			)
+		)
+	)
+	(gr_text "R"
+		(at 53.3 79.7 0)
+		(layer "F.SilkS")
+		(uuid "b5cd03c1-8ad9-4c77-8fbd-74111d1ffa82")
+		(effects
+			(font
+				(size 0.95 0.95)
+				(thickness 0.18)
 			)
 		)
 	)
@@ -45816,6 +46670,50 @@
 			)
 		)
 	)
+	(gr_text "MODE"
+		(at 21.6 70.8 0)
+		(layer "F.SilkS")
+		(uuid "b114f3d6-c594-4f20-a5d1-d78bab93d306")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.17)
+			)
+		)
+	)
+	(gr_text "ROLE"
+		(at 57.5 72.35 0)
+		(layer "F.SilkS")
+		(uuid "28b47fe2-520b-49db-a602-e657677d3286")
+		(effects
+			(font
+				(size 1.08 1.08)
+				(thickness 0.2)
+			)
+		)
+	)
+	(gr_text "1"
+		(at 120 98.25 0)
+		(layer "F.SilkS")
+		(uuid "d5732e01-13ca-4f1b-9e4e-aa85a6ad7743")
+		(effects
+			(font
+				(size 1.45 1.45)
+				(thickness 0.27)
+			)
+		)
+	)
+	(gr_text "2"
+		(at 135 98.25 0)
+		(layer "F.SilkS")
+		(uuid "ebc1fd25-e5c7-4cd9-af23-4aa08f04b1bf")
+		(effects
+			(font
+				(size 1.45 1.45)
+				(thickness 0.27)
+			)
+		)
+	)
 	(gr_text "OptiSync    /    B"
 		(at 75 4 0)
 		(layer "F.SilkS")
@@ -45827,22 +46725,32 @@
 			)
 		)
 	)
+	(gr_text "OUT 1"
+		(at 120 67.5 0)
+		(layer "F.SilkS")
+		(uuid "bf11e691-8825-42d8-8aef-e349ac985a32")
+		(effects
+			(font
+				(size 1.8 1.8)
+				(thickness 0.33)
+			)
+		)
+	)
+	(gr_text "OUT 2"
+		(at 135 67.5 0)
+		(layer "F.SilkS")
+		(uuid "d5447ebc-101d-46c1-bc37-38117b908ad4")
+		(effects
+			(font
+				(size 1.8 1.8)
+				(thickness 0.33)
+			)
+		)
+	)
 	(gr_text "ROLE"
 		(at 60 93 0)
 		(layer "B.SilkS")
 		(uuid "54d63259-cf4d-44e6-a235-20cd0bf8704b")
-		(effects
-			(font
-				(size 0.9 0.9)
-				(thickness 0.144)
-			)
-			(justify mirror)
-		)
-	)
-	(gr_text "CLOCK    DATA    RUN    GND    3V3"
-		(at 70 61 0)
-		(layer "B.SilkS")
-		(uuid "4948b4db-1c08-480c-8177-2707d35ae819")
 		(effects
 			(font
 				(size 0.9 0.9)
@@ -45871,54 +46779,6 @@
 			(font
 				(size 0.9 0.9)
 				(thickness 0.144)
-			)
-			(justify mirror)
-		)
-	)
-	(gr_text "HIGH IMPEDANCE   /   3V3 DEFAULT"
-		(at 128 76 0)
-		(layer "B.SilkS")
-		(uuid "e023eeca-c2c4-4252-9a83-d84b6e2ab087")
-		(effects
-			(font
-				(size 0.9 0.9)
-				(thickness 0.144)
-			)
-			(justify mirror)
-		)
-	)
-	(gr_text "4  5  7  8    GND"
-		(at 32 72 0)
-		(layer "B.SilkS")
-		(uuid "2f12a698-7f61-477d-bddd-351dac3b00e8")
-		(effects
-			(font
-				(size 1 1)
-				(thickness 0.16)
-			)
-			(justify mirror)
-		)
-	)
-	(gr_text "1+   2-   EDGE       3+   6-   DATA"
-		(at 32 76 0)
-		(layer "B.SilkS")
-		(uuid "d34185a0-231c-4f83-b49d-19b5abe919f2")
-		(effects
-			(font
-				(size 1 1)
-				(thickness 0.16)
-			)
-			(justify mirror)
-		)
-	)
-	(gr_text "TERM   JP2 + JP3"
-		(at 35 66 0)
-		(layer "B.SilkS")
-		(uuid "da80bf79-8e23-42ba-94af-beb42f1c9709")
-		(effects
-			(font
-				(size 1 1)
-				(thickness 0.16)
 			)
 			(justify mirror)
 		)
@@ -45983,28 +46843,184 @@
 			(justify mirror)
 		)
 	)
-	(gr_text "CHARGE LINK   JP1    •    VERIFY PACK AND SENSOR FIRST"
-		(at 92 57 0)
+	(gr_text "NO LAN OR PoE"
+		(at 48 62.2 0)
 		(layer "B.SilkS")
-		(uuid "788c0574-9ac1-49a2-ae5d-2165fc85f240")
+		(uuid "0162768a-7155-4ba4-91db-d789766b4fc2")
 		(effects
 			(font
-				(size 1.1 1.1)
-				(thickness 0.176)
+				(size 1.08 1.08)
+				(thickness 0.18)
 			)
-			(justify mirror)
+			(justify left mirror)
 		)
 	)
-	(gr_text "SYNC ONLY    /    NO LAN OR PoE"
-		(at 32 80 0)
+	(gr_text "1+   2-   EDGE      3+   6-   DATA"
+		(at 48 65.6 0)
 		(layer "B.SilkS")
-		(uuid "b2228c4c-4fc2-498c-8d78-e1e90eb86740")
+		(uuid "d8bb9caf-d982-447a-8e78-39be9ec4a8f0")
 		(effects
 			(font
-				(size 1.15 1.15)
-				(thickness 0.184)
+				(size 1.08 1.08)
+				(thickness 0.18)
 			)
-			(justify mirror)
+			(justify left mirror)
+		)
+	)
+	(gr_text "4   5   7   8   GND"
+		(at 48 69 0)
+		(layer "B.SilkS")
+		(uuid "2cd37bc4-f2fe-4fb8-84ac-31099d3a6bf3")
+		(effects
+			(font
+				(size 1.08 1.08)
+				(thickness 0.18)
+			)
+			(justify left mirror)
+		)
+	)
+	(gr_text "CLOSE JP2 + JP3 AT BOTH ENDS"
+		(at 48 72.4 0)
+		(layer "B.SilkS")
+		(uuid "ef7472fd-f014-4e92-a67f-93c61a1f474c")
+		(effects
+			(font
+				(size 1.08 1.08)
+				(thickness 0.18)
+			)
+			(justify left mirror)
+		)
+	)
+	(gr_text "OPEN BOTH ON MIDDLE BOARD"
+		(at 48 75.8 0)
+		(layer "B.SilkS")
+		(uuid "bfea84bd-0b02-4037-b4cd-c9c04899abe7")
+		(effects
+			(font
+				(size 1.08 1.08)
+				(thickness 0.18)
+			)
+			(justify left mirror)
+		)
+	)
+	(gr_text "PROTECTED 1S LiPo   /   4.2 V"
+		(at 94 62.2 0)
+		(layer "B.SilkS")
+		(uuid "e5b95c91-3a10-4767-869e-b311c7aabfef")
+		(effects
+			(font
+				(size 1.08 1.08)
+				(thickness 0.18)
+			)
+			(justify left mirror)
+		)
+	)
+	(gr_text "J2   PIN 1 +    PIN 2 GND"
+		(at 94 65.6 0)
+		(layer "B.SilkS")
+		(uuid "c90fefc9-ee7d-4a6c-a527-1a0239f9d78c")
+		(effects
+			(font
+				(size 1.08 1.08)
+				(thickness 0.18)
+			)
+			(justify left mirror)
+		)
+	)
+	(gr_text "J3   10k NTC ON CELL"
+		(at 94 69 0)
+		(layer "B.SilkS")
+		(uuid "c961a2a1-661b-4306-8f9b-4c3b08f04a58")
+		(effects
+			(font
+				(size 1.08 1.08)
+				(thickness 0.18)
+			)
+			(justify left mirror)
+		)
+	)
+	(gr_text "JP1   LEAVE OPEN UNTIL TESTED"
+		(at 94 72.4 0)
+		(layer "B.SilkS")
+		(uuid "4b78925f-3937-4b9f-b2e7-2a49a691cf23")
+		(effects
+			(font
+				(size 1.08 1.08)
+				(thickness 0.18)
+			)
+			(justify left mirror)
+		)
+	)
+	(gr_text "CHARGES EVEN WITH POWER OFF"
+		(at 94 75.8 0)
+		(layer "B.SilkS")
+		(uuid "4bb47c6e-fbab-40ff-8dc7-c82df8e372e5")
+		(effects
+			(font
+				(size 1.08 1.08)
+				(thickness 0.18)
+			)
+			(justify left mirror)
+		)
+	)
+	(gr_text "3V3 DEFAULT   /   HIGH Z LOAD"
+		(at 140 62.2 0)
+		(layer "B.SilkS")
+		(uuid "bb99886e-0a4d-4c52-b455-039b7c02857f")
+		(effects
+			(font
+				(size 1.08 1.08)
+				(thickness 0.18)
+			)
+			(justify left mirror)
+		)
+	)
+	(gr_text "OUT 1   REMOVE R38 BEFORE JP4"
+		(at 140 65.6 0)
+		(layer "B.SilkS")
+		(uuid "ed69a049-68c7-4d2d-96eb-d8291a475438")
+		(effects
+			(font
+				(size 1.08 1.08)
+				(thickness 0.18)
+			)
+			(justify left mirror)
+		)
+	)
+	(gr_text "OUT 2   REMOVE R42 BEFORE JP5"
+		(at 140 69 0)
+		(layer "B.SilkS")
+		(uuid "c70aef91-7828-4f03-ac58-96f69a5a4572")
+		(effects
+			(font
+				(size 1.08 1.08)
+				(thickness 0.18)
+			)
+			(justify left mirror)
+		)
+	)
+	(gr_text "JP4 / JP5 SELECT USB VBUS"
+		(at 140 72.4 0)
+		(layer "B.SilkS")
+		(uuid "72fe4eb8-0d79-4086-98e0-7f6534d7ba51")
+		(effects
+			(font
+				(size 1.08 1.08)
+				(thickness 0.18)
+			)
+			(justify left mirror)
+		)
+	)
+	(gr_text "NEVER BRIDGE BOTH SUPPLIES"
+		(at 140 75.8 0)
+		(layer "B.SilkS")
+		(uuid "c8439174-eada-43a4-95d8-413271cca808")
+		(effects
+			(font
+				(size 1.08 1.08)
+				(thickness 0.18)
+			)
+			(justify left mirror)
 		)
 	)
 	(gr_text "USB-C"
@@ -46019,28 +47035,820 @@
 			(justify mirror)
 		)
 	)
-	(gr_text "PROTOTYPE     •     GLOBAL SHUTTER     /     30–1000 FPS"
-		(at 75 24 0)
+	(gr_text "T_P"
+		(at 37 15.3 0)
 		(layer "B.SilkS")
-		(uuid "1ed70c04-00fc-4dae-beb5-fd78236844c5")
+		(uuid "d1c082b8-7773-4d87-a08f-917c7f4c2a74")
 		(effects
 			(font
-				(size 1.2 1.2)
-				(thickness 0.192)
+				(size 1.31 1.31)
+				(thickness 0.21)
 			)
-			(justify mirror)
+			(justify left mirror)
 		)
 	)
-	(gr_text "OptiSync   /   Rev B"
-		(at 75 16 0)
+	(gr_text "T_N"
+		(at 37 18.72 0)
 		(layer "B.SilkS")
-		(uuid "854ac501-23c6-462f-9c51-c42977b24c65")
+		(uuid "6b358cc4-05b1-42ab-ac3a-649c3da497f2")
 		(effects
 			(font
-				(size 3 3)
-				(thickness 0.48)
+				(size 1.31 1.31)
+				(thickness 0.21)
 			)
-			(justify mirror)
+			(justify left mirror)
+		)
+	)
+	(gr_text "D_P"
+		(at 37 22.14 0)
+		(layer "B.SilkS")
+		(uuid "5f25d617-e4dc-4cd3-b7b3-b71be31db12d")
+		(effects
+			(font
+				(size 1.31 1.31)
+				(thickness 0.21)
+			)
+			(justify left mirror)
+		)
+	)
+	(gr_text "D_N"
+		(at 37 25.56 0)
+		(layer "B.SilkS")
+		(uuid "a6a1ad82-f381-4485-a3f1-931a0a63af9c")
+		(effects
+			(font
+				(size 1.31 1.31)
+				(thickness 0.21)
+			)
+			(justify left mirror)
+		)
+	)
+	(gr_text "EDGE_IN"
+		(at 37 28.98 0)
+		(layer "B.SilkS")
+		(uuid "1b92d48c-c97d-466a-8ba9-708474a14649")
+		(effects
+			(font
+				(size 1.31 1.31)
+				(thickness 0.21)
+			)
+			(justify left mirror)
+		)
+	)
+	(gr_text "DRIVE"
+		(at 37 32.4 0)
+		(layer "B.SilkS")
+		(uuid "a4a08aed-dd49-437c-abb0-7d448a3493fb")
+		(effects
+			(font
+				(size 1.31 1.31)
+				(thickness 0.21)
+			)
+			(justify left mirror)
+		)
+	)
+	(gr_text "RX"
+		(at 37 35.82 0)
+		(layer "B.SilkS")
+		(uuid "c6c67c37-59fb-40c2-908e-75b6d8a14ac7")
+		(effects
+			(font
+				(size 1.31 1.31)
+				(thickness 0.21)
+			)
+			(justify left mirror)
+		)
+	)
+	(gr_text "TX"
+		(at 37 39.24 0)
+		(layer "B.SilkS")
+		(uuid "23052447-64bf-4824-9bc6-a4ef5908cf54")
+		(effects
+			(font
+				(size 1.31 1.31)
+				(thickness 0.21)
+			)
+			(justify left mirror)
+		)
+	)
+	(gr_text "EDGE"
+		(at 37 42.66 0)
+		(layer "B.SilkS")
+		(uuid "3f1f4b34-4917-4b46-86ef-1aa1351301f3")
+		(effects
+			(font
+				(size 1.31 1.31)
+				(thickness 0.21)
+			)
+			(justify left mirror)
+		)
+	)
+	(gr_text "DOUT1"
+		(at 37 46.08 0)
+		(layer "B.SilkS")
+		(uuid "379a651a-fcc9-4e9c-8e08-80b37e6b7177")
+		(effects
+			(font
+				(size 1.31 1.31)
+				(thickness 0.21)
+			)
+			(justify left mirror)
+		)
+	)
+	(gr_text "DOUT2"
+		(at 37 49.5 0)
+		(layer "B.SilkS")
+		(uuid "e55e8f92-9959-43fb-9947-ecf8a91f51d9")
+		(effects
+			(font
+				(size 1.31 1.31)
+				(thickness 0.21)
+			)
+			(justify left mirror)
+		)
+	)
+	(gr_text "SD0"
+		(at 83 15.3 0)
+		(layer "B.SilkS")
+		(uuid "753546a8-1311-4627-b2e1-354d4141f547")
+		(effects
+			(font
+				(size 1.31 1.31)
+				(thickness 0.21)
+			)
+			(justify left mirror)
+		)
+	)
+	(gr_text "SCLK"
+		(at 83 18.72 0)
+		(layer "B.SilkS")
+		(uuid "a74351ee-827d-402c-90b7-c83c7bcadc9b")
+		(effects
+			(font
+				(size 1.31 1.31)
+				(thickness 0.21)
+			)
+			(justify left mirror)
+		)
+	)
+	(gr_text "LE"
+		(at 83 22.14 0)
+		(layer "B.SilkS")
+		(uuid "ecf67294-0d50-44ef-a8f3-a70227e97e3d")
+		(effects
+			(font
+				(size 1.31 1.31)
+				(thickness 0.21)
+			)
+			(justify left mirror)
+		)
+	)
+	(gr_text "BLANK"
+		(at 83 25.56 0)
+		(layer "B.SilkS")
+		(uuid "ecd8cb01-093b-487c-aec4-64dec6e3fa2f")
+		(effects
+			(font
+				(size 1.31 1.31)
+				(thickness 0.21)
+			)
+			(justify left mirror)
+		)
+	)
+	(gr_text "VBUS"
+		(at 83 28.98 0)
+		(layer "B.SilkS")
+		(uuid "697ea5c0-8ce7-40a5-898d-693a31bc1696")
+		(effects
+			(font
+				(size 1.31 1.31)
+				(thickness 0.21)
+			)
+			(justify left mirror)
+		)
+	)
+	(gr_text "SYS"
+		(at 83 32.4 0)
+		(layer "B.SilkS")
+		(uuid "19cbab49-4dbe-43cf-8e47-3ee20c7705e4")
+		(effects
+			(font
+				(size 1.31 1.31)
+				(thickness 0.21)
+			)
+			(justify left mirror)
+		)
+	)
+	(gr_text "BAT"
+		(at 83 35.82 0)
+		(layer "B.SilkS")
+		(uuid "a8fc2163-cd6a-4e5d-bad4-73a6dd13a1b9")
+		(effects
+			(font
+				(size 1.31 1.31)
+				(thickness 0.21)
+			)
+			(justify left mirror)
+		)
+	)
+	(gr_text "TS"
+		(at 83 39.24 0)
+		(layer "B.SilkS")
+		(uuid "46e60786-4369-46fb-ae2f-c7ed25234092")
+		(effects
+			(font
+				(size 1.31 1.31)
+				(thickness 0.21)
+			)
+			(justify left mirror)
+		)
+	)
+	(gr_text "CHG_N"
+		(at 83 42.66 0)
+		(layer "B.SilkS")
+		(uuid "1ae0c778-f680-4704-ae68-bcd51f84eda5")
+		(effects
+			(font
+				(size 1.31 1.31)
+				(thickness 0.21)
+			)
+			(justify left mirror)
+		)
+	)
+	(gr_text "PWR"
+		(at 83 46.08 0)
+		(layer "B.SilkS")
+		(uuid "da135e3e-b9c7-4372-bd0e-a37832dd9cf1")
+		(effects
+			(font
+				(size 1.31 1.31)
+				(thickness 0.21)
+			)
+			(justify left mirror)
+		)
+	)
+	(gr_text "ISET0"
+		(at 129 15.3 0)
+		(layer "B.SilkS")
+		(uuid "ef2b3bdd-6c57-40d1-9191-e073a5e83245")
+		(effects
+			(font
+				(size 1.31 1.31)
+				(thickness 0.21)
+			)
+			(justify left mirror)
+		)
+	)
+	(gr_text "ISET1"
+		(at 129 18.72 0)
+		(layer "B.SilkS")
+		(uuid "3a5f8db9-3f68-407c-bebf-643b6f9cbf7d")
+		(effects
+			(font
+				(size 1.31 1.31)
+				(thickness 0.21)
+			)
+			(justify left mirror)
+		)
+	)
+	(gr_text "ISET2"
+		(at 129 22.14 0)
+		(layer "B.SilkS")
+		(uuid "4f6315a1-5da8-4c81-8236-1b2084207ea8")
+		(effects
+			(font
+				(size 1.31 1.31)
+				(thickness 0.21)
+			)
+			(justify left mirror)
+		)
+	)
+	(gr_text "ISET3"
+		(at 129 25.56 0)
+		(layer "B.SilkS")
+		(uuid "1f1de93e-cbb3-4422-95d3-4c41fc1bfa7f")
+		(effects
+			(font
+				(size 1.31 1.31)
+				(thickness 0.21)
+			)
+			(justify left mirror)
+		)
+	)
+	(gr_text "ISET4"
+		(at 129 28.98 0)
+		(layer "B.SilkS")
+		(uuid "f61e1ec6-18a2-4903-8ab2-b84a1dc2ddc7")
+		(effects
+			(font
+				(size 1.31 1.31)
+				(thickness 0.21)
+			)
+			(justify left mirror)
+		)
+	)
+	(gr_text "SWCLK"
+		(at 129 32.4 0)
+		(layer "B.SilkS")
+		(uuid "5998eea4-7d00-4b6e-8e88-85a1bdedec71")
+		(effects
+			(font
+				(size 1.31 1.31)
+				(thickness 0.21)
+			)
+			(justify left mirror)
+		)
+	)
+	(gr_text "SWDIO"
+		(at 129 35.82 0)
+		(layer "B.SilkS")
+		(uuid "e835f27b-82be-4518-bfce-3dda22118b83")
+		(effects
+			(font
+				(size 1.31 1.31)
+				(thickness 0.21)
+			)
+			(justify left mirror)
+		)
+	)
+	(gr_text "RESET_N"
+		(at 129 39.24 0)
+		(layer "B.SilkS")
+		(uuid "2fba63a9-6349-4a9f-a66d-284b174502e4")
+		(effects
+			(font
+				(size 1.31 1.31)
+				(thickness 0.21)
+			)
+			(justify left mirror)
+		)
+	)
+	(gr_text "GND"
+		(at 129 42.66 0)
+		(layer "B.SilkS")
+		(uuid "d0125acf-653c-457e-9293-dbea8cf4d8fb")
+		(effects
+			(font
+				(size 1.31 1.31)
+				(thickness 0.21)
+			)
+			(justify left mirror)
+		)
+	)
+	(gr_text "3V3"
+		(at 129 46.08 0)
+		(layer "B.SilkS")
+		(uuid "0c5a4ac2-3e75-4e11-ac0a-30f4f7e88181")
+		(effects
+			(font
+				(size 1.31 1.31)
+				(thickness 0.21)
+			)
+			(justify left mirror)
+		)
+	)
+	(gr_text "TP21"
+		(at 48 15.3 0)
+		(layer "B.SilkS")
+		(uuid "37c290e1-fccd-4ba2-940d-c064fca77e10")
+		(effects
+			(font
+				(size 1.31 1.31)
+				(thickness 0.23)
+			)
+			(justify left mirror)
+		)
+	)
+	(gr_text "TP22"
+		(at 48 18.72 0)
+		(layer "B.SilkS")
+		(uuid "3ba84446-e7ea-49ce-b80a-c7af52131297")
+		(effects
+			(font
+				(size 1.31 1.31)
+				(thickness 0.23)
+			)
+			(justify left mirror)
+		)
+	)
+	(gr_text "TP23"
+		(at 48 22.14 0)
+		(layer "B.SilkS")
+		(uuid "038d889c-2c17-45a5-a33b-95cea671cbdc")
+		(effects
+			(font
+				(size 1.31 1.31)
+				(thickness 0.23)
+			)
+			(justify left mirror)
+		)
+	)
+	(gr_text "TP24"
+		(at 48 25.56 0)
+		(layer "B.SilkS")
+		(uuid "c97c257b-adc7-4907-977c-f35e4348c26f")
+		(effects
+			(font
+				(size 1.31 1.31)
+				(thickness 0.23)
+			)
+			(justify left mirror)
+		)
+	)
+	(gr_text "TP25"
+		(at 48 28.98 0)
+		(layer "B.SilkS")
+		(uuid "d53139af-e35b-44e0-ab66-29e13224077f")
+		(effects
+			(font
+				(size 1.31 1.31)
+				(thickness 0.23)
+			)
+			(justify left mirror)
+		)
+	)
+	(gr_text "TP26"
+		(at 48 32.4 0)
+		(layer "B.SilkS")
+		(uuid "1e37ea13-eb22-46be-b60f-0d4793b25776")
+		(effects
+			(font
+				(size 1.31 1.31)
+				(thickness 0.23)
+			)
+			(justify left mirror)
+		)
+	)
+	(gr_text "TP27"
+		(at 48 35.82 0)
+		(layer "B.SilkS")
+		(uuid "fdbf8e38-93f0-428a-9757-a9faa420f028")
+		(effects
+			(font
+				(size 1.31 1.31)
+				(thickness 0.23)
+			)
+			(justify left mirror)
+		)
+	)
+	(gr_text "TP28"
+		(at 48 39.24 0)
+		(layer "B.SilkS")
+		(uuid "867d3788-008d-4fa6-a4a6-b2820603ac50")
+		(effects
+			(font
+				(size 1.31 1.31)
+				(thickness 0.23)
+			)
+			(justify left mirror)
+		)
+	)
+	(gr_text "TP29"
+		(at 48 42.66 0)
+		(layer "B.SilkS")
+		(uuid "421da52e-1450-49db-8d3d-08deaa076a44")
+		(effects
+			(font
+				(size 1.31 1.31)
+				(thickness 0.23)
+			)
+			(justify left mirror)
+		)
+	)
+	(gr_text "TP30"
+		(at 48 46.08 0)
+		(layer "B.SilkS")
+		(uuid "17903491-d732-406f-b82b-71bc22099a86")
+		(effects
+			(font
+				(size 1.31 1.31)
+				(thickness 0.23)
+			)
+			(justify left mirror)
+		)
+	)
+	(gr_text "TP31"
+		(at 48 49.5 0)
+		(layer "B.SilkS")
+		(uuid "abdfb93f-158a-4b72-9f42-a28a55904adb")
+		(effects
+			(font
+				(size 1.31 1.31)
+				(thickness 0.23)
+			)
+			(justify left mirror)
+		)
+	)
+	(gr_text "TP11"
+		(at 94 15.3 0)
+		(layer "B.SilkS")
+		(uuid "dd58ecfb-5342-461a-a00b-87941f161ae5")
+		(effects
+			(font
+				(size 1.31 1.31)
+				(thickness 0.23)
+			)
+			(justify left mirror)
+		)
+	)
+	(gr_text "TP12"
+		(at 94 18.72 0)
+		(layer "B.SilkS")
+		(uuid "75f3c12e-8b41-4051-a891-4a3b74235c47")
+		(effects
+			(font
+				(size 1.31 1.31)
+				(thickness 0.23)
+			)
+			(justify left mirror)
+		)
+	)
+	(gr_text "TP13"
+		(at 94 22.14 0)
+		(layer "B.SilkS")
+		(uuid "bc017386-7448-458f-97e4-e13a2e1e0b7c")
+		(effects
+			(font
+				(size 1.31 1.31)
+				(thickness 0.23)
+			)
+			(justify left mirror)
+		)
+	)
+	(gr_text "TP14"
+		(at 94 25.56 0)
+		(layer "B.SilkS")
+		(uuid "bdbf1596-d70c-4a1a-ad7f-ccbf395964f2")
+		(effects
+			(font
+				(size 1.31 1.31)
+				(thickness 0.23)
+			)
+			(justify left mirror)
+		)
+	)
+	(gr_text "TP15"
+		(at 94 28.98 0)
+		(layer "B.SilkS")
+		(uuid "a65dcbf5-c2e1-4680-8391-76857b547e0d")
+		(effects
+			(font
+				(size 1.31 1.31)
+				(thickness 0.23)
+			)
+			(justify left mirror)
+		)
+	)
+	(gr_text "TP16"
+		(at 94 32.4 0)
+		(layer "B.SilkS")
+		(uuid "838a383a-a2d3-495f-ab64-6190d918e8f9")
+		(effects
+			(font
+				(size 1.31 1.31)
+				(thickness 0.23)
+			)
+			(justify left mirror)
+		)
+	)
+	(gr_text "TP17"
+		(at 94 35.82 0)
+		(layer "B.SilkS")
+		(uuid "6afab228-4fe6-4790-bfe4-9f646b6743f6")
+		(effects
+			(font
+				(size 1.31 1.31)
+				(thickness 0.23)
+			)
+			(justify left mirror)
+		)
+	)
+	(gr_text "TP18"
+		(at 94 39.24 0)
+		(layer "B.SilkS")
+		(uuid "22459966-a105-4cef-a123-cd557bc467e2")
+		(effects
+			(font
+				(size 1.31 1.31)
+				(thickness 0.23)
+			)
+			(justify left mirror)
+		)
+	)
+	(gr_text "TP19"
+		(at 94 42.66 0)
+		(layer "B.SilkS")
+		(uuid "753126c3-2da9-4778-88cd-3c1ec8bcaad6")
+		(effects
+			(font
+				(size 1.31 1.31)
+				(thickness 0.23)
+			)
+			(justify left mirror)
+		)
+	)
+	(gr_text "TP20"
+		(at 94 46.08 0)
+		(layer "B.SilkS")
+		(uuid "b2ef1603-d6bf-421e-9ba3-43ff5ab7214a")
+		(effects
+			(font
+				(size 1.31 1.31)
+				(thickness 0.23)
+			)
+			(justify left mirror)
+		)
+	)
+	(gr_text "TP1"
+		(at 140 15.3 0)
+		(layer "B.SilkS")
+		(uuid "0607477b-ad34-4914-be48-afc37dc7deb5")
+		(effects
+			(font
+				(size 1.31 1.31)
+				(thickness 0.23)
+			)
+			(justify left mirror)
+		)
+	)
+	(gr_text "TP2"
+		(at 140 18.72 0)
+		(layer "B.SilkS")
+		(uuid "2964110d-03c2-47a8-a116-e31fe5e34c5e")
+		(effects
+			(font
+				(size 1.31 1.31)
+				(thickness 0.23)
+			)
+			(justify left mirror)
+		)
+	)
+	(gr_text "TP3"
+		(at 140 22.14 0)
+		(layer "B.SilkS")
+		(uuid "7cd31ee2-ce2d-4fe3-a33b-b16801dc96ed")
+		(effects
+			(font
+				(size 1.31 1.31)
+				(thickness 0.23)
+			)
+			(justify left mirror)
+		)
+	)
+	(gr_text "TP4"
+		(at 140 25.56 0)
+		(layer "B.SilkS")
+		(uuid "147d7ff8-fe4d-4afb-8426-fb6f5baa340c")
+		(effects
+			(font
+				(size 1.31 1.31)
+				(thickness 0.23)
+			)
+			(justify left mirror)
+		)
+	)
+	(gr_text "TP5"
+		(at 140 28.98 0)
+		(layer "B.SilkS")
+		(uuid "8db8ba77-e40a-4555-b79d-4fc5ac07cdce")
+		(effects
+			(font
+				(size 1.31 1.31)
+				(thickness 0.23)
+			)
+			(justify left mirror)
+		)
+	)
+	(gr_text "TP6"
+		(at 140 32.4 0)
+		(layer "B.SilkS")
+		(uuid "f7f40315-106c-40d6-901e-73f3ed4d8da1")
+		(effects
+			(font
+				(size 1.31 1.31)
+				(thickness 0.23)
+			)
+			(justify left mirror)
+		)
+	)
+	(gr_text "TP7"
+		(at 140 35.82 0)
+		(layer "B.SilkS")
+		(uuid "538b99a2-70f5-4d35-9d85-e103cd96976a")
+		(effects
+			(font
+				(size 1.31 1.31)
+				(thickness 0.23)
+			)
+			(justify left mirror)
+		)
+	)
+	(gr_text "TP8"
+		(at 140 39.24 0)
+		(layer "B.SilkS")
+		(uuid "35a34e18-923f-4039-a831-ffc43f7ccdae")
+		(effects
+			(font
+				(size 1.31 1.31)
+				(thickness 0.23)
+			)
+			(justify left mirror)
+		)
+	)
+	(gr_text "TP9"
+		(at 140 42.66 0)
+		(layer "B.SilkS")
+		(uuid "bfe9bde9-6eab-4f48-87a8-8fbaf3f25596")
+		(effects
+			(font
+				(size 1.31 1.31)
+				(thickness 0.23)
+			)
+			(justify left mirror)
+		)
+	)
+	(gr_text "TP10"
+		(at 140 46.08 0)
+		(layer "B.SilkS")
+		(uuid "19e323a3-008b-4a1b-9156-63448d8e9a43")
+		(effects
+			(font
+				(size 1.31 1.31)
+				(thickness 0.23)
+			)
+			(justify left mirror)
+		)
+	)
+	(gr_text "REV B"
+		(at 114 7.6 0)
+		(layer "B.SilkS")
+		(uuid "b0ee5618-230f-4fe1-8c1d-94b1ab59ea2f")
+		(effects
+			(font
+				(size 1.45 1.45)
+				(thickness 0.246)
+			)
+			(justify left mirror)
+		)
+	)
+	(gr_text "SYNC"
+		(at 48 57.5 0)
+		(layer "B.SilkS")
+		(uuid "10ab7465-9e6d-4c55-ba77-7223e09db044")
+		(effects
+			(font
+				(size 1.52 1.52)
+				(thickness 0.28)
+			)
+			(justify left mirror)
+		)
+	)
+	(gr_text "BATTERY"
+		(at 94 57.5 0)
+		(layer "B.SilkS")
+		(uuid "38f3337a-c3c9-4206-aea1-cde4e20f7d89")
+		(effects
+			(font
+				(size 1.52 1.52)
+				(thickness 0.28)
+			)
+			(justify left mirror)
+		)
+	)
+	(gr_text "OUTPUTS"
+		(at 140 57.5 0)
+		(layer "B.SilkS")
+		(uuid "c501da68-d7d8-4b45-ae92-7e6f7020b1ef")
+		(effects
+			(font
+				(size 1.52 1.52)
+				(thickness 0.28)
+			)
+			(justify left mirror)
+		)
+	)
+	(gr_text "TEST POINTS"
+		(at 37 7.3 0)
+		(layer "B.SilkS")
+		(uuid "cc244b70-d1fb-43fb-a348-bb89eb271650")
+		(effects
+			(font
+				(size 1.65 1.65)
+				(thickness 0.281)
+			)
+			(justify left mirror)
+		)
+	)
+	(gr_text "OptiSync"
+		(at 140 7 0)
+		(layer "B.SilkS")
+		(uuid "95f372be-ed9b-478f-9faa-1a6b3080359a")
+		(effects
+			(font
+				(size 3.2 3.2)
+				(thickness 0.53)
+			)
+			(justify left mirror)
 		)
 	)
 	(segment
