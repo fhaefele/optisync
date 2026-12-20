@@ -11,7 +11,7 @@ import numpy as np
 
 from .audio import map_samples, read_din
 from .optics import MOD, SLOTS, Exposure, compare, decode
-from .vision import locate, sample
+from .vision import locate, pulse_reference, sample
 
 
 def images(path, dataset):
@@ -48,6 +48,10 @@ def extract(args):
     if not first or first[0].ndim != 2 or first[0].dtype != np.uint8:
         raise ValueError("use Mono8 frames or a supported video")
     bank = int(args.bank == "ir")
+    if args.pulsed and (
+        not args.calibrate or not 5 <= args.calibrate / args.slot <= 10
+    ):
+        raise ValueError("--pulsed needs --calibrate with a 5–10 slot exposure")
     if args.calibrate and not args.points:
         raise ValueError("supply registered points from a normal run to calibrate")
     if args.points:
@@ -66,16 +70,19 @@ def extract(args):
         # Individual or all-on captures, same camera exposure and group currents.
         if args.calibrate <= 0:
             raise ValueError("use a positive exposure")
-        high = np.max(raw, axis=0)
-        high[16:32] *= args.slot / args.calibrate
+        if args.pulsed:
+            high = pulse_reference(raw)
+        else:
+            high = np.max(raw, axis=0)
+            high[16:32] *= args.slot / args.calibrate
         if not np.isfinite(raw).all() or np.min(high) < 10:
             raise ValueError(
                 "clipped or underexposed calibration, change exposure or gain"
             )
         return {
-            "hardware": "A",
+            "hardware": args.hardware,
             "version": 1,
-            "firmware": args.firmware,
+            "firmware": args.firmware or ("0.2" if args.hardware == "B" else "0.1"),
             "board": args.board,
             "bank": args.bank,
             "slot": args.slot,
@@ -90,7 +97,7 @@ def extract(args):
         if (cal["bank"], cal["slot"], cal["hardware"], cal["version"]) != (
             args.bank,
             args.slot,
-            "A",
+            args.hardware,
             1,
         ):
             raise ValueError("mismatched calibration")
@@ -187,8 +194,10 @@ def main():
     g = t.add_mutually_exclusive_group()
     g.add_argument("--calibration", type=Path)
     g.add_argument("--calibrate", type=float, metavar="EXPOSURE_US")
+    t.add_argument("--pulsed", action="store_true", help="calibrate from mode 6")
     t.add_argument("--board", type=int, choices=[1, 2, 3], default=1)
-    t.add_argument("--firmware", default="0.1")
+    t.add_argument("--hardware", choices=("A", "B"), default="B")
+    t.add_argument("--firmware")
     t.add_argument("--delay", type=float, default=0)
     t.add_argument("--ppm", type=float, default=0)
     c = sub.add_parser("compare", help="compare corresponding saved frames")

@@ -35,13 +35,19 @@ if __name__ == "__main__":
     p.add_argument("capture", type=Path)
     p.add_argument("--period", type=float, required=True)
     p.add_argument("--boards", required=True)
+    p.add_argument("--hardware", choices=("A", "B"), default="B")
     p.add_argument("--firmware", required=True)
     args = p.parse_args()
     with args.capture.open() as stream:
         result = summarize(list(csv.DictReader(stream)), args.period)
     print(
         json.dumps(
-            dict(hardware="A", boards=args.boards, firmware=args.firmware, **result),
+            dict(
+                hardware=args.hardware,
+                boards=args.boards,
+                firmware=args.firmware,
+                **result,
+            ),
             indent=2,
         )
     )

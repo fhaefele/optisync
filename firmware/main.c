@@ -26,7 +26,7 @@ static bool valid(const settings_t *c) {
     return c->board>=1 && c->board<=3 && c->bank>=1 && c->bank<=STAGGER &&
         c->gain<16 && c->profile<5 && !(c->profile==0 && c->bank==STAGGER) &&
         c->output[0]<=OFF && c->output[1]<=OFF && c->invert<=3 &&
-        c->mode<=AUTO_CAL && c->led<76 && c->autostart<=1 &&
+        c->mode<=PULSE_CAL && c->led<76 && c->autostart<=1 &&
         c->period_us>=20 && c->period_us<=100000000 && c->period_us%10==0;
 }
 static void load(void) {
@@ -58,7 +58,7 @@ static int sense_role(void) {
         busy_wait_us_32(5);
     }
     switch (result) {
-    case 1<<1: return SOLO;
+    case 1<<1: case 1<<2: return SOLO;  // 1-2 or 1-3 depending on common
     case 1<<6: return LEADER;
     case 1<<7: case 1<<11: return FOLLOWER;
     default: return INVALID;
@@ -135,13 +135,12 @@ static void fill(unsigned bank, uint32_t frame) {
             w[4]&=0xfc0;
         }
         if (!stagger || half) ++tick;
-        uint32_t delay=quantum*80-(follower ? 650 : 653);
+        uint32_t delay=shift_delay(quantum, follower, j==0);
         uint16_t exec=active;
         if (follower) {
             exec=pio_encode_nop();
             if (!j) {
                 exec=pio_encode_wait_gpio(true,SENSE);
-                delay-=110; // arrive before the edge even with oscillator drift
             }
         } else if (!j) exec |= pio_encode_sideset(3,4);
         *p++=(79u<<25)|(delay<<9);
@@ -312,9 +311,10 @@ static void stop(void) {
 }
 static void command(char *s) {
     if (!strcmp(s,"status") || !strcmp(s,"test")) {
-        uint16_t mv=(uint32_t)adc_read()*8250/4096;
-        printf("A 0.1 role=%d run=%08lx%08lx epoch=%lu active=%d lock=%d faults=%lu "
-               "profile=%u bank=%u id=%u gain=%u cell_mV=%u usb=%d crc=%04x\n",
+        // 150k / 100k divider on SW1 output, nominal 3.35 V ADC reference.
+        uint16_t mv=(uint32_t)adc_read()*8375/4096;
+        printf("B 0.2 role=%d run=%08lx%08lx epoch=%lu active=%d lock=%d faults=%lu "
+               "profile=%u bank=%u id=%u gain=%u sys_mV=%u usb=%d crc=%04x\n",
                role,(unsigned long)(run>>32),(unsigned long)run,(unsigned long)epoch,
                running,locked,(unsigned long)faults,running?profile:cfg.profile,cfg.bank,cfg.board,
                cfg.gain,mv,!gpio_get(PG),crc16("123456789",9));

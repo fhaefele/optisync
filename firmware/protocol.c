@@ -45,7 +45,12 @@ uint32_t pattern(const settings_t *c, uint32_t tick, bool half, uint16_t w[5]) {
         uint16_t n = t >> 4;
         uint16_t coarse = n ^ (n >> 1), fine = 1u << (t & 15);
         unsigned refs = 15 | c->board << 4;
-        if (mode == ALL) {
+        if (mode == PULSE_CAL) {
+            // Keep the timing sweep at normal pulse energy. A steady boosted
+            // LED could saturate a camera calibrated for a single slot.
+            coarse = 0xffff;
+            refs = 63;
+        } else if (mode == ALL) {
             coarse = fine = 0xffff;
             refs = 63;
         } else if (mode == CHECKER) {

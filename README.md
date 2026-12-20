@@ -38,6 +38,20 @@ and footprints define the actual locations.
   saturated and dim 10 m / 75° cases decoded none. Gain is an input to
   the model. Actual radiant intensity, diffuser loss, lens response,
   infrared sensitivity and cable shadows remain unmeasured.
+- Four further synthetic 5 m views at ±60° decoded 256/256 frames at
+  500 and 1,000 fps with pulse calibration, ±20% emitter variation,
+  a background gradient, one pixel of smear and 2 DN noise. Blocking
+  a reference produced no reading. The dim and saturated limits above
+  still apply. These images assume sufficient received light in each band.
+- For a three-board chain, the model sweeps ±33 ppm clocks, up to 20 m of
+  cable, driver and receiver delays and input sampling phase. Peak latch
+  skew was 0.876 µs before optical delays. Check both colors and both
+  transitions with three photodiodes before claiming 1 µs performance.
+  The modeled USB load excluding charge is 116 mA for standalone default
+  red and 432 mA for a fully boosted dual-bank leader with termination.
+  These estimates assume 85 mA for electronics, 4.1 V SYS and 85% converter
+  efficiency. Start at default gain and measure USB current, supply dips
+  and charger temperature before using high gain on both banks.
 - The paired trace tests rejected a planted offset, frame loss, duplicate
   and slip. Missing evidence was inconclusive. The optical code cannot
   authenticate a run, distinguish whole wraps by itself or prove that a
@@ -243,8 +257,8 @@ boards when checked. No parts are reserved.
 
 | Quantity | Installed parts each | Extra parts each | Bare PCB per lot | Assembled each | Lot total |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| 5 | $11.43 | $0.70 | $34 | $34.37 | $171.85 |
-| 10 | $10.47 | $0.34 | $40 | $24.62 | $246.16 |
+| 5 | $11.51 | $0.72 | $34 | $34.46 | $172.28 |
+| 10 | $10.55 | $0.35 | $40 | $24.70 | $246.95 |
 
 These are planning figures for green 1.6 mm FR4, lead-free HASL and top-only
 assembly. The bare board allowances use a [four-layer example](https://jlcpcb.com/blog/reduce-pcb-assembly-cost-prototype)
@@ -261,6 +275,13 @@ omitted parts before use. Hand costs use catalog parts prices and exclude
 labor and separate shipping. The USB-C shield still requires soldering.
 
 ### Rev B component changes
+
+- [C23](https://datasheet.octopart.com/CL31A226KAHNNNE-Samsung-Electro-Mechanics-datasheet-182024232.pdf)
+  now uses the same 22 µF 1206 as C28–30. Its typical bias curve suggests
+  about 15 µF at 4.2 V. [C22](https://www.besenchips.com/pdf-d7/CL10A475KO8NNNC.pdf)
+  uses 4.7 µF 0603, about 2.4 µF typical at 5 V. Check both on hardware.
+  The main SYS route is wider and U6 and U8 have additional ground returns.
+  R23 senses SW1's output to avoid driving the ADC with the unit off.
 
 - Four [ESD441](https://www.ti.com/lit/ds/symlink/esd441.pdf) diodes
   protect the USB data pair and two logic outputs. The two
@@ -289,10 +310,15 @@ The two-layer layout lacks a dedicated ground plane.
 ## Rev B connections and bring-up
 
 1. Review the order preview against the native layout. The CPL adjusts
-   the JST and RJ45 origins and includes supplier rotation offsets from
+   the USB-C, JST and RJ45 origins and includes supplier rotation offsets from
    `tools/assembly.py`. Check the 45° BNC posts, RJ45 and USB openings,
    J2 polarity, both LED cathodes, IC pin 1, diode orientation, paste,
    slide switch contacts and slots. Verify connector fit with samples.
+   Use the Gerber ZIP, BOM and CPL from the same commit. Check for 189
+   top parts including five through-hole parts. Both LED banks have the
+   cathode toward the controls. The red part uses a different supplier
+   pad numbering convention from the IR part. Check K against the PCB.
+   BNC centers are 15 mm apart. Check the mating collars and finger clearance.
 2. Start on a current-limited 5 V USB-C supply rated for at least 500 mA.
    Leave the cell disconnected and JP1 open. The
    [BQ24075](https://www.ti.com/lit/ds/symlink/bq24075.pdf) has SYSOFF grounded
@@ -327,14 +353,17 @@ The two-layer layout lacks a dedicated ground plane.
    are mm. Use insulating spacers clear of through-hole pins and the
    drivers. Allow space for battery swelling and strain relief. Check
    oblique views with actual cables fitted, especially from the lower
-   edge. The plates have not been fabricated.
+   edge. The plates have not been fabricated. A 6 mm window at 60°
+   has only 1.73 mm of depth before even a centered ray hits the wall.
+   Keep the scattering surface flush with the opening. Use insulating
+   spacers with clearance for the BNC tails and captive fastener.
 
 TP1–5 expose the five current settings. TP6–10 are SWCLK, SWDIO, RESET_N,
 ground and logic supply respectively. TP11–14 are shift data, clock,
 latch and blank. TP15–20 are VBUS, SYS, BAT, TS, CHG_N and regulator enable.
 TP21–29 cover the differential pairs and sync logic. TP30–31 are DOUT1/2.
 Use the PCB editor to locate test pads. Verify SW7 continuity before
-using a chain. Firmware expects 1–2 for standalone, 2–3 for leader and
+using a chain. Firmware accepts 1–2 or 1–3 for standalone, 2–3 for leader and
 2–4 or 3–4 for follower. Verify the USB status after each change.
 
 ## Reproduce the checks
@@ -365,9 +394,11 @@ identity, stock and price breaks before quoting.
 
 ## Firmware and recording
 
-Rev B reuses the Rev A firmware image. Hold BOOT during power-up and copy the [UF2](prototype/OptiSync-A.uf2)
+For Rev B, hold BOOT during power-up and copy [firmware 0.2](prototype/OptiSync-B.uf2)
 onto the RP2040 boot volume. Use `optisync usb /dev/ttyACM0 test` to
-read status, ADC estimate and the CRC check value 29b1. This is a
+read status, the switched rail estimate `sys_mV` and the CRC check value 29b1.
+It tracks battery voltage under load only with USB removed. Use TP17
+for the actual BAT rail during USB operation. This is a
 diagnostic. Verify the board visually and with
 a scope. A role change stops the engine. RUN toggles it. While stopped,
 MODE cycles wavelengths and +/− select gain presets. The default is
@@ -385,7 +416,7 @@ after an interrupted save.
 | board | 1, 2 or 3, unique per target |
 | bank | 1 red, 2 IR, 3 both, 4 staggered. Stagger requires ≥50 µs |
 | gain | 0–15 bit mask boosting red counter, red timing, IR counter, IR timing in that order. Default 10 |
-| mode | 0 normal, 1 dark, 2 all, 3 checker, 4 individual, 5 auto calibration. Use standalone for tests |
+| mode | 0 normal, 1 dark, 2 all, 3 checker, 4 individual, 5 auto calibration, 6 pulse calibration. Use standalone for tests |
 | led | 0–75 in schematic order |
 | out1, out2 | 0 timecode, 1 sweep, 2 PPS, 3 periodic, 4 counter-v1, 5 idle |
 | period | 20–100000000 µs, multiple of 10 |
@@ -423,6 +454,18 @@ Record individual LEDs at the **same current setting** as acquisition
 and concatenate the calibration frames. Avoid saturation. All-on and
 automatic tests force low current, so use them for low-gain settings only.
 Repeat for each camera. Use `--bank ir` and optionally `--stagger` for IR.
+Legacy Rev A calibration files require `--hardware A`.
+
+For 500 or 1,000 µs exposures with the standard 100 µs slot, prefer
+`mode 6`. This holds the counter and references on and keeps the timing
+sweep pulsed at the acquisition gain. In standalone mode, send `stop`,
+`mode 6`, then `start`. Record at least 64 steady frames and keep the
+same illumination and settings. Restore `mode 0` while stopped before
+recording. Do not mix calibration frames into a measured run.
+Use the normal preview to register points, then run
+`optisync trace pulse.npy --points a.csv --calibrate 500 --pulsed --board 1 > gain-a.json`
+in place of the singles command below. Substitute the actual exposure.
+Confirm that every timing position reaches a full pulse and returns dark.
 
 ```sh
 optisync trace preview.npy --save-points a.csv > preview.json
@@ -446,7 +489,7 @@ lag in µs to the reported sample location.
 
 For three-board captures, export common-scope transition times as CSV
 with columns `leader_us,b_us,c_us,bnc_us,din_us` and run
-`python tools/bench.py capture.csv --period 10000 --boards A,B,C --firmware 0.1`.
+`python tools/bench.py capture.csv --period 10000 --boards A,B,C --firmware 0.2`.
 Use corresponding transitions with a known period. Measure both edge
 polarities, supply variation, missing cable behavior, ultrasonic
 interference and battery runtime separately.

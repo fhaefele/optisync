@@ -192,6 +192,73 @@
       "max_error_us": null
     }
   ],
+  "stress": [
+    {
+      "bank": 0,
+      "yaw": 60,
+      "pitch": 0,
+      "fps": 500,
+      "exposure_us": 1000,
+      "frames": 64,
+      "decoded": 64,
+      "p95_us": 4.69664634130895,
+      "bias_us": -0.12846036185510457,
+      "hidden_anchor_rejected": true
+    },
+    {
+      "bank": 0,
+      "yaw": -60,
+      "pitch": 0,
+      "fps": 1000,
+      "exposure_us": 500,
+      "frames": 64,
+      "decoded": 64,
+      "p95_us": 2.2193640053272223,
+      "bias_us": 0.0015074448892846704,
+      "hidden_anchor_rejected": true
+    },
+    {
+      "bank": 1,
+      "yaw": 0,
+      "pitch": 60,
+      "fps": 1000,
+      "exposure_us": 1000,
+      "frames": 64,
+      "decoded": 64,
+      "p95_us": 4.692857145145535,
+      "bias_us": -0.17464819608721882,
+      "hidden_anchor_rejected": true
+    },
+    {
+      "bank": 1,
+      "yaw": 0,
+      "pitch": -60,
+      "fps": 500,
+      "exposure_us": 500,
+      "frames": 64,
+      "decoded": 64,
+      "p95_us": 2.089587657153606,
+      "bias_us": 0.003801188664510846,
+      "hidden_anchor_rejected": true
+    }
+  ],
+  "engineering": {
+    "rail_v": 3.353191489361702,
+    "nominal_led_mA": {
+      "default_red": 35.446363636363635,
+      "both_max": 252.26181818181814,
+      "checker_max": 270.37636363636364,
+      "all_limited": 93.48
+    },
+    "estimated_usb_mA": {
+      "solo_default": 115.89088134003426,
+      "leader_both_max": 432.0516204375471,
+      "solo_checker_max": 341.9354370346526
+    },
+    "clock_ppm_per_board": 33,
+    "worst_latch_skew_ns": 876.0016507729888,
+    "minimum_early_wait_ns": 499.0437257248193
+  },
   "faults": {
     "offset": "fail",
     "drop": "fail",

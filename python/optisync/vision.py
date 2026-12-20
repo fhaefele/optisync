@@ -112,3 +112,22 @@ def estimate(raw):
         ref = np.percentile(high, 90)
         high[high < 0.7 * ref] = ref
     return calibration
+
+
+def pulse_reference(raw):
+    """Estimate a steady reference and one full pulse from a mode 6 clip."""
+    if len(raw) < 24 or not np.isfinite(raw).all():
+        raise ValueError("use at least 24 unclipped pulse calibration frames")
+    high = np.median(raw, axis=0)
+    sweep = raw[:, 16:32]
+    # At 5–10 slots per exposure, many samples reach the full plateau.
+    peak = np.percentile(sweep, 95, axis=0)
+    lit = sweep >= 0.9 * peak
+    if (
+        np.any(peak < 10)
+        or np.any(lit.sum(axis=0) < 3)
+        or np.any((sweep < 0.1 * peak).sum(axis=0) < 3)
+    ):
+        raise ValueError("incomplete sweep calibration, check frame rate and exposure")
+    high[16:32] = np.nanmedian(np.where(lit, sweep, np.nan), axis=0)
+    return high

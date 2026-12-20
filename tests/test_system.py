@@ -8,10 +8,10 @@ from pathlib import Path
 import numpy as np
 from optisync.audio import map_samples, packets
 from optisync.optics import MOD, SLOTS, compare, decode, delta, layout
-from optisync.vision import locate, trace
+from optisync.vision import locate, pulse_reference, trace
 
 from simulation.model import image, integrate, project
-from simulation.qualify import faults
+from simulation.qualify import engineering, faults, stressed_images
 
 
 class Target(unittest.TestCase):
@@ -60,6 +60,26 @@ class Target(unittest.TestCase):
                 float(row["Installed parts each"]) + float(row["Extra parts each"]),
                 delta=0.00011,
             )
+
+    def test_pulse_calibration(self):
+        for row in stressed_images():
+            self.assertGreaterEqual(row["decoded"] / row["frames"], 0.99)
+            self.assertLess(row["p95_us"], 50)
+            self.assertLess(abs(row["bias_us"]), 10)
+        for readings in (np.ones((32, 38)) * 100, np.full((32, 38), np.nan)):
+            with self.assertRaises(ValueError):
+                pulse_reference(readings)
+        s = integrate(0, 500)
+        s[26] = 0.08
+        self.assertAlmostEqual(decode(s).start, 0)
+        s[26] = 0.5
+        self.assertIsNone(decode(s))
+
+    def test_chain_budget(self):
+        model = engineering()
+        self.assertLess(model["worst_latch_skew_ns"], 1000)
+        self.assertGreater(model["minimum_early_wait_ns"], 0)
+        self.assertLess(max(model["estimated_usb_mA"].values()), 450)
 
     def test_positions(self):
         with Path("board/manufacturing/CPL.csv").open() as stream:
@@ -165,6 +185,7 @@ class Target(unittest.TestCase):
                 "--points",
                 root / "xy",
             )
+            self.assertEqual(json.loads(cal)["hardware"], "B")
             (root / "cal").write_bytes(cal)
             for i in [0, 1]:
                 frames = []

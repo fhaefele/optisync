@@ -23,10 +23,34 @@ int main(void) {
     pattern(&c,16,true,w);
     assert(w[3]==1 && w[2]==1);
     c.bank=IR;
-    for (unsigned mode=0;mode<=AUTO_CAL;mode++) {
+    for (unsigned mode=0;mode<=PULSE_CAL;mode++) {
         c.mode=mode;
         pattern(&c,55,false,w);
         assert(!w[0] && !w[1] && !(w[4]&63));
+    }
+    c.mode=PULSE_CAL;
+    c.bank=BOTH;
+    for (unsigned i=0;i<16;++i) {
+        pattern(&c,i,false,w);
+        assert(w[0]==0xffff && w[2]==0xffff && w[4]==4095);
+        assert(w[1]==(1u<<i) && w[3]==w[1]);
+    }
+    for (unsigned profile=0;profile<5;++profile) {
+        for (unsigned step=1;step<=(profile ? 2u : 1u);++step) {
+            unsigned q=slot_us[profile]/step;
+            assert(!(10000%q) && 40000/q<=4000);
+            for (unsigned follower=0;follower<=1;++follower) {
+                unsigned epoch=0;
+                for (unsigned j=0;j<10000/q;++j) {
+                    unsigned delay=shift_delay(q,follower,j==0);
+                    assert(delay<=65535);
+                    // Header, 80 rising/falling cycles, Y loop, OUT EXEC,
+                    // injected NOP or WAIT, trailing latch.
+                    epoch+=3+80*8+delay+1+1+(follower ? 1:4)+4;
+                }
+                assert(epoch==(follower ? 799890u : 800000u));
+            }
+        }
     }
     for (unsigned n=0;n<12;n++) {
         uint32_t samples[64];

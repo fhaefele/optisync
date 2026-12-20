@@ -58,6 +58,10 @@ def decode(levels, slot=100, phase=0):
     # Circular interval with at most two partial slots. Estimate each end
     # separately so background noise does not accumulate over the sweep.
     lit = bar > 0.065
+    # An isolated dim pixel cannot be a partial slot of the main run.
+    # Preserve bright disjoint runs as errors and never join across a gap.
+    isolated = lit & ~np.roll(lit, 1) & ~np.roll(lit, -1)
+    lit[isolated & (bar < 0.10)] = False
     starts = np.flatnonzero(lit & ~np.roll(lit, 1))
     if len(starts) != 1 or lit.sum() >= 16:
         return None
