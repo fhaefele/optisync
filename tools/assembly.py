@@ -2,6 +2,7 @@
 
 import csv
 import json
+import re
 import sys
 import xml.etree.ElementTree as ET
 from collections import defaultdict
@@ -47,6 +48,12 @@ ANGLE = {
 
 
 def check_interfaces(pins, components):
+    # Keep the switched divider off the battery when the RP2040 is unpowered.
+    # Check actual order codes since nominal capacitance alone misses DC bias.
+    for ref, part in {"C22": "C19666", "C23": "C12891"}.items():
+        assert components[ref][2] == part, ref
+    for ref in ("C28", "C29", "C30"):
+        assert components[ref] == components["C23"]
     for ref, signal in {
         "D77": "USB_N",
         "D78": "USB_P",
@@ -63,11 +70,37 @@ def check_interfaces(pins, components):
     }
     assert components["U8"][2] == "C15464"
     for ref, nets in {
+        "C22": "VBUS GND",
+        "C23": "BAT GND",
+        "C24": "SYS GND",
+        "Q1": "GATE BAT PACK",
+        "Q2": "PACK GND GATE",
+        "R23": "PWR CELL",
+        "R24": "CELL GND",
+        "R27": "CE_N SYS",
+        "JP1": "CE_N GND",
+        "SW1": "- PWR SYS",
+        "SW7": "ROLE1 ROLE2 ROLE3 ROLE4",
+        "U6": (
+            "3V3 TX RX SER CLK LATCH EDGE EDGE_IN BLANK 3V3 DRIVE CODE1 CODE2 "
+            "BOOST0 BOOST1 BOOST2 BOOST3 RUN_KEY GND XIN XOUT 3V3 CORE SWCLK "
+            "SWDIO RESET_N MODE UP DOWN ROLE1 ROLE2 ROLE3 3V3 ROLE4 - PG_N - "
+            "CELL - - - 3V3 3V3 3V3 CORE DM DP 3V3 3V3 CORE IO3 SCK IO0 IO2 IO1 CS_N GND"
+        ),
         "U7": "CS_N IO1 IO2 GND IO0 SCK IO3 3V3",
         "U8": "TS BAT BAT CE_N GND SYS PG_N GND CHG_N SYS SYS ILIM VBUS - GND CHARGE_I GND",
+        "U9": "GND - VAUX GND FB GND 3V3 3V3 LX2 GND LX1 SYS SYS PWR GND",
         "U10": "EDGE_IN DRIVE DRIVE EDGE GND T_P T_N 3V3",
         "U11": "RX DRIVE DRIVE TX GND D_P D_N 3V3",
+        "U12": "3V3 GND CODE1 OUT1 3V3 VIO1",
+        "U13": "3V3 GND CODE2 OUT2 3V3 VIO2",
         "J2": "PACK GND",
+        "J3": "TS GND",
+        "J4": "T_P T_N D_P GND GND D_N GND GND",
+        "J5": "T_P T_N D_P GND GND D_N GND GND",
+        "J6": "DOUT1 GND",
+        "J7": "DOUT2 GND",
+        "Y1": "XIN GND XTAL GND",
     }.items():
         for i, net in enumerate(nets.split(), 1):
             actual = pins[ref, str(i)]
@@ -84,8 +117,26 @@ def check_interfaces(pins, components):
         "B7": "USB_N",
         "A5": "CC1",
         "B5": "CC2",
+        **{
+            side + pin: net
+            for side in "AB"
+            for pin, net in (("1", "GND"), ("4", "VBUS"), ("9", "VBUS"), ("12", "GND"))
+        },
     }.items():
         assert pins["J1", pin] == net
+    for i in range(5):
+        ref = f"U{i + 1}"
+        assert [pins[ref, str(n)] for n in (1, 2, 3, 4, 21, 23, 24)] == [
+            "GND",
+            f"SD{i}",
+            "SCLK",
+            "LE",
+            "BLANK",
+            f"ISET{i}",
+            "3V3",
+        ]
+        if i < 4:
+            assert pins[ref, "22"] == f"SD{i + 1}"
 
 
 def parts():
@@ -126,8 +177,12 @@ def parts():
                 driver = 2 * b + i // 16 + 1 if i < 32 else 5
                 index = i % 16 if i < 32 else b * 6 + i - 32
                 assert pins[f"U{driver}", str(index + 5)] == pins[ref, "1"]
-            # J2 and the RJ45s have pin-1 origins, use body centers.
-            if ref == "J2":
+            # Use body centers. The USB-C shell center is 2.30 mm from its
+            # locating pegs, which are 2.59 mm above the footprint origin.
+            if ref == "J1":
+                assert rot == 0 and code == "C165948"
+                y += 0.29
+            elif ref == "J2":
                 assert rot == 0 and code == "C131337"
                 x += 1
                 y -= 0.55
@@ -302,6 +357,12 @@ def archive(plot):
     files = sorted(plot.iterdir())
     required = {"gtl", "g1", "g2", "gbl", "gtp", "gto", "gbo", "gts", "gbs", "gm1"}
     assert {p.suffix[1:] for p in files} >= required, files
+    with (SOURCE / "CPL.csv").open() as stream:
+        fitted = {row["Designator"] for row in csv.DictReader(stream)}
+    paste = next(p for p in files if p.suffix == ".gtp").read_text()
+    # J1 has surface mount contacts as well as four plated shield slots.
+    printed = set(re.findall(r"^%TO\.C,([^*]+)\*%", paste, re.MULTILINE))
+    assert printed == fitted - JACKS - {"J2"}, printed ^ (fitted - JACKS - {"J2"})
     drills = [p for p in files if p.suffix == ".drl"]
     assert len(drills) == 2
     for p in drills:
@@ -313,7 +374,7 @@ def archive(plot):
                 for y in (4.5, 95.5):
                     assert f"X{x}Y-{y}" in text
         else:
-            assert "C0.250" in text and "G85" in text
+            assert "C0.250" in text and text.count("G85") == 4
     with ZipFile(REVIEW / "OptiSync-B-review.zip", "w", ZIP_DEFLATED) as z:
         for p in files:
             if p.suffix[1:] in required:
