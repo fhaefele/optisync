@@ -15,10 +15,56 @@ from simulation.qualify import faults
 
 
 class Target(unittest.TestCase):
+    def test_assembly_options(self):
+        source = Path("board/manufacturing")
+
+        def read(name):
+            with (source / name).open() as stream:
+                return list(csv.DictReader(stream))
+
+        all_refs = {r["Designator"] for r in read("CPL.csv")}
+        jacks = {"J4", "J5", "J6", "J7"}
+        sliders = {"SW1", "SW7"}
+        for folder, skip in {
+            "": set(),
+            "hand-jacks": jacks,
+            "hand-sliders": sliders,
+            "hand-all-seven": jacks | sliders | {"J2"},
+        }.items():
+            bom = read(Path(folder) / "BOM.csv")
+            cpl = read(Path(folder) / "CPL.csv")
+            refs = []
+            for row in bom:
+                names = row["Designator"].split(",")
+                self.assertEqual(len(names), int(row["Quantity"]))
+                refs.extend(names)
+            self.assertCountEqual(refs, all_refs - skip)
+            self.assertCountEqual(refs, [r["Designator"] for r in cpl])
+            self.assertTrue(all(r["Layer"] == "Top" for r in cpl))
+
+        costs = read("Component-costs-USD.csv")
+        for row in read("Estimate-USD.csv"):
+            if row["Variant"] != "complete":
+                continue
+            batch = [r for r in costs if r["Boards"] == row["Boards"]]
+            self.assertEqual(
+                sum(int(r["Used per lot"]) for r in batch),
+                len(all_refs) * int(row["Boards"]),
+            )
+            self.assertEqual(
+                sum(float(r["Feeder per lot"]) > 0 for r in batch),
+                int(row["Extended SMT types"]),
+            )
+            self.assertAlmostEqual(
+                sum(float(r["Parts per lot"]) for r in batch) / int(row["Boards"]),
+                float(row["Installed parts each"]) + float(row["Extra parts each"]),
+                delta=0.00011,
+            )
+
     def test_positions(self):
         with Path("board/manufacturing/CPL.csv").open() as stream:
             parts = {r["Designator"]: r for r in csv.DictReader(stream)}
-        self.assertEqual(len(parts), 190)
+        self.assertEqual(len(parts), 189)
         for bank in (0, 1):
             for i, (x, y) in enumerate(layout(bank)):
                 part = parts[f"D{1 + i + bank * 38}"]

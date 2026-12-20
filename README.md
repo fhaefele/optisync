@@ -6,25 +6,25 @@ pattern. An audio recorder can capture the same clock through a digital
 input. This gives an independent check even when every camera saved the
 expected number of frames.
 
-**Rev A is an unbuilt engineering prototype.** The [KiCad 10 project](board/OptiSync.kicad_pro),
+**Rev B is an unbuilt engineering prototype.** The [KiCad 10 project](board/OptiSync.kicad_pro),
 [schematic PDF](prototype/schematic.pdf), [assembly data](board/manufacturing),
-[review Gerbers and drills](prototype/OptiSync-A-review.zip), [firmware](firmware)
+[review Gerbers and drills](prototype/OptiSync-B-review.zip), [firmware](firmware)
 and [analysis software](python/optisync) are available. No order has been
 placed. Keep the charge link open. The board needs an assembly orientation
 review and bench qualification before field use.
 
-![Rev A component placement viewed from the camera](prototype/board.png)
+![Rev B component placement viewed from the camera](prototype/board.png)
 
 The KiCad preview uses the default mask color and omits bodies without 3D
-models, including the BNC jacks and some controls. Specify matte black for
-an optical prototype if available. The [placement file](board/manufacturing/CPL.csv)
+models, including the BNC, USB-C and RJ45 jacks and some controls. Use the
+removable mask to evaluate a dark background with green solder mask. The [placement file](board/manufacturing/CPL.csv)
 and footprints define the actual locations.
 
 ## What the design checks establish
 
 - [ERC](prototype/ERC.rpt) and [refilled DRC with schematic parity](prototype/DRC.rpt)
   passed in KiCad 10.0.5. Four copper layers provide two signal layers,
-  a ground plane and a 3.35 V nominal logic plane. All 190 fitted components
+  a ground plane and a 3.35 V nominal logic plane. All 189 fitted components
   are on the front. Review USB full-speed impedance, clock and latch
   ringing, regulator switching loops and battery fault behavior on hardware.
 - The [simulation](simulation/results.json) integrates light over each
@@ -65,11 +65,11 @@ afterwards. Each board can run on its own battery or USB-C power.
 
 The target runs independently of the camera trigger generator. It measures
 relative timing. Camera triggering, UTC, GPS and wireless synchronization
-are outside Rev A.
+are outside Rev B.
 
 ## Operating envelope
 
-| Parameter | Rev A target |
+| Parameter | Rev B target |
 | --- | --- |
 | Camera type | Global shutter, 30–1,000 fps |
 | Priority exposures | 500 µs and 1,000 µs where the camera supports them |
@@ -89,12 +89,12 @@ number of unreadable frames and uncertainty alongside each result.
 
 ## PCB and optics
 
-| Item | Rev A implementation |
+| Item | Rev B implementation |
 | --- | --- |
 | Board | 150 × 100 mm, rounded corners, four-layer 1.6 mm FR4 |
 | Assembly | Top-side placement including the two BNC and two RJ45 jacks |
-| Optical face | Low-reflection black finish, minimal markings, no tall components in the viewing cone |
-| Emitters | Independently controlled visible red and 850 nm infrared LEDs, initially wide-angle 1206 packages |
+| Optical face | Green solder mask with optional dark front mask, minimal markings, no tall components in the viewing cone |
+| Emitters | Independently controlled visible red and 850 nm infrared LEDs, wide-angle 0603 red and 1206 IR packages |
 | Array | Interleaved 12 × 6 grid at 11 × 10 mm pitch. Each wavelength gets 16 counter LEDs, 16 timing LEDs and four reference LEDs |
 | Identification | Two extra asymmetric board ID lights per wavelength, ID 1–3 |
 | Controller | RP2040, external flash, 10–20 ppm crystal, USB-C data and power, SWD access |
@@ -187,8 +187,7 @@ each setup before interpreting audiovisual offsets.
   and a separate pack-mounted NTC temperature sensor. Verify pack polarity,
   cell limits, sensor curve and thermal contact. Inhibit charging with
   missing or invalid temperature sensing. Include reverse-polarity protection.
-- Evaluate the [BQ24075 and BQ24074](https://www.ti.com/lit/ds/symlink/bq24075.pdf)
-  for power-path charging. Check downstream voltage limits, USB current
+- Use the [BQ24075](https://www.ti.com/lit/ds/symlink/bq24075.pdf) for power-path charging. Check downstream voltage limits, USB current
   availability, peak LED loads and thermal dissipation. Allow charging
   with the instrument off. Use the power switch as a control input.
 - Fit power and role sliders, start/stop, mode, brightness up/down and
@@ -235,73 +234,70 @@ each setup before interpreting audiovisual offsets.
 
 ## Manufacturing budget
 
-The €10–15 goal and €20 ceiling are missed at prototype quantities.
-The [cost model](board/manufacturing/Estimate-USD.csv) uses the dated
-[JLCPCB stock snapshot via PCBParts](board/manufacturing/catalog.json)
-and [published economic assembly rates](https://jlcpcb.com/help/article/pcb-assembly-price).
-All 41 codes covered ten boards when checked. Stock changes and no parts are reserved.
+The [Rev B estimate](board/manufacturing/Estimate-USD.csv) uses the dated
+[JLCPCB stock snapshot](board/manufacturing/catalog.json), [quantity allowances](board/manufacturing/JLCPCB-allowances.csv)
+and [Economic assembly rates](https://jlcpcb.com/help/article/pcb-assembly-price).
+The [line items](board/manufacturing/Component-costs-USD.csv) show the price break,
+extra parts and feeder charge for each part number. All 41 codes covered ten
+boards when checked. No parts are reserved.
 
-| Quantity | Parts each | Estimated subtotal each before bare PCB |
-| --- | ---: | ---: |
-| 5 | $27.05 | $44.31 |
-| 10 | $25.59 | $36.31 |
+| Quantity | Installed parts each | Extra parts each | Bare PCB per lot | Assembled each | Lot total |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 5 | $11.43 | $0.70 | $34 | $34.37 | $171.85 |
+| 10 | $10.47 | $0.34 | $40 | $24.62 | $246.16 |
 
-The estimate includes setup, stencil, 17 extended SMT feeders, assembly
-and an assumed combined three-QFN X-ray tier. A live cart must confirm
-process eligibility, feeder and inspection tiers, overage, panelization
-and the actual board price. Battery, sensor, cables, mechanics, shipping
-and tax are excluded. Hand-fitting the same two BNC and two RJ45 parts
-saves about $0.62 each before labor. Omitting four keys saves about $0.10.
-The four jacks account for $11.25 per board in these batches.
+These are planning figures for green 1.6 mm FR4, lead-free HASL and top-only
+assembly. The bare board allowances use a [four-layer example](https://jlcpcb.com/blog/reduce-pcb-assembly-cost-prototype)
+and [area pricing](https://jlcpcb.com/news/discount-on-quality-4-layer-pcbs).
+Check finish, process eligibility, part minimums and inspection tiers in the
+cart. Budget 14 extended SMT feeders ($42.98 per lot), manual soldering for
+44 through-hole joints and an allowance of $2.46 per board for three QFNs.
+Shipping, tax, battery, sensor, cables and mechanics are excluded.
 
-### Cost study
+The default BOM and CPL include all parts. Optional pairs under
+`board/manufacturing` omit J4–J7 (`hand-jacks`), SW1 and SW7
+(`hand-sliders`), or all six plus J2 (`hand-all-seven`). Install the
+omitted parts before use. Hand costs use catalog parts prices and exclude
+labor and separate shipping. The USB-C shield still requires soldering.
 
-Start with the [E4 four-layer study](prototype/cost-study/OptiSync-E4-study.zip)
-for a cheaper prototype. The [E2 two-layer study](prototype/cost-study/OptiSync-E2-study.zip)
-uses the same 190 placements. Both include KiCad sources, review plots,
-ERC and DRC reports, assembly files and export tools. Keep each version's
-drills, BOM and CPL together. Rev A has different connector holes.
+### Rev B component changes
 
-- Two [BAT BNCs](https://datasheet.lcsc.com/datasheet/pdf/0e116e7e0c66f060615f35109f763e29.pdf?productCode=C55318123#page=6)
-  and two [BXCONN jacks](https://datasheet.lcsc.com/datasheet/pdf/caedb6eb666ee5a7471d144b02e2a37d.pdf?productCode=C53699807)
-  cost about $2.13 per set at five or ten boards. Verify sample fit, cable
-  clearance and the assembler's orientation preview. The study CPL uses
-  45° for the BNC posts and 0° for the RJ45 with pin 1 at lower right.
-- C23 uses Basic C19702, a 10 µF 0603, reducing the extended SMT count
-  to 16. Verify effective capacitance at 4.2 V against the
-  [charger's BAT requirement](https://www.ti.com/lit/ds/symlink/bq24074.pdf#page=8).
-  Keep JP1 open during initial testing.
-- The default BOM and CPL include all parts. In `board/manufacturing`,
-  `hand-jacks` leaves J4–J7 for hand assembly. `hand-sliders-pack` leaves
-  SW1, SW7 and J2 for hand assembly and cuts three more feeders.
-  `hand-all-seven` combines both options. Install all omitted parts
-  before use. The hand estimates use catalog prices and exclude labor.
-- E2 passes connectivity and clearance checks but has no continuous
-  ground plane. Only about 29% of the LED clock and 21% of the latch trace
-  lengths project onto opposite-side ground fill. This geometric check
-  excludes ground tracks. Verify return paths, USB, flash, power integrity
-  and LED switching noise before considering E2 for experiments.
+- Four [ESD441](https://www.ti.com/lit/ds/symlink/esd441.pdf) diodes
+  protect the USB data pair and two logic outputs. The two
+  [THVD1450DGKR](https://www.ti.com/product/THVD1450/part-details/THVD1450DGKR)
+  transceivers use their integrated bus protection. Test the assembled
+  device for ESD immunity, hot plugging and pulse integrity.
+- The [HRO USB-C socket](https://jlcpcb.com/partdetail/TYPE-C-31-M-12/C165948)
+  uses a local footprint with four shield slots. J2 is a vertical through-hole
+  JST PH header. Check fit with mating cables, rear clearance and polarity.
+  J4–J7 retain the [BXCONN](https://datasheet.lcsc.com/datasheet/pdf/caedb6eb666ee5a7471d144b02e2a37d.pdf?productCode=C53699807)
+  and [BAT](https://datasheet.lcsc.com/datasheet/pdf/0e116e7e0c66f060615f35109f763e29.pdf?productCode=C55318123#page=6)
+  footprints of the E4 study.
+- The [KT-0603R](https://jlcpcb.com/partdetail/Hubei_KENTOElec-KT0603R/C2286)
+  keeps the red LED centers and nominal 120° beam. Retest brightness,
+  angular response and diffuser spacing at the actual drive currents.
+- The [GD25Q16E](https://jlcpcb.com/partdetail/2808556-GD25Q16ESIG/C2693492)
+  retains 2 MiB capacity and the quad-read protocol used by the
+  [Pico SDK boot stage](https://github.com/raspberrypi/pico-sdk/blob/2.2.0/src/rp2040/boot_stage2/boot2_w25q080.S).
+  Verify cold boot, watchdog restart, BOOTSEL recovery and settings save
+  on a sample before making a batch.
 
-The [USD comparison](prototype/cost-study/Budget-USD.csv) assumes top-only
-[Economic assembly](https://jlcpcb.com/capabilities/pcb-assembly-capabilities),
-green 1.6 mm FR4 and lead-free HASL. Allow $34/$40 for five/ten bare
-four-layer boards and $13/$17 for two layers. These are planning allowances
-based on a [four-layer example](https://jlcpcb.com/blog/reduce-pcb-assembly-cost-prototype),
-[area pricing](https://jlcpcb.com/news/discount-on-quality-4-layer-pcbs)
-and a [two-layer comparison](https://github.com/fabPlane/gb-devcart/blob/main/docs/jlcpcb-pricing.md).
-Check actual cart prices and fine-pitch finish recommendations before ordering.
+The [E4 and E2 cost studies](prototype/cost-study) are historical snapshots.
+Keep their drill files, BOMs and placements separate from Rev B.
+The two-layer layout lacks a dedicated ground plane.
 
-## Rev A connections and bring-up
+## Rev B connections and bring-up
 
-1. Review the order preview against the native layout. CPL rotations are
-   KiCad angles, with the RJ45 origin shifted to the body center. Verify
-   the assembler's zero angles, both LED cathodes, QFN pin 1, paste
-   patterns, slide switch contacts, plugs and slot dimensions. Check
-   connector fit using samples. Do not send this package straight to production.
+1. Review the order preview against the native layout. The CPL adjusts
+   the JST and RJ45 origins and includes supplier rotation offsets from
+   `tools/assembly.py`. Check the 45° BNC posts, RJ45 and USB openings,
+   J2 polarity, both LED cathodes, IC pin 1, diode orientation, paste,
+   slide switch contacts and slots. Verify connector fit with samples.
 2. Start on a current-limited 5 V USB-C supply rated for at least 500 mA.
    Leave the cell disconnected and JP1 open. The
-   [BQ24074](https://www.ti.com/lit/ds/symlink/bq24074.pdf) is strapped
-   for USB500. It does not negotiate a larger supply or implement legacy
+   [BQ24075](https://www.ti.com/lit/ds/symlink/bq24075.pdf) has SYSOFF grounded
+   and is strapped for USB500. The SYS rail can approach USB voltage.
+   The board does not negotiate a larger supply or implement legacy
    host pre-enumeration current control. Check SYS, the
    [TPS63070](https://www.ti.com/lit/ds/symlink/tps63070.pdf) output and
    the RP2040 core rail before loading firmware. SW1 controls the regulator.
@@ -310,7 +306,8 @@ Check actual cart prices and fine-pitch finish recommendations before ordering.
    positive. J3 is a pair of solder holes for a pack-mounted 10 kΩ NTC.
    Verify the pack data sheet, thermistor curve, contact, polarity, fault
    response, thermal limits and Q1/Q2 reverse protection with a battery
-   simulator. The nominal charge setting is about 405 mA. Leave JP1 open
+   simulator. Check C23 effective capacitance at 4.2 V against the charger
+   requirement of 4.7–47 µF. The nominal charge setting is about 405 mA. Leave JP1 open
    until those tests pass. Closing JP1 enables charging even with SW1 off.
    Do not substitute a fixed resistor for the sensor.
 4. Use **one leader** on a straight-through linear chain. Close both JP2
@@ -362,12 +359,13 @@ python -m unittest discover -s tests -v
 The check scripts regenerate the review files under build/review and
 BOM/CPL under board/manufacturing. To refresh prices, run
 `python tools/parts.py build/review/netlist.xml board/manufacturing/catalog.json`
-and repeat the export. Only public C numbers go to PCBParts. Recheck
+and repeat the export. Refresh the minimum and extra quantities from JLCPCB
+for any changed codes in `JLCPCB-allowances.csv`. Only public C numbers go to PCBParts. Recheck
 identity, stock and price breaks before quoting.
 
 ## Firmware and recording
 
-Hold BOOT during power-up and copy the [UF2](prototype/OptiSync-A.uf2)
+Rev B reuses the Rev A firmware image. Hold BOOT during power-up and copy the [UF2](prototype/OptiSync-A.uf2)
 onto the RP2040 boot volume. Use `optisync usb /dev/ttyACM0 test` to
 read status, ADC estimate and the CRC check value 29b1. This is a
 diagnostic. Verify the board visually and with

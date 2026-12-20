@@ -59,6 +59,8 @@ def lookup(code, cache=None):
             "manufacturer",
             "package",
             "library_type",
+            "preferred",
+            "pcba_type",
             "stock",
             "price",
             "data_source",

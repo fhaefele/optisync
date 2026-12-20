@@ -1,7 +1,9 @@
-Boards,Variant,Catalog parts each,Hand parts each,Extended SMT types,Setup + stencil + feeders each,SMT each,Manual each,X-ray each,Subtotal each before PCB,Short C numbers
-5,complete,27.05,0,17,12.38,1.019,1.405,2.46,44.31,
-5,hand RJ45 + BNC,15.803,11.247,17,12.38,1.019,0.782,2.46,43.69,
-5,omit four keys,26.971,0,17,12.38,0.994,1.405,2.46,44.21,
-10,complete,25.594,0,17,6.19,1.019,1.047,2.46,36.31,
-10,hand RJ45 + BNC,14.347,11.247,17,6.19,1.019,0.424,2.46,35.69,
-10,omit four keys,25.516,0,17,6.19,0.994,1.047,2.46,36.21,
+Boards,Variant,Installed parts each,Extra parts each,Hand parts each,Extended SMT types,Setup + stencil + feeders each,SMT each,Manual each,X-ray allowance each,Subtotal each before PCB,PCB allowance per lot,Estimate each,Estimate per lot,Short C numbers
+5,complete,11.4341,0.7043,0.0,14,10.538,0.9952,1.4376,2.46,27.57,34,34.37,171.85,
+5,hand-jacks,9.3043,0.7043,2.1298,14,10.538,0.9952,0.8144,2.46,26.95,34,33.75,168.73,
+5,hand-sliders,11.2565,0.6432,0.1776,12,9.31,0.9712,1.4376,2.46,26.26,34,33.06,165.28,
+5,hand-all-seven,9.0956,0.637,2.3385,12,9.31,0.9712,0.7816,2.46,25.59,34,32.39,161.97,
+10,complete,10.4702,0.3424,0.0,14,5.269,0.9952,1.0796,2.46,20.62,40,24.62,246.16,
+10,hand-jacks,8.3404,0.3424,2.1298,14,5.269,0.9952,0.4564,2.46,19.99,40,23.99,239.93,
+10,hand-sliders,10.2926,0.3119,0.1776,12,4.655,0.9712,1.0796,2.46,19.95,40,23.95,239.48,
+10,hand-all-seven,8.1317,0.3087,2.3385,12,4.655,0.9712,0.4236,2.46,19.29,40,23.29,232.89,
