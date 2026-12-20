@@ -45,10 +45,10 @@ def draw(filename, front):
             assert all(math.dist(p, q) >= 8 for q in centers[:i])
             hole(*p, 3.0)
     else:
-        # Allow 0.75 mm either side of the 6 mm wire recess below J2.
+        # Clear the 6 × 9 mm J2 recess by 0.75 mm per side and 1 mm in depth.
         points += [
-            (150, 100), (102, 100), (101, 99), (101, 94),
-            (100, 93), (94.5, 93), (93.5, 94), (93.5, 99), (92.5, 100),
+            (150, 100), (102, 100), (101, 99), (101, 91),
+            (100, 90), (94.5, 90), (93.5, 91), (93.5, 99), (92.5, 100),
             (0, 100),
         ]
         # Two pairs of strap slots. Use insulating standoffs clear of THT tails.

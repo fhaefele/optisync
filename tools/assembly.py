@@ -185,7 +185,7 @@ def parts():
                 y += 0.29
             elif ref == "J2":
                 assert rot == 0 and code == "C173752"
-                assert fp == "JST_PH_S2B-PH-K_1x02_P2.00mm_Horizontal"
+                assert fp == "JST_PH_S2B-PH-K_Edge"
                 # The supplier origin is midway between the two pins.
                 x += 1
             elif ref == "SW1":
@@ -382,7 +382,7 @@ def check_connector_drills(text, placements):
     battery = placements["J2"]
     assert battery["Rotation"] == "180" and battery["Layer"] == "Top"
     x, y = (float(battery[k].removesuffix("mm")) for k in ("Mid X", "Mid Y"))
-    assert (x, y) == (97.25, -83.7)
+    assert (x, y) == (97.25, -84.7)
     for offset in (-1, 1):
         assert holes.get((x + offset, y)) == 0.75
 
