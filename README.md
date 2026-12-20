@@ -252,8 +252,44 @@ process eligibility, feeder and inspection tiers, overage, panelization
 and the actual board price. Battery, sensor, cables, mechanics, shipping
 and tax are excluded. Hand-fitting the same two BNC and two RJ45 parts
 saves about $0.62 each before labor. Omitting four keys saves about $0.10.
-Changing the connector sourcing is the first cost reduction to investigate.
 The four jacks account for $11.25 per board in these batches.
+
+### Cost study
+
+Start with the [E4 four-layer study](prototype/cost-study/OptiSync-E4-study.zip)
+for a cheaper prototype. The [E2 two-layer study](prototype/cost-study/OptiSync-E2-study.zip)
+uses the same 190 placements. Both include KiCad sources, review plots,
+ERC and DRC reports, assembly files and export tools. Keep each version's
+drills, BOM and CPL together. Rev A has different connector holes.
+
+- Two [BAT BNCs](https://datasheet.lcsc.com/datasheet/pdf/0e116e7e0c66f060615f35109f763e29.pdf?productCode=C55318123#page=6)
+  and two [BXCONN jacks](https://datasheet.lcsc.com/datasheet/pdf/caedb6eb666ee5a7471d144b02e2a37d.pdf?productCode=C53699807)
+  cost about $2.13 per set at five or ten boards. Verify sample fit, cable
+  clearance and the assembler's orientation preview. The study CPL uses
+  45° for the BNC posts and 0° for the RJ45 with pin 1 at lower right.
+- C23 uses Basic C19702, a 10 µF 0603, reducing the extended SMT count
+  to 16. Verify effective capacitance at 4.2 V against the
+  [charger's BAT requirement](https://www.ti.com/lit/ds/symlink/bq24074.pdf#page=8).
+  Keep JP1 open during initial testing.
+- The default BOM and CPL include all parts. In `board/manufacturing`,
+  `hand-jacks` leaves J4–J7 for hand assembly. `hand-sliders-pack` leaves
+  SW1, SW7 and J2 for hand assembly and cuts three more feeders.
+  `hand-all-seven` combines both options. Install all omitted parts
+  before use. The hand estimates use catalog prices and exclude labor.
+- E2 passes connectivity and clearance checks but has no continuous
+  ground plane. Only about 29% of the LED clock and 21% of the latch trace
+  lengths project onto opposite-side ground fill. This geometric check
+  excludes ground tracks. Verify return paths, USB, flash, power integrity
+  and LED switching noise before considering E2 for experiments.
+
+The [USD comparison](prototype/cost-study/Budget-USD.csv) assumes top-only
+[Economic assembly](https://jlcpcb.com/capabilities/pcb-assembly-capabilities),
+green 1.6 mm FR4 and lead-free HASL. Allow $34/$40 for five/ten bare
+four-layer boards and $13/$17 for two layers. These are planning allowances
+based on a [four-layer example](https://jlcpcb.com/blog/reduce-pcb-assembly-cost-prototype),
+[area pricing](https://jlcpcb.com/news/discount-on-quality-4-layer-pcbs)
+and a [two-layer comparison](https://github.com/fabPlane/gb-devcart/blob/main/docs/jlcpcb-pricing.md).
+Check actual cart prices and fine-pitch finish recommendations before ordering.
 
 ## Rev A connections and bring-up
 

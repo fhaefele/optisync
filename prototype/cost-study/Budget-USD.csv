@@ -1,0 +1,21 @@
+Review design,Layers,Boards,Assembly,Extended SMT types,Parts and assembly each USD,Bare PCB allowance per lot USD,Estimate per lot USD,Estimate each USD
+A,4,5,complete,17,44.31,34,255.55,51.11
+A,4,5,hand RJ45 + BNC,17,43.69,34,252.45,50.49
+E4,4,5,complete,16,34.56,34,206.8,41.36
+E4,4,5,hand-jacks,16,33.94,34,203.7,40.74
+E4,4,5,hand-sliders-pack,13,32.69,34,197.45,39.49
+E4,4,5,hand-all-seven,13,32.07,34,194.35,38.87
+E2,2,5,complete,16,34.56,13,185.8,37.16
+E2,2,5,hand-jacks,16,33.94,13,182.7,36.54
+E2,2,5,hand-sliders-pack,13,32.69,13,176.45,35.29
+E2,2,5,hand-all-seven,13,32.07,13,173.35,34.67
+A,4,10,complete,17,36.31,40,403.1,40.31
+A,4,10,hand RJ45 + BNC,17,35.69,40,396.9,39.69
+E4,4,10,complete,16,26.87,40,308.7,30.87
+E4,4,10,hand-jacks,16,26.24,40,302.4,30.24
+E4,4,10,hand-sliders-pack,13,25.91,40,299.1,29.91
+E4,4,10,hand-all-seven,13,25.29,40,292.9,29.29
+E2,2,10,complete,16,26.87,17,285.7,28.57
+E2,2,10,hand-jacks,16,26.24,17,279.4,27.94
+E2,2,10,hand-sliders-pack,13,25.91,17,276.1,27.61
+E2,2,10,hand-all-seven,13,25.29,17,269.9,26.99
