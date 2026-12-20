@@ -18,10 +18,6 @@ review and bench qualification before field use.
 [BOM](order/Rev-B/BOM.csv) and [placement file](order/Rev-B/CPL.csv)
 for all 189 top-side parts. Use all three files from the same commit.
 
-Rev A was the first design packaged for review. Its charger, flash and
-USB-C footprint differ from Rev B. The Rev A Gerbers and firmware in
-`prototype/` are archived for use with that earlier design.
-
 ![Rev B component placement viewed from the camera](prototype/board.png)
 
 See the [mask and controls with cables fitted](prototype/masked.png),
@@ -295,7 +291,7 @@ The default BOM and CPL include all parts. Optional pairs under
 omitted parts before use. Hand costs use catalog parts prices and exclude
 labor and separate shipping. The USB-C shield still requires soldering.
 
-### Rev B component changes
+### Rev B components
 
 - [C23](https://datasheet.octopart.com/CL31A226KAHNNNE-Samsung-Electro-Mechanics-datasheet-182024232.pdf)
   now uses the same 22 µF 1206 as C28–30. Its typical bias curve suggests
@@ -316,8 +312,7 @@ labor and separate shipping. The USB-C shield still requires soldering.
   Check cable polarity before connecting a pack.
   J4 and J5 use [BXCONN](https://datasheet.lcsc.com/datasheet/pdf/caedb6eb666ee5a7471d144b02e2a37d.pdf?productCode=C53699807).
   J6 and J7 use [DOSIN-801-0038](https://datasheet.lcsc.com/datasheet/pdf/1d148111d892635c73320c503fd2f7b7.pdf?productCode=C709673)
-  right-angle jacks. Use C709673 for both. Earlier vertical-jack Rev B
-  files have a different drill pattern and different component positions.
+  right-angle jacks. Use C709673 for both.
 - The [KT-0603R](https://jlcpcb.com/partdetail/Hubei_KENTOElec-KT0603R/C2286)
   keeps the red LED centers and nominal 120° beam. Retest brightness,
   angular response and diffuser spacing at the actual drive currents.
@@ -326,10 +321,6 @@ labor and separate shipping. The USB-C shield still requires soldering.
   [Pico SDK boot stage](https://github.com/raspberrypi/pico-sdk/blob/2.2.0/src/rp2040/boot_stage2/boot2_w25q080.S).
   Verify cold boot, watchdog restart, BOOTSEL recovery and settings save
   on a sample before making a batch.
-
-The [E4 and E2 cost studies](prototype/cost-study) are historical snapshots.
-Keep their drill files, BOMs and placements separate from Rev B.
-The two-layer layout lacks a dedicated ground plane.
 
 ## Rev B connections and bring-up
 
@@ -495,7 +486,6 @@ Record individual LEDs at the **same current setting** as acquisition
 and concatenate the calibration frames. Avoid saturation. All-on and
 automatic tests force low current, so use them for low-gain settings only.
 Repeat for each camera. Use `--bank ir` and optionally `--stagger` for IR.
-Legacy Rev A calibration files require `--hardware A`.
 
 For 500 or 1,000 µs exposures with the standard 100 µs slot, prefer
 `mode 6`. This holds the counter and references on and keeps the timing
