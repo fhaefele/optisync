@@ -382,11 +382,12 @@ def check_connector_drills(text, placements):
     battery = placements["J2"]
     assert battery["Rotation"] == "180" and battery["Layer"] == "Top"
     x, y = (float(battery[k].removesuffix("mm")) for k in ("Mid X", "Mid Y"))
-    assert (x, y) == (97.25, -84.7)
+    assert (x, y) == (94, -84.7)
     for offset in (-1, 1):
         assert holes.get((x + offset, y)) == 0.75
 
-    for ref, expected_x in (("J6", 112), ("J7", 134)):
+    # Keep OUT 2 clear of the mounting screw and allow 28 mm for the pair.
+    for ref, expected_x in (("J6", 106), ("J7", 134)):
         row = placements[ref]
         assert row["Rotation"] == "180" and row["Layer"] == "Top"
         x, y = (float(row[k].removesuffix("mm")) for k in ("Mid X", "Mid Y"))

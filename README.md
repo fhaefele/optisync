@@ -337,8 +337,8 @@ labor and separate shipping. The USB-C shield still requires soldering.
    top parts including five through-hole parts. Both LED banks have the
    cathode toward the controls. The red part uses a different supplier
    pad numbering convention from the IR part. Check K against the PCB.
-   BNC centers are 22 mm apart. Two [14.5 mm collars](https://landing.rayfast.com/wp-content/uploads/2024/01/BNC.pdf#page=2)
-   leave 7.5 mm nominal clearance. Two 19 mm bodies leave 3 mm. Check the
+   BNC centers are 28 mm apart. Two [14.5 mm collars](https://landing.rayfast.com/wp-content/uploads/2024/01/BNC.pdf#page=2)
+   leave 13.5 mm nominal clearance. Two 19 mm bodies leave 9 mm. Check the
    full boots and access to the bayonet locks on a sample.
 2. Start on a current-limited 5 V USB-C supply rated for at least 500 mA.
    Leave the cell disconnected and JP1 open. The

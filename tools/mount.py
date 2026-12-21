@@ -17,6 +17,11 @@ def draw(filename, front):
     def hole(x, y, r):
         items.append(f"0\nCIRCLE\n8\n0\n10\n{x}\n20\n{100 - y}\n40\n{r}")
 
+    with Path("board/manufacturing/CPL.csv").open() as f:
+        positions = {
+            row["Designator"]: (float(row["Mid X"][:-2]), -float(row["Mid Y"][:-2]))
+            for row in csv.DictReader(f)
+        }
     points = [(0, 0), (150, 0)]
     if front:
         # Keep all four mounting tabs. The left rail passes between the
@@ -30,11 +35,6 @@ def draw(filename, front):
             (13, 100), (0, 100), (0, 91.5), (10.25, 91.5),
             (10.25, 37), (0, 37),
         ]
-        with Path("board/manufacturing/CPL.csv").open() as f:
-            positions = {
-                row["Designator"]: (float(row["Mid X"][:-2]), -float(row["Mid Y"][:-2]))
-                for row in csv.DictReader(f)
-            }
         centers = [positions[f"D{i}"] for i in range(1, 77)]
         for i in range(2, 7):
             x, y = positions[f"SW{i}"]
@@ -46,9 +46,11 @@ def draw(filename, front):
             hole(*p, 3.0)
     else:
         # Clear the 6 × 9 mm J2 recess by 0.75 mm per side and 1 mm in depth.
+        center = positions["J2"][0]
+        left, right = center - 3.75, center + 3.75
         points += [
-            (150, 100), (102, 100), (101, 99), (101, 91),
-            (100, 90), (94.5, 90), (93.5, 91), (93.5, 99), (92.5, 100),
+            (150, 100), (right + 1, 100), (right, 99), (right, 91),
+            (right - 1, 90), (left + 1, 90), (left, 91), (left, 99), (left - 1, 100),
             (0, 100),
         ]
         # Two pairs of strap slots. Use insulating standoffs clear of THT tails.
