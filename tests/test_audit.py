@@ -1,6 +1,15 @@
 import unittest
 
-from tools.audit import BOARD, ORDER, check_assembly, check_supplier, read_board, rows
+from tools import assembly
+from tools.audit import (
+    BOARD,
+    ORDER,
+    check_assembly,
+    check_stock,
+    check_supplier,
+    read_board,
+    rows,
+)
 
 
 def supplier(*pins):
@@ -70,3 +79,36 @@ class AssemblyAudit(unittest.TestCase):
         for bad in (pins[:-1], [*pins[:-1], pins[2]], pins + [pins[0]]):
             with self.assertRaises(ValueError):
                 check_supplier(part, row, supplier(*bad))
+
+    def test_published_quantities_and_allowances(self):
+        costs = rows(assembly.SOURCE / "Component-costs-USD.csv")
+        coverage = check_stock(self.groups, assembly.CATALOG, costs)
+        self.assertEqual(set(coverage), {3, 5, 10})
+        self.assertEqual(assembly.budget_quantity(0, (5, 4)), 0)
+        self.assertEqual(assembly.budget_quantity(1, (20, 10)), 20)
+        self.assertEqual(assembly.budget_quantity(10, (5, 4)), 14)
+
+    def test_stock_includes_lot_loss_and_detects_part_changes(self):
+        costs = rows(assembly.SOURCE / "Component-costs-USD.csv")
+        code = "C112971"  # One crystal per board, plus four per lot.
+        for change, reason in (
+            ({"stock": 10}, "needs 14"),
+            ({"preferred": True}, "changed preferred"),
+            ({"model": "other"}, "changed model"),
+        ):
+            snapshot = assembly.CATALOG | {code: assembly.CATALOG[code] | change}
+            with (
+                self.subTest(change=change),
+                self.assertRaisesRegex(ValueError, reason),
+            ):
+                check_stock(self.groups, snapshot, costs)
+
+    def test_incomplete_duplicate_and_stale_cost_rows(self):
+        first, *rest = rows(assembly.SOURCE / "Component-costs-USD.csv")
+        for costs in (
+            rest,
+            [first, first, *rest],
+            [first | {"Budget quantity per lot": "0"}, *rest],
+        ):
+            with self.assertRaises(ValueError):
+                check_stock(self.groups, assembly.CATALOG, costs)

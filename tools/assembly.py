@@ -264,24 +264,39 @@ def price(part, qty):
     return part["tiers"][str(max(eligible))] if eligible else part["price"]
 
 
-def estimate(groups):
+LOTS = {3: 34, 5: 34, 10: 40}  # Board count to bare PCB allowance in USD
+
+
+def read_allowances():
+    allowances = {}
     with (SOURCE / "JLCPCB-allowances.csv").open() as stream:
-        allowances = {
-            row["LCSC Part #"]: (int(row["Minimum"]), int(row["Extra per lot"]))
-            for row in csv.DictReader(stream)
-        }
+        for row in csv.DictReader(stream):
+            code = row["LCSC Part #"]
+            values = int(row["Minimum"]), int(row["Extra per lot"])
+            if code in allowances or min(values) < 0:
+                raise ValueError(f"{code}: duplicate or negative assembly allowance")
+            allowances[code] = values
+    return allowances
+
+
+def budget_quantity(used, allowance):
+    minimum, loss = allowance
+    return max(minimum, used + loss) if used else 0
+
+
+def estimate(groups):
+    allowances = read_allowances()
     assert allowances.keys() == groups.keys()
     rows, detail = [], []
-    for boards, bare in [(3, 34), (5, 34), (10, 40)]:
+    for boards, bare in LOTS.items():
         for variant, omit in {"complete": set(), **HAND}.items():
             parts_usd = hand = feeders = extra = 0
             short = []
             for code, refs in sorted(groups.items()):
                 p = CATALOG[code]
                 installed = len(set(refs) - omit)
-                minimum, loss = allowances[code]
                 used = boards * installed
-                qty = max(minimum, used + loss) if used else 0
+                qty = budget_quantity(used, allowances[code])
                 manual_qty = boards * (len(refs) - installed)
                 if qty + manual_qty > p["stock"]:
                     short.append(code)

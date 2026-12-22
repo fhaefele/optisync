@@ -100,6 +100,63 @@ def check_supplier(part, row, package):
         raise ValueError(f"{row['Designator']}: missing supplier pads")
 
 
+def check_stock(groups, snapshot, costs):
+    """Check complete assembly lots against a saved tools.parts snapshot."""
+    allowances = assembly.read_allowances()
+    if (
+        not groups.keys()
+        == snapshot.keys()
+        == allowances.keys()
+        == assembly.CATALOG.keys()
+    ):
+        raise ValueError("part codes differ between BOM, catalog, stock or allowances")
+    for code, part in snapshot.items():
+        for key in (
+            "model",
+            "manufacturer",
+            "package",
+            "pcba_type",
+            "library_type",
+            "preferred",
+            "mounting_type",
+        ):
+            if part[key] != assembly.CATALOG[code][key]:
+                raise ValueError(f"{code}: changed {key} in snapshot")
+        if type(part["stock"]) is not int or part["stock"] < 0:
+            raise ValueError(f"{code}: invalid stock")
+
+    seen = set()
+    coverage = {n: [] for n in assembly.LOTS}
+    for row in costs:
+        boards = int(row["Boards"])
+        code = row["LCSC Part #"]
+        if boards not in coverage or code not in groups or (boards, code) in seen:
+            raise ValueError(
+                f"{boards} boards: unexpected or duplicate cost row for {code}"
+            )
+        seen.add((boards, code))
+        used = boards * len(groups[code])
+        needed = assembly.budget_quantity(used, allowances[code])
+        if (int(row["Used per lot"]), int(row["Budget quantity per lot"])) != (
+            used,
+            needed,
+        ):
+            raise ValueError(f"{boards} boards: stale usage or budget for {code}")
+        stock = snapshot[code]["stock"]
+        coverage[boards].append((stock / needed, code, stock, needed))
+    if len(seen) != len(groups) * len(coverage):
+        raise ValueError("incomplete cost table")
+    shortages = [
+        f"{n} boards: {code} has {stock}, needs {needed}"
+        for n, items in coverage.items()
+        for _, code, stock, needed in items
+        if stock < needed
+    ]
+    if shortages:
+        raise ValueError("\n".join(shortages))
+    return {n: min(items) for n, items in coverage.items()}
+
+
 def audit():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--order", type=Path, default=ORDER)
@@ -111,6 +168,12 @@ def audit():
         type=Path,
         help="additional supplier check using a saved C-number.eda JSON file",
     )
+    parser.add_argument(
+        "--stock",
+        type=Path,
+        default=assembly.SOURCE / "catalog.json",
+        help="saved tools.parts snapshot (defaults to the dated repository catalog)",
+    )
     args = parser.parse_args()
     parts, vias = read_board(args.board)
     groups, placements = check_assembly(
@@ -119,6 +182,15 @@ def audit():
     print(
         f"{len(groups)} BOM codes, {len(placements)} top-side placements match the PCB"
     )
+    snapshot = json.loads(args.stock.read_text())
+    coverage = check_stock(
+        groups, snapshot, rows(assembly.SOURCE / "Component-costs-USD.csv")
+    )
+    print(f"Stock from {args.stock} (offline snapshot)")
+    for boards, (ratio, code, stock, needed) in coverage.items():
+        print(
+            f"{boards} boards: lowest coverage {code} {stock}/{needed} ({ratio:.2f}x)"
+        )
     for path in args.eda:
         code = path.stem
         if code not in PAD_LIMITS or code not in groups:
