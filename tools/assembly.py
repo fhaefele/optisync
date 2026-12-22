@@ -426,17 +426,22 @@ def check_connector_drills(drills, placements):
             assert holes.get(point) == size, (ref, point, size)
 
 
+def check_paste(paste, placements):
+    # J1 has surface mount contacts as well as four plated shield slots.
+    printed = set(re.findall(r"^%TO\.C,([^*]+)\*%", paste, re.MULTILINE))
+    expected = set(placements) - JACKS - {"J2"}
+    if printed != expected:
+        raise ValueError(f"paste reference mismatch: {sorted(printed ^ expected)}")
+
+
 def archive(plot):
     files = sorted(plot.iterdir())
     required = {"gtl", "g1", "g2", "gbl", "gtp", "gto", "gbo", "gts", "gbs", "gm1"}
     assert {p.suffix[1:] for p in files} >= required, files
     with (SOURCE / "CPL.csv").open() as stream:
         placements = {row["Designator"]: row for row in csv.DictReader(stream)}
-    fitted = set(placements)
     paste = next(p for p in files if p.suffix == ".gtp").read_text()
-    # J1 has surface mount contacts as well as four plated shield slots.
-    printed = set(re.findall(r"^%TO\.C,([^*]+)\*%", paste, re.MULTILINE))
-    assert printed == fitted - JACKS - {"J2"}, printed ^ (fitted - JACKS - {"J2"})
+    check_paste(paste, placements)
     drills = {
         side: (plot / f"OptiSync-{side}.drl").read_text() for side in ("PTH", "NPTH")
     }

@@ -4,6 +4,7 @@ import argparse
 import csv
 import json
 import math
+import re
 from pathlib import Path
 from zipfile import ZipFile
 
@@ -157,6 +158,36 @@ def check_stock(groups, snapshot, costs):
     return {n: min(items) for n, items in coverage.items()}
 
 
+# Ignore only KiCad timestamp values. Keep version numbers and all other bytes.
+CREATED = re.compile(
+    rb'^(%TF\.CreationDate,|; #@! TF\.CreationDate,|    "CreationDate": "|'
+    rb"G04 Created by KiCad \(PCBNEW [\d.]+\) date |; DRILL file KiCad [\d.]+ date )"
+    rb'\d{4}-\d\d-\d\d[T ]\d\d:\d\d:\d\d(?:[+-]\d\d:\d\d)?(?=\*%?$|"$|$)',
+    re.MULTILINE,
+)
+
+
+def check_plots(archive, reference, placements):
+    """Compare every layer, job and drill file to a reviewed archive."""
+    for package in (archive, reference):
+        if len(set(package.namelist())) != len(package.namelist()):
+            raise ValueError("duplicate plot file name")
+    names = set(reference.namelist())
+    if names != set(archive.namelist()):
+        raise ValueError(
+            f"plot file set changed: {sorted(names ^ set(archive.namelist()))}"
+        )
+    changed = [
+        name
+        for name in sorted(names)
+        if CREATED.sub(rb"\1", archive.read(name))
+        != CREATED.sub(rb"\1", reference.read(name))
+    ]
+    if changed:
+        raise ValueError(f"changed plots: {', '.join(changed)}")
+    assembly.check_paste(archive.read("OptiSync-F_Paste.gtp").decode(), placements)
+
+
 def audit():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--order", type=Path, default=ORDER)
@@ -173,6 +204,12 @@ def audit():
         type=Path,
         default=assembly.SOURCE / "catalog.json",
         help="saved tools.parts snapshot (defaults to the dated repository catalog)",
+    )
+    parser.add_argument(
+        "--compare",
+        type=Path,
+        default=Path("prototype/OptiSync-B-review.zip"),
+        help="reviewed plot archive to compare with the order, ignoring KiCad timestamps",
     )
     args = parser.parse_args()
     parts, vias = read_board(args.board)
@@ -199,7 +236,14 @@ def audit():
         for ref in groups[code]:
             check_supplier(parts[ref], placements[ref], package)
         print(f"{code}: supplier pads match {', '.join(groups[code])}")
-    with ZipFile(args.order / "OptiSync-B-Gerbers.zip") as archive:
+    with (
+        ZipFile(args.order / "OptiSync-B-Gerbers.zip") as archive,
+        ZipFile(args.compare) as reference,
+    ):
+        check_plots(archive, reference, placements)
+        print(
+            f"{len(archive.namelist())} plot files match the review, paste references match the CPL"
+        )
         files = {
             side: archive.read(f"OptiSync-{side}.drl").decode()
             for side in ("PTH", "NPTH")

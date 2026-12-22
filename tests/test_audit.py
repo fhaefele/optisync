@@ -1,10 +1,13 @@
+import io
 import unittest
+from zipfile import ZipFile
 
 from tools import assembly
 from tools.audit import (
     BOARD,
     ORDER,
     check_assembly,
+    check_plots,
     check_stock,
     check_supplier,
     read_board,
@@ -112,3 +115,40 @@ class AssemblyAudit(unittest.TestCase):
         ):
             with self.assertRaises(ValueError):
                 check_stock(self.groups, assembly.CATALOG, costs)
+
+
+def plots(*members):
+    buf = io.BytesIO()
+    with ZipFile(buf, "w") as archive:
+        archive.writestr("OptiSync-F_Paste.gtp", b"%TO.C,D1*%\n")
+        for name, data in members:
+            archive.writestr(name, data)
+    return ZipFile(buf)
+
+
+class ReviewComparison(unittest.TestCase):
+    def test_only_dates_are_ignored(self):
+        text = (
+            b"%TF.CreationDate,2026-12-21T13:51:10+01:00*%\n"
+            b"G04 Created by KiCad (PCBNEW 10.0.5) date 2026-12-21 13:51:10*\n"
+            b"; DRILL file KiCad 10.0.5 date 2026-12-21T13:51:10\n"
+            b"; #@! TF.CreationDate,2026-12-21T13:51:10+01:00\n"
+            b'    "CreationDate": "2026-12-21T13:51:10+01:00"\n'
+            b"X1.000Y-2.000\n"
+        )
+        with plots(("layer", text)) as ref:
+            with plots(("layer", text.replace(b"2026", b"2027"))) as actual:
+                check_plots(actual, ref, {"D1", "J2"})
+            for old, new in ((b"10.0.5", b"10.0.6"), (b"X1", b"X2")):
+                with (
+                    plots(("layer", text.replace(old, new))) as actual,
+                    self.assertRaisesRegex(ValueError, "changed plots: layer"),
+                ):
+                    check_plots(actual, ref, {"D1"})
+
+    def test_missing_layer_and_paste_reference(self):
+        with plots(("layer", b"M02*")) as ref, plots() as actual:
+            with self.assertRaisesRegex(ValueError, "file set"):
+                check_plots(actual, ref, {"D1"})
+            with self.assertRaisesRegex(ValueError, "paste reference"):
+                check_plots(ref, ref, {"D1", "D2"})
