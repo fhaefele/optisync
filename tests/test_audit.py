@@ -7,11 +7,14 @@ from tools import assembly
 from tools.audit import (
     BOARD,
     ORDER,
+    PAD_LIMITS,
+    SUPPLIER_PADS,
     check_assembly,
     check_layout,
     check_plots,
     check_stock,
     check_supplier,
+    easyeda_pads,
     rows,
 )
 from tools.pcb import children, geometry, parse
@@ -19,12 +22,13 @@ from tools.pcb import children, geometry, parse
 
 def supplier(*pins):
     """Make EasyEDA records from offsets in mm, using a nonzero origin."""
-    return {
+    package = {
         "head": {"x": 20, "y": 10},
         "shape": [
             f"PAD~RECT~{20 + x / 0.254}~{10 + y / 0.254}~1~1~1~~{n}" for n, x, y in pins
         ],
     }
+    return list(easyeda_pads(package))
 
 
 class AssemblyAudit(unittest.TestCase):
@@ -65,6 +69,13 @@ class AssemblyAudit(unittest.TestCase):
                 [node if node is not led else modified for node in self.board],
                 BOARD.parent,
             )
+
+    def test_reviewed_supplier_measurements(self):
+        self.assertEqual(SUPPLIER_PADS.keys(), PAD_LIMITS.keys())
+        for code, pads in SUPPLIER_PADS.items():
+            for ref in self.groups[code]:
+                with self.subTest(ref=ref):
+                    check_supplier(self.parts[ref], self.placements[ref], pads)
 
     def test_published_order(self):
         self.assertEqual(len(self.groups), 41)

@@ -121,31 +121,52 @@ def check_assembly(parts, bom, cpl):
 PAD_LIMITS = {"C53161160": 0.03, "C15127": 0.24, "C173752": 0.003, "C709673": 0.003}
 
 
-def check_supplier(part, row, package):
-    """Project a saved EasyEDA footprint onto the board using the exported CPL."""
+# Reviewed EasyEDA pad centers (supplier pin, X mm, Y mm), relative to
+# the CPL origin before rotation. Keep only the measurements needed here.
+SUPPLIER_PADS = {
+    "C173752": [("1", 0.999998, 0), ("2", -0.999998, 0)],
+    "C709673": [
+        ("1", 0, 2.5249886),
+        ("2", -2.499868, 2.5249886),
+        ("3", -5.050028, -2.5250394),
+        ("4", 5.050028, -2.5250394),
+    ],
+    "C53161160": [("2", 0.324993, 0), ("1", -0.324993, 0)],
+    "C15127": [
+        ("2", 1.149985, -0.94996),
+        ("3", -1.149985, 0),
+        ("1", 1.149985, 0.94996),
+    ],
+}
+
+
+def easyeda_pads(package):
+    """Convert EasyEDA coordinates from 10 mil units with Y down to mm."""
     head = package["head"]
+    for shape in package["shape"]:
+        if shape.startswith("PAD~"):
+            fields = shape.split("~")
+            u = (float(fields[2]) - float(head["x"])) * 0.254
+            v = (float(fields[3]) - float(head["y"])) * 0.254
+            yield fields[8], u, v
+
+
+def check_supplier(part, row, pads):
+    """Project supplier pad centers onto the board using the exported CPL."""
     x, y = (float(row[k].removesuffix("mm")) for k in ("Mid X", "Mid Y"))
     angle = math.radians(int(row["Rotation"]))
     c, s = math.cos(angle), math.sin(angle)
     unmatched = list(part.pads)
-    for shape in package["shape"]:
-        if not shape.startswith("PAD~"):
-            continue
-        fields = shape.split("~")
-        # EasyEDA coordinates are in 10 mil units with Y down.
-        u = (float(fields[2]) - float(head["x"])) * 0.254
-        v = (float(fields[3]) - float(head["y"])) * 0.254
+    for pin, u, v in pads:
         px, py = x + u * c + v * s, -y + v * c - u * s
-        number = fields[8]
+        number = pin
         if part.code == "C709673" and number in ("3", "4"):
             number = "2"  # DOSIN numbers the grounded mounting stakes separately.
         distances = [
             (math.hypot(p.x - px, p.y - py), p) for p in unmatched if p.number == number
         ]
         if not distances:
-            raise ValueError(
-                f"{row['Designator']}: unexpected supplier pad {fields[8]}"
-            )
+            raise ValueError(f"{row['Designator']}: unexpected supplier pad {pin}")
         distance, pad = min(distances, key=lambda pair: pair[0])
         if not distance <= PAD_LIMITS[part.code]:
             raise ValueError(f"{row['Designator']}.{number}: offset {distance:.4f} mm")
@@ -295,13 +316,20 @@ def audit():
         print(
             f"{boards} boards: lowest coverage {code} {stock}/{needed} ({ratio:.2f}x)"
         )
+    for code, pads in SUPPLIER_PADS.items():
+        for ref in groups[code]:
+            check_supplier(parts[ref], placements[ref], pads)
+        print(f"{code}: reviewed supplier pads match {', '.join(groups[code])}")
     for path in args.eda:
         code = path.stem
         if code not in PAD_LIMITS or code not in groups:
             raise ValueError(f"{code}: no reviewed supplier mapping")
-        package = json.loads(path.read_text())["result"]["packageDetail"]["dataStr"]
+        result = json.loads(path.read_text())["result"]
+        if result["lcsc"]["number"] != code:
+            raise ValueError(f"{path}: LCSC number differs from filename")
+        pads = list(easyeda_pads(result["packageDetail"]["dataStr"]))
         for ref in groups[code]:
-            check_supplier(parts[ref], placements[ref], package)
+            check_supplier(parts[ref], placements[ref], pads)
         print(f"{code}: supplier pads match {', '.join(groups[code])}")
     with (
         ZipFile(args.order / "OptiSync-B-Gerbers.zip") as archive,
