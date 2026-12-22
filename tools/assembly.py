@@ -10,6 +10,11 @@ from collections import defaultdict
 from pathlib import Path
 from zipfile import ZIP_DEFLATED, ZipFile
 
+if __package__:
+    from .pcb import check_drills, read_board
+else:
+    from pcb import check_drills, read_board
+
 SOURCE = Path("board/manufacturing")
 REVIEW = Path("build/review")
 CATALOG = json.loads((SOURCE / "catalog.json").read_text())
@@ -368,17 +373,14 @@ def estimate(groups):
     )
 
 
-def check_connector_drills(text, placements):
+def check_connector_drills(drills, placements):
     """Compare supplier origins and rotations with the plated drill file."""
-    tools = dict(re.findall(r"^(T\d+)C([\d.]+)$", text, re.MULTILINE))
-    holes = {}
-    diameter = None
-    for line in text.splitlines():
-        if line in tools:
-            diameter = float(tools[line])
-        elif match := re.fullmatch(r"X([\d.]+)Y(-?[\d.]+)", line):
-            holes[tuple(map(float, match.groups()))] = diameter
-
+    mounts = {h.start for h in drills["NPTH"] if h.diameter == 3.2 and h.start == h.end}
+    assert mounts >= {(x, y) for x in (4.5, 145.5) for y in (4.5, 95.5)}
+    plated = drills["PTH"]
+    assert sum(n for h, n in plated.items() if h.start != h.end) == 4
+    assert any(h.diameter == 0.25 for h in plated)
+    holes = {(h.start[0], -h.start[1]): h.diameter for h in plated if h.start == h.end}
     battery = placements["J2"]
     assert battery["Rotation"] == "180" and battery["Layer"] == "Top"
     x, y = (float(battery[k].removesuffix("mm")) for k in ("Mid X", "Mid Y"))
@@ -414,19 +416,14 @@ def archive(plot):
     # J1 has surface mount contacts as well as four plated shield slots.
     printed = set(re.findall(r"^%TO\.C,([^*]+)\*%", paste, re.MULTILINE))
     assert printed == fitted - JACKS - {"J2"}, printed ^ (fitted - JACKS - {"J2"})
-    drills = [p for p in files if p.suffix == ".drl"]
-    assert len(drills) == 2
-    for p in drills:
-        text = p.read_text()
-        assert "METRIC" in text and "M30" in text
-        if "NPTH" in p.name:
-            assert "C3.2" in text
-            for x in (4.5, 145.5):
-                for y in (4.5, 95.5):
-                    assert f"X{x}Y-{y}" in text
-        else:
-            assert "C0.250" in text and text.count("G85") == 4
-            check_connector_drills(text, placements)
+    drills = {
+        side: (plot / f"OptiSync-{side}.drl").read_text() for side in ("PTH", "NPTH")
+    }
+    if len(list(plot.glob("*.drl"))) != 2:
+        raise ValueError("expected separate PTH and NPTH drill files")
+    parts, vias = read_board(Path("board/OptiSync.kicad_pcb"))
+    verified = check_drills(parts, vias, drills)
+    check_connector_drills(verified, placements)
     with ZipFile(REVIEW / "OptiSync-B-review.zip", "w", ZIP_DEFLATED) as z:
         for p in files:
             if p.suffix[1:] in required:
