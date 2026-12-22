@@ -144,6 +144,17 @@ def check_interfaces(pins, components):
         if i < 4:
             assert pins[ref, "22"] == f"SD{i + 1}"
 
+    for n in range(1, 77):
+        ref = f"D{n}"
+        bank, i = divmod(n - 1, 38)
+        driver = 2 * bank + i // 16 + 1 if i < 32 else 5
+        index = i % 16 if i < 32 else bank * 6 + i - 32
+        net = ("IR" if bank else "RED") + str(i)
+        if (pins[ref, "1"], pins[ref, "2"]) != (net, "3V3") or pins[
+            f"U{driver}", str(index + 5)
+        ] != net:
+            raise ValueError(f"{ref}: expected {net} from U{driver} and 3V3")
+
 
 def placement(ref, fp, code, x, y, rot):
     """Convert top-side KiCad placement (positive Y up) to the supplier origin."""
@@ -208,12 +219,7 @@ def parts():
             rot = float(row["Rot"]) % 360
             assert 0 < x < 150 and -100 < y < 0 and rot % 90 == 0
             if ref.startswith("D") and int(ref[1:]) <= 76:
-                b, i = divmod(int(ref[1:]) - 1, 38)
-                assert rot == 90 and pins[ref, "2"] == "3V3"
-                assert pins[ref, "1"] == ("IR" if b else "RED") + str(i)
-                driver = 2 * b + i // 16 + 1 if i < 32 else 5
-                index = i % 16 if i < 32 else b * 6 + i - 32
-                assert pins[f"U{driver}", str(index + 5)] == pins[ref, "1"]
+                assert rot == 90
             x, y, rot = placement(ref, fp, code, x, y, rot)
             locations.append([ref, f"{x:.4f}mm", f"{y:.4f}mm", "Top", int(rot)])
     assert sorted(p[0] for p in locations) == sorted(components)

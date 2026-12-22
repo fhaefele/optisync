@@ -118,9 +118,12 @@ class Footprint:
 
 
 def read_board(path):
-    board = parse(path.read_text())
+    return geometry(parse(path.read_text()))
+
+
+def geometry(board):
     if board[0] != "kicad_pcb":
-        raise ValueError(f"expected a KiCad board in {path}")
+        raise ValueError("expected a KiCad board")
     parts = {}
     for fp in children(board, "footprint"):
         props = {p[1]: p[2] for p in children(fp, "property")}

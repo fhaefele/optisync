@@ -1,3 +1,4 @@
+import copy
 import io
 import unittest
 from zipfile import ZipFile
@@ -7,12 +8,13 @@ from tools.audit import (
     BOARD,
     ORDER,
     check_assembly,
+    check_layout,
     check_plots,
     check_stock,
     check_supplier,
-    read_board,
     rows,
 )
+from tools.pcb import children, geometry, parse
 
 
 def supplier(*pins):
@@ -28,10 +30,41 @@ def supplier(*pins):
 class AssemblyAudit(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.parts, _ = read_board(BOARD)
+        cls.board = parse(BOARD.read_text())
+        cls.parts, _ = geometry(cls.board)
         cls.bom = rows(ORDER / "BOM.csv")
         cls.cpl = rows(ORDER / "CPL.csv")
         cls.groups, cls.placements = check_assembly(cls.parts, cls.bom, cls.cpl)
+
+    def test_layout_and_local_model_links(self):
+        check_layout(self.board, BOARD.parent)
+        with self.assertRaisesRegex(ValueError, "missing model"):
+            check_layout(self.board, BOARD.parent, BOARD.parent / "missing-library")
+
+    def test_missing_stripe_and_hidden_reference(self):
+        stripes = list(children(self.board, "gr_line"))
+        with self.assertRaisesRegex(ValueError, "cathode stripe"):
+            check_layout(
+                [node for node in self.board if node not in stripes], BOARD.parent
+            )
+        led = next(
+            fp
+            for fp in children(self.board, "footprint")
+            if next(children(fp, "property"))[2] == "D1"
+        )
+        modified = copy.deepcopy(led)
+        board = [node if node is not led else modified for node in self.board]
+        next(children(modified, "property")).append(["hide", "yes"])
+        with self.assertRaisesRegex(ValueError, "D1: reference"):
+            check_layout(board, BOARD.parent)
+        modified = copy.deepcopy(led)
+        pad = next(children(modified, "pad"))
+        next(children(pad, "net"))[1] = "/IR0"
+        with self.assertRaisesRegex(ValueError, "D1: expected RED0"):
+            check_layout(
+                [node if node is not led else modified for node in self.board],
+                BOARD.parent,
+            )
 
     def test_published_order(self):
         self.assertEqual(len(self.groups), 41)

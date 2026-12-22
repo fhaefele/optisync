@@ -9,7 +9,7 @@ from pathlib import Path
 from zipfile import ZipFile
 
 from . import assembly
-from .pcb import check_drills, read_board
+from .pcb import check_drills, children, field, geometry, parse, position
 
 ORDER = Path("order/Rev-B")
 BOARD = Path("board/OptiSync.kicad_pcb")
@@ -18,6 +18,59 @@ BOARD = Path("board/OptiSync.kicad_pcb")
 def rows(path):
     with path.open(newline="") as stream:
         return list(csv.DictReader(stream))
+
+
+def check_layout(board, project, models=None):
+    """Check markings, pin assignments and model links directly on the PCB."""
+    marks = {
+        tuple(round(float(v), 4) for key in ("start", "end") for v in field(line, key))
+        for line in children(board, "gr_line")
+        if field(line, "layer") == ["F.SilkS"]
+    }
+    expected = {
+        f"{prefix}{i}"
+        for prefix, n in (("D", 76), ("U", 13), ("TP", 31), ("JP", 5))
+        for i in range(1, n + 1)
+    }
+    components, pins = {}, {}
+    for fp in children(board, "footprint"):
+        props = {p[1]: p for p in children(fp, "property")}
+        label = props["Reference"]
+        ref = label[2]
+        if ref in expected:
+            if field(label, "layer") != ["F.SilkS"] or ["hide", "yes"] in label:
+                raise ValueError(f"{ref}: reference missing from front silkscreen")
+            expected.remove(ref)
+            if ref.startswith("D"):
+                x, y, angle = position(fp)
+                # The cathode stripe faces pad 1 on both LED packages.
+                y = round(y + (1.84 if int(ref[1:]) <= 38 else 2.64), 4)
+                stripe = (round(x - 0.61, 4), y, round(x + 0.61, 4), y)
+                cathode = next(p for p in children(fp, "pad") if p[1] == "1")
+                if angle != 90 or position(cathode)[0] >= 0 or stripe not in marks:
+                    raise ValueError(f"{ref}: check rotation or cathode stripe")
+        for pad in children(fp, "pad"):
+            if not pad[1]:
+                continue
+            key = ref, pad[1]
+            for net in children(pad, "net"):
+                name = net[1].lstrip("/")
+                if pins.setdefault(key, name) != name:
+                    raise ValueError(f"{ref}.{pad[1]}: inconsistent nets")
+        if "LCSC" not in props or not props["LCSC"][2]:
+            continue
+        components[ref] = props["Value"][2], fp[1].split(":")[-1], props["LCSC"][2]
+        links = [m[1] for m in children(fp, "model")]
+        if not links:
+            raise ValueError(f"{ref}: no 3D model")
+        for link in links:
+            root, _, name = link.partition("/")
+            folder = {"${KIPRJMOD}": project, "${KICAD10_3DMODEL_DIR}": models}[root]
+            if folder is not None and not (folder / name).is_file():
+                raise ValueError(f"{ref}: missing model {link}")
+    if expected:
+        raise ValueError(f"missing marked footprints: {sorted(expected)}")
+    assembly.check_interfaces(pins, components)
 
 
 def check_assembly(parts, bom, cpl):
@@ -211,8 +264,22 @@ def audit():
         default=Path("prototype/OptiSync-B-review.zip"),
         help="reviewed plot archive to compare with the order, ignoring KiCad timestamps",
     )
+    parser.add_argument(
+        "--models",
+        type=Path,
+        help="also resolve external KiCad 10 models under this directory",
+    )
     args = parser.parse_args()
-    parts, vias = read_board(args.board)
+    if not __debug__:
+        parser.error("enable Python assertions for the assembly checks")
+    board = parse(args.board.read_text())
+    parts, vias = geometry(board)
+    check_layout(board, args.board.parent, args.models)
+    print("Front references, LED stripes and interface nets checked")
+    print(
+        "3D model paths checked:",
+        "project and library" if args.models else "project only",
+    )
     groups, placements = check_assembly(
         parts, rows(args.order / "BOM.csv"), rows(args.order / "CPL.csv")
     )
