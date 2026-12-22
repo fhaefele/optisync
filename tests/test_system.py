@@ -1,6 +1,7 @@
 import csv
 import json
 import subprocess
+import sys
 import tempfile
 import unittest
 from pathlib import Path
@@ -150,11 +151,15 @@ class Target(unittest.TestCase):
             exe = Path(tmp) / "vectors"
             subprocess.run(
                 [
+                    sys.executable,
+                    "-m",
+                    "ziglang",
                     "cc",
                     "-Wall",
                     "-Wextra",
                     "-Werror",
                     "-O2",
+                    "-UNDEBUG",  # Zig defines NDEBUG at -O2. Keep the protocol assertions.
                     "-Ifirmware",
                     "firmware/protocol.c",
                     "tests/protocol_test.c",
@@ -187,7 +192,9 @@ class Target(unittest.TestCase):
             np.save(root / "flat", [image(points, np.ones(38), rng, noise=0)])
 
             def run(*args):
-                return subprocess.check_output(["python", "-m", "optisync.cli", *args])
+                return subprocess.check_output(
+                    [sys.executable, "-m", "optisync.cli", *args]
+                )
 
             cal = run(
                 "trace",

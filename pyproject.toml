@@ -12,5 +12,11 @@ dependencies = ["numpy>=1.26", "opencv-python-headless>=4.9", "scipy>=1.11", "h5
 [tool.setuptools.packages.find]
 where = ["python"]
 
+[dependency-groups]
+dev = [
+    "ruff>=0.17.8",
+    "ziglang>=0.17.1",
+]
+
 [project.scripts]
 optisync = "optisync.cli:main"
