@@ -145,6 +145,37 @@ def check_interfaces(pins, components):
             assert pins[ref, "22"] == f"SD{i + 1}"
 
 
+def placement(ref, fp, code, x, y, rot):
+    """Convert top-side KiCad placement (positive Y up) to the supplier origin."""
+    # Use supplier origins. The USB-C shell center is 2.30 mm from its
+    # locating pegs, which are 2.59 mm above the footprint origin.
+    if ref == "J1":
+        assert rot == 0 and code == "C165948"
+        y += 0.29
+    elif ref == "J2":
+        assert rot == 0 and code == "C173752"
+        assert fp == "JST_PH_S2B-PH-K_Edge"
+        # The supplier origin is midway between the two pins.
+        x += 1
+    elif ref == "SW1":
+        assert rot == 90 and code == "C431541"
+        # In the supplier footprint the locating pegs are 0.55 mm
+        # below its origin. Rotating 90 degrees puts them to its right.
+        x -= 0.55
+    elif ref in ("J4", "J5"):
+        assert rot == 180 and code == "C53699807"
+        x -= 3.57
+        y -= 0.04
+    elif ref in ("J6", "J7"):
+        assert rot == 0 and code == "C709673"
+        assert fp == "BNC_DOSIN_801_0038"
+        # KiCad origin is pin 1. The supplier uses the midpoint
+        # between the signal row and the stakes 5.05 mm outboard.
+        y -= 5.05 / 2
+    rot = (rot + ANGLE.get(code, 0)) % 360
+    return x, y, rot
+
+
 def parts():
     root = ET.parse(REVIEW / "netlist.xml")
     groups, locations = defaultdict(list), []
@@ -183,32 +214,7 @@ def parts():
                 driver = 2 * b + i // 16 + 1 if i < 32 else 5
                 index = i % 16 if i < 32 else b * 6 + i - 32
                 assert pins[f"U{driver}", str(index + 5)] == pins[ref, "1"]
-            # Use supplier origins. The USB-C shell center is 2.30 mm from its
-            # locating pegs, which are 2.59 mm above the footprint origin.
-            if ref == "J1":
-                assert rot == 0 and code == "C165948"
-                y += 0.29
-            elif ref == "J2":
-                assert rot == 0 and code == "C173752"
-                assert fp == "JST_PH_S2B-PH-K_Edge"
-                # The supplier origin is midway between the two pins.
-                x += 1
-            elif ref == "SW1":
-                assert rot == 90 and code == "C431541"
-                # In the supplier footprint the locating pegs are 0.55 mm
-                # below its origin. Rotating 90 degrees puts them to its right.
-                x -= 0.55
-            elif ref in ("J4", "J5"):
-                assert rot == 180 and code == "C53699807"
-                x -= 3.57
-                y -= 0.04
-            elif ref in ("J6", "J7"):
-                assert rot == 0 and code == "C709673"
-                assert fp == "BNC_DOSIN_801_0038"
-                # KiCad origin is pin 1. The supplier uses the midpoint
-                # between the signal row and the stakes 5.05 mm outboard.
-                y -= 5.05 / 2
-            rot = (rot + ANGLE.get(code, 0)) % 360
+            x, y, rot = placement(ref, fp, code, x, y, rot)
             locations.append([ref, f"{x:.4f}mm", f"{y:.4f}mm", "Top", int(rot)])
     assert sorted(p[0] for p in locations) == sorted(components)
     for folder, omit in {"": set(), **HAND}.items():

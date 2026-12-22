@@ -1,0 +1,72 @@
+import unittest
+
+from tools.audit import BOARD, ORDER, check_assembly, check_supplier, read_board, rows
+
+
+def supplier(*pins):
+    """Make EasyEDA records from offsets in mm, using a nonzero origin."""
+    return {
+        "head": {"x": 20, "y": 10},
+        "shape": [
+            f"PAD~RECT~{20 + x / 0.254}~{10 + y / 0.254}~1~1~1~~{n}" for n, x, y in pins
+        ],
+    }
+
+
+class AssemblyAudit(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.parts, _ = read_board(BOARD)
+        cls.bom = rows(ORDER / "BOM.csv")
+        cls.cpl = rows(ORDER / "CPL.csv")
+        cls.groups, cls.placements = check_assembly(cls.parts, cls.bom, cls.cpl)
+
+    def test_published_order(self):
+        self.assertEqual(len(self.groups), 41)
+        self.assertEqual(len(self.placements), 189)
+        self.assertEqual(set(self.groups["C709673"]), {"J6", "J7"})
+
+    def test_reject_incomplete_or_incorrect_bom(self):
+        first, *rest = self.bom
+        for changes in (
+            {"Quantity": "0"},
+            {"Manufacturer": "wrong"},
+            {"Footprint": "wrong"},
+        ):
+            with self.subTest(changes=changes), self.assertRaises(ValueError):
+                check_assembly(self.parts, [first | changes, *rest], self.cpl)
+        for bom in (rest, [first, *self.bom]):
+            with self.assertRaises(ValueError):
+                check_assembly(self.parts, bom, self.cpl)
+
+    def test_reject_stale_or_duplicate_placement(self):
+        first, *rest = self.cpl
+        for changes in (
+            {"Mid Y": "0.0000mm"},
+            {"Rotation": "45"},
+            {"Layer": "Bottom"},
+            {"Designator": rest[0]["Designator"]},
+        ):
+            with self.subTest(changes=changes), self.assertRaises(ValueError):
+                check_assembly(self.parts, self.bom, [first | changes, *rest])
+        with self.assertRaisesRegex(ValueError, "missing placements"):
+            check_assembly(self.parts, self.bom, rest)
+
+    def test_rotated_diode_rejects_reversed_polarity_and_offset(self):
+        part, row = self.parts["D80"], self.placements["D80"]
+        package = supplier((1, -0.35, 0), (2, 0.35, 0))
+        check_supplier(part, row, package)
+        for changes in ({"Rotation": "270"}, {"Mid X": "108mm"}):
+            with (
+                self.subTest(changes=changes),
+                self.assertRaisesRegex(ValueError, "offset"),
+            ):
+                check_supplier(part, row | changes, package)
+
+    def test_bnc_stakes_are_matched_individually(self):
+        part, row = self.parts["J6"], self.placements["J6"]
+        pins = [(1, 0, 2.525), (2, -2.5, 2.525), (3, 5.05, -2.525), (4, -5.05, -2.525)]
+        check_supplier(part, row, supplier(*pins))
+        for bad in (pins[:-1], [*pins[:-1], pins[2]], pins + [pins[0]]):
+            with self.assertRaises(ValueError):
+                check_supplier(part, row, supplier(*bad))

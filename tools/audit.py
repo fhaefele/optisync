@@ -1,0 +1,143 @@
+"""Read-only checks for the Rev B order. Run python -m tools.audit from the repo root."""
+
+import argparse
+import csv
+import json
+import math
+from pathlib import Path
+from zipfile import ZipFile
+
+from . import assembly
+from .pcb import check_drills, read_board
+
+ORDER = Path("order/Rev-B")
+BOARD = Path("board/OptiSync.kicad_pcb")
+
+
+def rows(path):
+    with path.open(newline="") as stream:
+        return list(csv.DictReader(stream))
+
+
+def check_assembly(parts, bom, cpl):
+    """Match the exact set of fitted parts, order codes, packages and poses."""
+    fitted = {ref for ref, part in parts.items() if part.code}
+    groups = {}
+    seen = set()
+    for row in bom:
+        code = row["LCSC Part #"]
+        refs = row["Designator"].split(",")
+        if code in groups or len(refs) != int(row["Quantity"]):
+            raise ValueError(f"{code}: duplicate BOM line or wrong quantity")
+        spec = assembly.CATALOG[code]
+        if (row["Manufacturer Part Number"], row["Manufacturer"]) != (
+            spec["model"],
+            spec["manufacturer"],
+        ):
+            raise ValueError(f"{code}: manufacturer or model differs from catalog")
+        for ref in refs:
+            if ref in seen or ref not in fitted:
+                raise ValueError(f"{ref}: duplicate or unknown BOM reference")
+            if (parts[ref].code, parts[ref].package) != (code, row["Footprint"]):
+                raise ValueError(f"{ref}: wrong order code or footprint")
+            seen.add(ref)
+        groups[code] = refs
+    if seen != fitted:
+        raise ValueError(f"missing BOM entries: {sorted(fitted - seen)}")
+    placements = {}
+    for row in cpl:
+        ref = row["Designator"]
+        if ref in placements or ref not in fitted:
+            raise ValueError(f"{ref}: duplicate or unknown placement")
+        part = parts[ref]
+        x, y, angle = part.origin
+        x, y, angle = assembly.placement(ref, part.package, part.code, x, -y, angle)
+        expected = (f"{x:.4f}mm", f"{y:.4f}mm", "Top", int(angle))
+        pose = (row["Mid X"], row["Mid Y"], row["Layer"], int(row["Rotation"]))
+        if pose != expected:
+            raise ValueError(f"{ref}: expected {expected}, found {pose}")
+        placements[ref] = row
+    if placements.keys() != fitted:
+        raise ValueError(f"missing placements: {sorted(fitted - placements.keys())}")
+    return groups, placements
+
+
+# Maximum center offsets (mm) between the supplier and KiCad land patterns
+# reviewed for Rev B. Q1 has different land lengths in the two libraries.
+PAD_LIMITS = {"C53161160": 0.03, "C15127": 0.24, "C173752": 0.003, "C709673": 0.003}
+
+
+def check_supplier(part, row, package):
+    """Project a saved EasyEDA footprint onto the board using the exported CPL."""
+    head = package["head"]
+    x, y = (float(row[k].removesuffix("mm")) for k in ("Mid X", "Mid Y"))
+    angle = math.radians(int(row["Rotation"]))
+    c, s = math.cos(angle), math.sin(angle)
+    unmatched = list(part.pads)
+    for shape in package["shape"]:
+        if not shape.startswith("PAD~"):
+            continue
+        fields = shape.split("~")
+        # EasyEDA coordinates are in 10 mil units with Y down.
+        u = (float(fields[2]) - float(head["x"])) * 0.254
+        v = (float(fields[3]) - float(head["y"])) * 0.254
+        px, py = x + u * c + v * s, -y + v * c - u * s
+        number = fields[8]
+        if part.code == "C709673" and number in ("3", "4"):
+            number = "2"  # DOSIN numbers the grounded mounting stakes separately.
+        distances = [
+            (math.hypot(p.x - px, p.y - py), p) for p in unmatched if p.number == number
+        ]
+        if not distances:
+            raise ValueError(
+                f"{row['Designator']}: unexpected supplier pad {fields[8]}"
+            )
+        distance, pad = min(distances, key=lambda pair: pair[0])
+        if not distance <= PAD_LIMITS[part.code]:
+            raise ValueError(f"{row['Designator']}.{number}: offset {distance:.4f} mm")
+        unmatched.remove(pad)
+    if unmatched:
+        raise ValueError(f"{row['Designator']}: missing supplier pads")
+
+
+def audit():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--order", type=Path, default=ORDER)
+    parser.add_argument("--board", type=Path, default=BOARD)
+    parser.add_argument(
+        "--eda",
+        action="append",
+        default=[],
+        type=Path,
+        help="additional supplier check using a saved C-number.eda JSON file",
+    )
+    args = parser.parse_args()
+    parts, vias = read_board(args.board)
+    groups, placements = check_assembly(
+        parts, rows(args.order / "BOM.csv"), rows(args.order / "CPL.csv")
+    )
+    print(
+        f"{len(groups)} BOM codes, {len(placements)} top-side placements match the PCB"
+    )
+    for path in args.eda:
+        code = path.stem
+        if code not in PAD_LIMITS or code not in groups:
+            raise ValueError(f"{code}: no reviewed supplier mapping")
+        package = json.loads(path.read_text())["result"]["packageDetail"]["dataStr"]
+        for ref in groups[code]:
+            check_supplier(parts[ref], placements[ref], package)
+        print(f"{code}: supplier pads match {', '.join(groups[code])}")
+    with ZipFile(args.order / "OptiSync-B-Gerbers.zip") as archive:
+        files = {
+            side: archive.read(f"OptiSync-{side}.drl").decode()
+            for side in ("PTH", "NPTH")
+        }
+    drills = check_drills(parts, vias, files)
+    assembly.check_connector_drills(drills, placements)
+    print(
+        f"{drills['PTH'].total()} plated and {drills['NPTH'].total()} unplated operations match the PCB"
+    )
+
+
+if __name__ == "__main__":
+    audit()
