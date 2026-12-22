@@ -1,6 +1,7 @@
 /build/cache/
 /.mcp.json
 /build/
+/.pcb-experiments/
 .venv/
 __pycache__/
 *.egg-info/
