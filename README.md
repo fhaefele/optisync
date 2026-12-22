@@ -397,29 +397,45 @@ Firmware accepts 1–2 or 1–3 for standalone, 2–3 for leader and
 
 ## Reproduce the checks
 
-Use Python 3.11 or later in a virtual environment, a host C compiler,
-KiCad 10 with its standard libraries, and the Pico SDK with its TinyUSB
-submodule, CMake and Arm GCC. The tested SDK was 2.2.0 with GCC 13.3.
-The CLI wrapper accepts KICAD_APPDIR or KICAD_APPIMAGE when needed.
+Run `tools/check` from the repository root with [uv](https://docs.astral.sh/uv/)
+and Bash installed. It uses the pinned Python 3.13 environment and `uv.lock`
+for the audit, lint, tests, prototype checksums and simulations. The host
+protocol test uses Zig from the development group. The first run downloads
+dependencies. Keep `.venv` and the uv cache for offline use after reboot.
 
 ```sh
-python -m pip install -e .
-tools/with-kicad tools/export
-python tools/mount.py
-python -m simulation.qualify
+tools/check
+UV_OFFLINE=1 tools/check
+uv run --locked python -m tools.audit  # PCB and order checks only
+```
+
+These checks leave the board and order files untouched. They use the dated
+catalog and reviewed supplier pad offsets in the repository. Pass
+`--stock snapshot.json` or `--eda C173752.eda` to check newer inputs.
+Run `tools/check --kicad` to also resolve the external 3D models. This
+requires KiCad 10 and its model library. The wrapper accepts `KICAD_APPDIR`
+or `KICAD_APPIMAGE` and defaults to `~/apps/kicad/kicad` when no native
+CLI is on PATH. For native installations set `KICAD10_3DMODEL_DIR` if
+the models are outside `/usr/share/kicad/3dmodels`.
+
+To **regenerate** exports or build firmware, install the corresponding
+native tools separately. The firmware build uses the Pico SDK with its
+TinyUSB submodule, CMake and Arm GCC. The tested SDK was 2.2.0 with GCC 13.3.
+
+```sh
+uv run --locked tools/with-kicad tools/export
+uv run --locked python tools/mount.py
 export PICO_SDK_PATH=/path/to/pico-sdk
 cmake -S firmware -B build/fw -DPICO_BOARD=pico -DPICO_NO_PICOTOOL=1
 cmake --build build/fw
-python -m unittest discover -s tests -v
-(cd prototype && sha256sum -c SHA256SUMS)
 ```
 
-The check scripts regenerate the review files under `build/review` and
+The export and mount scripts regenerate the review files under `build/review` and
 the BOM and CPL under `board/manufacturing`. After reviewing a new export,
 copy all three files from `build/order` into `order/Rev-B` together and
 refresh the matching review archive and checksums in `prototype/`.
 To refresh prices, run
-`python tools/parts.py build/review/netlist.xml board/manufacturing/catalog.json`
+`uv run --locked python tools/parts.py build/review/netlist.xml board/manufacturing/catalog.json`
 and repeat the export. Refresh the minimum and extra quantities from JLCPCB
 for any changed codes in `JLCPCB-allowances.csv`. Only public C numbers go to PCBParts. Recheck
 identity, stock and price breaks before quoting.
@@ -520,7 +536,7 @@ lag in µs to the reported sample location.
 
 For three-board captures, export common-scope transition times as CSV
 with columns `leader_us,b_us,c_us,bnc_us,din_us` and run
-`python tools/bench.py capture.csv --period 10000 --boards A,B,C --firmware 0.2`.
+`uv run --locked python tools/bench.py capture.csv --period 10000 --boards A,B,C --firmware 0.2`.
 Use corresponding transitions with a known period. Measure both edge
 polarities, supply variation, missing cable behavior, ultrasonic
 interference and battery runtime separately.

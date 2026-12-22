@@ -1,4 +1,5 @@
 import csv
+import hashlib
 import json
 import subprocess
 import sys
@@ -16,6 +17,15 @@ from simulation.qualify import engineering, faults, stressed_images
 
 
 class Target(unittest.TestCase):
+    def test_review_checksums(self):
+        review = Path("prototype")
+        for line in (review / "SHA256SUMS").read_text().splitlines():
+            expected, name = line.split(maxsplit=1)
+            with self.subTest(file=name), (review / name).open("rb") as stream:
+                self.assertEqual(
+                    hashlib.file_digest(stream, "sha256").hexdigest(), expected
+                )
+
     def test_published_order_files(self):
         order = Path("order/Rev-B")
         reviewed = {

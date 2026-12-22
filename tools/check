@@ -1,0 +1,22 @@
+#!/usr/bin/env bash
+# Run from any directory. Do not export the board or update supplier data.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+# Keep uv, Zig and the KiCad extraction writable in a read-only home.
+cache=${XDG_CACHE_HOME:-$HOME/.cache}
+if [[ -d $cache && ! -w $cache ]]; then
+    export XDG_CACHE_HOME="$PWD/build/cache"
+fi
+
+if [[ ${1:-} == --kicad ]]; then
+    shift
+    exec tools/with-kicad bash -c '
+        models=${KICAD10_3DMODEL_DIR:-/usr/share/kicad/3dmodels}
+        exec tools/check --models "$models" "$@"
+    ' tools/check "$@"
+fi
+
+uv run --locked python -m tools.audit "$@"
+uv run --locked ruff check tools tests simulation python
+uv run --locked python -m unittest discover -s tests -v
+uv run --locked python -m simulation.qualify
